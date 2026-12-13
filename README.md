@@ -31,10 +31,6 @@ and how efficient they are.
 - **Grounding** rises: vanilla 0.7 → RAG 3.7 → Skill+RAG 6.7 (pattern citations/run).
 - **Under pressure** devox confirms more (4.3 vs 3.7 of 6) with fewer requests (68 vs 82).
 
-> Notes: `claude-opus-4-6`, 3–5 reps (small N, indicative). "Vanilla" = a plain
-> agent with no knowledge layer (OMP or Claude CLI behave the same here). Method &
-> data: [profile comparison](docs/experiments/profile-comparison.md).
-
 ## Architecture
 
 <p align="center"><img src="assets/architecture.png" alt="devox architecture" width="560"></p>
@@ -114,3 +110,10 @@ and documentation are published.
 MIT. devox is built on the open-source **OMP SDK** (MIT) — the engine, taxonomy,
 checker, and evidence layer are devox's. Both are MIT-licensed; the SDK's copyright
 notice is retained in [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## References
+
+- [Oh My Pi SDK](https://github.com/can1357/oh-my-pi): the OMP agent runtime devox is built on
+- [HackerOne Hacktivity](https://hackerone.com/hacktivity): disclosed reports used as the knowledge base
+- [GitHub Security Advisories](https://github.com/advisories): GHSA and GHSL
+- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) and [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/)
