@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-public-original-report-gap-lookup",
+  "checkedAt": "2026-10-25T21:09:11.236Z",
+  "pendingPrimaryBefore": 2652,
+  "scope": "Three public repositories inspected; no scripts, PoCs or authentication performed.",
+  "candidates": [
+    {
+      "repository": "aldaor/HackerOneReports",
+      "commit": "1e71d1e9ac68e9adc923fe9bbd809aac776befe3",
+      "treeSha": "f4cfd4078b0648ffdb9e78c6f166d1d6e38bf165",
+      "date": "2022-01-12T14:46:58Z",
+      "recursiveTreeComplete": true,
+      "numericTextFiles": 5771,
+      "uniqueTextReportIds": 5769,
+      "additionalPendingReportIds": 1155,
+      "sourceBytes": 1832829,
+      "representation": "Historical secondary plain-text mirror: ReportLink/WeaknessName/Reporter/ReportedTo/BountyAmount/Severity/State/DateOfDisclosure header lines, followed by Summary: and copied report description Markdown.",
+      "manifest": "research/corpus/hackerone/text-mirror/tree-manifest.json",
+      "sample": {
+        "path": "AuthenticationBypassUsinganAlternatePathorChannel/630192.txt",
+        "gitBlobSha1": "bee7981b698f87033ee2a4505bcb55867205ce91",
+        "bytes": 2397,
+        "originalReportTextObserved": true,
+        "sampleShows": [
+          "canonical report URL",
+          "source metadata headers",
+          "report summary",
+          "steps to reproduce",
+          "impact"
+        ],
+        "pocExecuted": false
+      },
+      "rights": "report-level reuse not established"
+    },
+    {
+      "repository": "InsiderPhD/hackerone-reports",
+      "commit": "5b4942c8735647335727956179f1a18a01b21ef7",
+      "treeSha": "15a4f54fccec10ac24141c4615e9923c7f2b5ae9",
+      "date": "2021-04-15T17:52:44Z",
+      "readmeGitBlobSha1": "8078cfb6d45081243df270633994e95a89fd88b1",
+      "script": {
+        "path": "filler.py",
+        "gitBlobSha1": "f5d788cdfec450e085c9c3c0c850fd72e1dde479"
+      },
+      "finding": "CSV and top lists retain title/program/link/votes/bounty/weakness only. filler.py requests full JSON but discards report bodies. Not an additional original-body source; no bulk acquisition.",
+      "additionalOriginalBodyCoverage": 0
+    },
+    {
+      "repository": "abid-lohan/dataset-hackerone",
+      "commit": "f9a919d6aaefe26116dcbb8bbb792c6f85f3364b",
+      "treeSha": "e245411098b40615fb1bf7ab15830d0b1f30e7f0",
+      "date": "2024-06-26T13:40:19Z",
+      "readmeGitBlobSha1": "5691b23c32dc7c9bdaf859b05a67d8c39598538a",
+      "script": {
+        "path": "dataset_maker.py",
+        "gitBlobSha1": "996d42465a1489c618a8ce38d8af7a3c0a0d2394"
+      },
+      "dataset": {
+        "path": "dataset.json",
+        "gitBlobSha1": "a00e7bd9bd31581a79ba18c87e46c4fca3fe6db9",
+        "bytes": 21764626,
+        "downloaded": false
+      },
+      "finding": "Published acquisition query requests report metadata and report_generated_content.hacktivity_summary, not vulnerability_information. Generated summaries cannot substitute for original report bodies; dataset not acquired.",
+      "additionalOriginalBodyCoverage": 0
+    }
+  ],
+  "potentialPrimarySourceCoverageAfterTextFiles": 13552,
+  "potentialPendingAfter": 1497,
+  "limitations": [
+    "Potential source coverage is not successful acquisition or full-content availability.",
+    "Current HackerOne DNS failure is a separate environment blocker; no HTTP403/private status inferred.",
+    "No AI-generated skills, fuzz wordlists, outside-primary IDs, attachment URLs or linked target endpoints acquired."
+  ]
+}
+

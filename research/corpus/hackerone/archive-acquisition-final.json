@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "kind": "hackerone-secondary-archive-acquisition-final",
+  "checkedAt": "2026-10-25T21:12:03.193716+00:00",
+  "status": "completed-planned-accessible-mirror-files",
+  "primaryIndex": {
+    "path": "research/corpus/hackerone/data.csv",
+    "sha256": "814c14e32aacc25cd2eb1b3bf4addd699418498b25e91887c7afad291ea9ad2d",
+    "uniqueReportIds": 15049,
+    "completeness": "Full frozen CSV snapshot, not a guarantee of every HackerOne disclosure."
+  },
+  "archives": {
+    "json": {
+      "repository": "zzzteph/bugbounty-monitor",
+      "commit": "dcdc54e3b851c6d8d30f2093aeb34be086391f63",
+      "treeSha": "1393d9044e6a9d669d68fa39643bde79cb5b9e35",
+      "manifestPath": "research/corpus/hackerone/mirror/tree-manifest.json",
+      "manifestSha256": "4742720554a65f58007a99e7c93396401b63fa3418139c87be1232ba91685532",
+      "plannedFiles": 10520,
+      "verifiedFiles": 10520,
+      "uniqueReportIds": 10520,
+      "verifiedOriginalSourceBytes": 94498021,
+      "withheldExplicitPrivateRecords": 0,
+      "batchFiles": 84,
+      "availability": {
+        "full_description": 8000,
+        "summary_only": 2520
+      },
+      "mirrorSnapshotPublicFlags": {
+        "true": 10520
+      },
+      "primaryIndexIds": 10192,
+      "outsidePrimaryIndexIds": 328
+    },
+    "markdown": {
+      "repository": "ajaysenr/HackerOne-Disclosed-Reports",
+      "commit": "d2390fcddba94e9566326261ba2db40ee7b985af",
+      "treeSha": "c140a528931a632e807a4772e064a1ea157c8646",
+      "manifestPath": "research/corpus/hackerone/markdown-mirror/tree-manifest.json",
+      "manifestSha256": "01034adc4dac0b75348e1c261f16350c9e1f634faa9c93ff3d2186f9087dbe8a",
+      "plannedFiles": 2205,
+      "verifiedFiles": 2205,
+      "uniqueReportIds": 2205,
+      "verifiedOriginalSourceBytes": 4308084,
+      "withheldExplicitPrivateRecords": 0,
+      "batchFiles": 18,
+      "availability": {
+        "convertedMarkdownFiles": 2205,
+        "vulnerabilityDetailsHeadingPresent": 2205,
+        "vulnerabilityDetailsHeadingAbsent": 0,
+        "summary_only": 225,
+        "explicit_no_description_placeholder": 225,
+        "program_summary_text_present": 328,
+        "description_section_text_present": 1980,
+        "description_section_only_external_links": 57
+      },
+      "mirrorSnapshotPublicFlags": null,
+      "primaryIndexIds": 2205,
+      "outsidePrimaryIndexIds": 0,
+      "availabilityAudit": "research/corpus/hackerone/markdown-mirror/content-availability.json"
+    },
+    "text": {
+      "repository": "aldaor/HackerOneReports",
+      "commit": "1e71d1e9ac68e9adc923fe9bbd809aac776befe3",
+      "treeSha": "f4cfd4078b0648ffdb9e78c6f166d1d6e38bf165",
+      "manifestPath": "research/corpus/hackerone/text-mirror/tree-manifest.json",
+      "manifestSha256": "eb32a15c3989adebc83a1dc86955df5d56f8254559ee99fe4ec8e37656fedc3c",
+      "plannedFiles": 1155,
+      "verifiedFiles": 1155,
+      "uniqueReportIds": 1155,
+      "verifiedOriginalSourceBytes": 1832829,
+      "batchFiles": 10,
+      "availability": {
+        "summary_marker_present": 1155,
+        "source-summary-text-present": 1153,
+        "external-links-only": 2
+      },
+      "primaryIndexIds": 1155,
+      "outsidePrimaryIndexIds": 0,
+      "contentAudit": "research/corpus/hackerone/text-mirror/content-availability.json",
+      "formatContract": "research/corpus/hackerone/text-mirror/format-contract.json"
+    }
+  },
+  "uniqueArchivedReportIds": 13880,
+  "primaryIdsWithArchiveSource": 13552,
+  "primaryIdsPendingSource": 1497,
+  "outsidePrimaryArchivedIds": 328,
+  "verifiedOriginalSourceBytes": 100638934,
+  "sourceHashSizeFailures": 0,
+  "crossRepresentationDuplicateErrors": [],
+  "unresolvedDownloadErrors": 0,
+  "downloadErrorHistory": "One connector UNKNOWN response was resolved by one same-blob retry after backoff; its initial detailed message was not retained. No HTTP status or rate-limit cause was inferred.",
+  "localVerifierCorrection": "JSONL must split LF only. Python splitlines also splits Unicode separators inside JSON strings; a staged batch was independently reverified and published without refetch or source-byte changes.",
+  "pendingArtifact": "research/corpus/hackerone/archive-pending-primary-final.json",
+  "transport": "connected-github-readonly; pinned Git blobs",
+  "publicStatus": "Public flags are historical mirrored source fields; current HackerOne access/status was not independently refreshed.",
+  "rights": {
+    "reportContentLicense": "not-established",
+    "redistributionAllowed": false,
+    "sharedCorpusEligible": false,
+    "storage": "private project-local original source references"
+  },
+  "notPerformed": [
+    "PoC execution",
+    "target security requests",
+    "authentication or access-wall bypass",
+    "attachment/image/timeline URL downloads",
+    "AI-generated skill or fuzz-wordlist ingestion",
+    "main knowledge database mutation",
+    "active OMP/provider/browser-profile changes",
+    "GPU or model inference"
+  ],
+  "boundedGapLookup": "research/corpus/hackerone/gap-lookup.json",
+  "gapLookupScope": "Three additional strong repositories checked; one historical text source selected, two metadata/generated-summary-only sources rejected. No further source expansion.",
+  "externalLinkTokenAuditNote": "The 57 count uses raw fullmatch (https?://\\S+ whitespace)*, not URL parser validity. The runtime strict URL-only classifier may admit fewer; source text presence is not complete report evidence."
+}

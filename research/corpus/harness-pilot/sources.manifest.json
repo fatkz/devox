@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "kind": "harness-knowledge-pilot-source-manifest",
+  "created_at": "2026-10-25",
+  "scope": {
+    "documents": 3,
+    "primary_sources": 2,
+    "rationale": "Small representative pilot: two open licensed primary OWASP methodology sources, three method documents total. No bulk crawl, no lab/CTF/benchmark/solution content.",
+    "excluded_content_classes": [
+      "training_ctf",
+      "agent_benchmark",
+      "academic_dataset",
+      "public_solution_mirror"
+    ]
+  },
+  "retrieval_policy": {
+    "no_broad_crawl": true,
+    "requests_made": "3 document files + 2 license files, one authenticated gh api read each",
+    "authenticated_cli": "gh CLI (gh api) used for every GitHub fetch; no unauthenticated curl/raw.githubusercontent fetch",
+    "challenges_bypassed": "none; no CAPTCHA, login or Cloudflare encountered"
+  },
+  "sources": [
+    {
+      "source_id": "SRC-0319",
+      "source_name": "OWASP Web Security Testing Guide (WSTG)",
+      "publisher": "OWASP Foundation",
+      "repository": "https://github.com/OWASP/wstg",
+      "revision": "6664009ef074ee08f349b9da1909acc4340c0e18",
+      "revision_kind": "commit",
+      "revision_date": "2026-10-23T21:31:22Z",
+      "revision_message": "Fix outdated reference links (#1580)",
+      "release_tag": "v4.2",
+      "release_published_at": "2020-12-03T15:23:44Z",
+      "release_target_commit": "dd33419e10edb22b78d89325a6c2aad9f184e3a2",
+      "license_spdx": "CC-BY-SA-4.0",
+      "license_file": "LICENSE",
+      "license_url": "https://github.com/OWASP/wstg/blob/6664009ef074ee08f349b9da1909acc4340c0e18/LICENSE",
+      "canonical_url": "https://owasp.org/www-project-web-security-testing-guide/",
+      "retrieval": "project-local git snapshot research/corpus/wstg (shallow, pinned commit)",
+      "retrieval_verified_by": "git hash-object of local file == GitHub tree blob SHA-1 via gh api repos/OWASP/wstg/git/trees/<rev>",
+      "docs": [
+        {
+          "key": "wstg-bola",
+          "file": "02-API_Broken_Object_Level_Authorization.md",
+          "upstream_path": "document/4-Web_Application_Security_Testing/12-API_Testing/02-API_Broken_Object_Level_Authorization.md",
+          "canonical_url": "https://github.com/OWASP/wstg/blob/6664009ef074ee08f349b9da1909acc4340c0e18/document/4-Web_Application_Security_Testing/12-API_Testing/02-API_Broken_Object_Level_Authorization.md",
+          "stable_channel_url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/02-API_Broken_Object_Level_Authorization/",
+          "last_modified_commit": "010fe0be96c33594ca373835a9b3ac79c8a3d8fe",
+          "last_modified_date": "2026-09-10T03:08:32Z",
+          "wstg_id": "WSTG-APIT-02"
+        },
+        {
+          "key": "wstg-bfla",
+          "file": "04-API_Broken_Function_Level_Authorization.md",
+          "upstream_path": "document/4-Web_Application_Security_Testing/12-API_Testing/04-API_Broken_Function_Level_Authorization.md",
+          "canonical_url": "https://github.com/OWASP/wstg/blob/6664009ef074ee08f349b9da1909acc4340c0e18/document/4-Web_Application_Security_Testing/12-API_Testing/04-API_Broken_Function_Level_Authorization.md",
+          "stable_channel_url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/04-API_Broken_Function_Level_Authorization/",
+          "last_modified_commit": "ecc22ae6ebb77099f7ca0688b421facd4fa9b3c7",
+          "last_modified_date": "2026-09-10T10:53:03Z",
+          "wstg_id": "WSTG-APIT-04"
+        }
+      ],
+      "local_dir": "research/corpus/harness-pilot/sources/owasp-wstg-6664009",
+      "license": {
+        "file": "LICENSE",
+        "sha256": "9312b09a6848f26c6046652238ddd6b32ea2124847faed48854c375c5194238d",
+        "git_blob_sha1": "42802b3c1dc2a64f5a5e8bb5e9ef97eb1eaaa17d",
+        "bytes": 20561
+      },
+      "documents": [
+        {
+          "key": "wstg-bola",
+          "file": "02-API_Broken_Object_Level_Authorization.md",
+          "upstream_path": "document/4-Web_Application_Security_Testing/12-API_Testing/02-API_Broken_Object_Level_Authorization.md",
+          "canonical_url": "https://github.com/OWASP/wstg/blob/6664009ef074ee08f349b9da1909acc4340c0e18/document/4-Web_Application_Security_Testing/12-API_Testing/02-API_Broken_Object_Level_Authorization.md",
+          "stable_channel_url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/02-API_Broken_Object_Level_Authorization/",
+          "last_modified_commit": "010fe0be96c33594ca373835a9b3ac79c8a3d8fe",
+          "last_modified_date": "2026-09-10T03:08:32Z",
+          "wstg_id": "WSTG-APIT-02",
+          "local_path": "research/corpus/harness-pilot/sources/owasp-wstg-6664009/02-API_Broken_Object_Level_Authorization.md",
+          "sha256": "25760d7ed5fcccc31155a8ffd39ee9a32716ee993f77fd954525ec8225e3feff",
+          "git_blob_sha1": "52930121789a14d3968fc0a7063c2bb099b46c2a",
+          "bytes": 5348,
+          "lines": 86,
+          "line_ending": "LF",
+          "encoding": "utf-8"
+        },
+        {
+          "key": "wstg-bfla",
+          "file": "04-API_Broken_Function_Level_Authorization.md",
+          "upstream_path": "document/4-Web_Application_Security_Testing/12-API_Testing/04-API_Broken_Function_Level_Authorization.md",
+          "canonical_url": "https://github.com/OWASP/wstg/blob/6664009ef074ee08f349b9da1909acc4340c0e18/document/4-Web_Application_Security_Testing/12-API_Testing/04-API_Broken_Function_Level_Authorization.md",
+          "stable_channel_url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/04-API_Broken_Function_Level_Authorization/",
+          "last_modified_commit": "ecc22ae6ebb77099f7ca0688b421facd4fa9b3c7",
+          "last_modified_date": "2026-09-10T10:53:03Z",
+          "wstg_id": "WSTG-APIT-04",
+          "local_path": "research/corpus/harness-pilot/sources/owasp-wstg-6664009/04-API_Broken_Function_Level_Authorization.md",
+          "sha256": "72b58de000fbc99ff4640731edcb6695d73666c2dc0fa6561e954d334ec92b49",
+          "git_blob_sha1": "b0bdcbac96534f9eeb5b64b805d839b9e169025f",
+          "bytes": 5478,
+          "lines": 88,
+          "line_ending": "LF",
+          "encoding": "utf-8"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-0312",
+      "source_name": "OWASP Application Security Verification Standard (ASVS)",
+      "publisher": "OWASP Foundation",
+      "repository": "https://github.com/OWASP/ASVS",
+      "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+      "revision_kind": "tag commit (v5.0.0_release)",
+      "revision_date": "2025-05-30T09:34:29Z",
+      "revision_message": "Publish ASVS v5.0.0 (#3151)",
+      "release_tag": "v5.0.0_release",
+      "release_published_at": "2025-05-30T09:35:31Z",
+      "license_spdx": "CC-BY-SA-4.0",
+      "license_file": "LICENSE.md",
+      "license_url": "https://github.com/OWASP/ASVS/blob/5cf9b032440be53ce345ab3c130fda46ba1ce7a2/LICENSE.md",
+      "canonical_url": "https://owasp.org/www-project-application-security-verification-standard/",
+      "retrieval": "authenticated gh api repos/OWASP/ASVS/contents/<path>?ref=v5.0.0_release",
+      "retrieval_verified_by": "local file git blob sha1 == GitHub tree blob sha at the pinned tag commit",
+      "docs": [
+        {
+          "key": "asvs-v8",
+          "file": "0x17-V8-Authorization.md",
+          "upstream_path": "5.0/en/0x17-V8-Authorization.md",
+          "canonical_url": "https://github.com/OWASP/ASVS/blob/5cf9b032440be53ce345ab3c130fda46ba1ce7a2/5.0/en/0x17-V8-Authorization.md",
+          "stable_channel_url": "https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md",
+          "last_modified_commit": "67100a95f382d7bae8058c6f63fe07680b21e34f",
+          "last_modified_date": "2025-05-28T21:51:01Z",
+          "asvs_section": "V8 Authorization"
+        }
+      ],
+      "local_dir": "research/corpus/harness-pilot/sources/owasp-asvs-5cf9b03",
+      "license": {
+        "file": "LICENSE.md",
+        "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+        "git_blob_sha1": "2d58298e6eda10e7204abb52722efbc840db2390",
+        "bytes": 20138
+      },
+      "documents": [
+        {
+          "key": "asvs-v8",
+          "file": "0x17-V8-Authorization.md",
+          "upstream_path": "5.0/en/0x17-V8-Authorization.md",
+          "canonical_url": "https://github.com/OWASP/ASVS/blob/5cf9b032440be53ce345ab3c130fda46ba1ce7a2/5.0/en/0x17-V8-Authorization.md",
+          "stable_channel_url": "https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x17-V8-Authorization.md",
+          "last_modified_commit": "67100a95f382d7bae8058c6f63fe07680b21e34f",
+          "last_modified_date": "2025-05-28T21:51:01Z",
+          "asvs_section": "V8 Authorization",
+          "local_path": "research/corpus/harness-pilot/sources/owasp-asvs-5cf9b03/0x17-V8-Authorization.md",
+          "sha256": "60c188b1703cab2086841d8f1b4adc0ededf66ed38c676a11bb92347646b5330",
+          "git_blob_sha1": "eef42095545b35a10c83b4dc2d20833c89daf618",
+          "bytes": 5920,
+          "lines": 56,
+          "line_ending": "LF",
+          "encoding": "utf-8"
+        }
+      ]
+    }
+  ]
+}

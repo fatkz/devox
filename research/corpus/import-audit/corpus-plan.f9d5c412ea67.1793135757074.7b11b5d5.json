@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "kind": "corpus-plan",
+  "status": "planned",
+  "manifestId": "import_ccaf67f172b3188afcdd817b47f850d9c6c4e4cf222778aa2c89951c5143c3a0",
+  "manifestDigest": "f9d5c412ea67999b2e12ff40d2014b8263316293e252f3e4a2fe42a21204790d",
+  "database": "/Users/devo/Desktop/bitirme/deliverables/vuln_knowledge_base.db",
+  "dryRun": true,
+  "modelOrNetworkCalls": 0,
+  "skillsPublished": 0,
+  "humanVerificationAsserted": false,
+  "counts": {
+    "itemsInserted": 2,
+    "itemsReused": 0,
+    "documentsInserted": 2,
+    "documentsReused": 0,
+    "extractionsInserted": 2,
+    "extractionsReused": 0,
+    "metadataOnly": 0
+  },
+  "documents": [
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2023/02/GHSA-c9c2-wcxh-3w5j/GHSA-c9c2-wcxh-3w5j.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_c72034d9775a0de1a160d1db",
+      "documentId": "doc_corpus_4fb1ba8f3cb15b5150e4eceb",
+      "sha256": "13296e1b7a9cae1ab0615811e9879e955ce090ead32e6a1a644665642bfb1d00",
+      "extractions": [
+        {
+          "key": "ext_f6091eadbff92bf61dff3bf7df94ff9b5b383395fb3e0f53efd88f2500159393",
+          "extractionId": "ext_corpus_ad8509e3a1959f3046b735ce",
+          "fragmentIds": [
+            "fr_050548f7983cc243f99d264f63ef5c27b9779377beb59d4fde4cbc2b04253f31",
+            "fr_acb8206870ba65e272f8f6d641877d5f59cf36499817450de014217e45333d9d"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_050548f7983cc243f99d264f63ef5c27b9779377beb59d4fde4cbc2b04253f31",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "2e978e67a1214a9f81270aebe6de0c00be7186adbfe380619489e86a4d8d40de"
+        },
+        {
+          "id": "fr_acb8206870ba65e272f8f6d641877d5f59cf36499817450de014217e45333d9d",
+          "lineStart": 63,
+          "lineEnd": 69,
+          "sha256": "3dc592c4b14aef2915cc784bf124e553914c1e42fb6ed60e732dee87782628f6"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2023/02/GHSA-f598-mfpv-gmfx/GHSA-f598-mfpv-gmfx.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_f7c96549d6da52ba1ed90146",
+      "documentId": "doc_corpus_7fbe96f85f06ae4a47fea8c4",
+      "sha256": "8fe4e5c9494ac7ad5f1be76da5b31a717cfc64549e25cd50d5838c4cef66444c",
+      "extractions": [
+        {
+          "key": "ext_02e258d15981db4c747d0822f06289e917936d0a8c4adcec115c98bee8c3d1c9",
+          "extractionId": "ext_corpus_058c4c4857b872f67c5c8ca6",
+          "fragmentIds": [
+            "fr_6f50e6d0326ba983bb7832dde11ede2d167327b006f54d43d9e68a0c9bbda36c",
+            "fr_bc8776832a3404b6364e8cde9a105c8c53528c83e8639bfbdedce2c26a07d842"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_bc8776832a3404b6364e8cde9a105c8c53528c83e8639bfbdedce2c26a07d842",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "36c63ef8a0097d7129116b57078452a727c093d6b7da470e06ee6f24f642e3f2"
+        },
+        {
+          "id": "fr_6f50e6d0326ba983bb7832dde11ede2d167327b006f54d43d9e68a0c9bbda36c",
+          "lineStart": 95,
+          "lineEnd": 101,
+          "sha256": "05c3d8a01a79bbaed8e1011e01b63ae24b0bea8e684cf164e915aa9614d95b7b"
+        }
+      ]
+    }
+  ],
+  "metadataOnly": [],
+  "backup": null,
+  "auditPath": "/Users/devo/Desktop/bitirme/research/corpus/import-audit/corpus-plan.f9d5c412ea67.1793135757074.7b11b5d5.json",
+  "contentPolicy": "untrusted-reference-data",
+  "limitations": [
+    "Only bounded project-local UTF-8 report bytes and declared licenses/provenance are imported; this function fetches nothing.",
+    "Every fulltext document requires a source-bound curated extraction and the reader's exact admission gate. No raw-only or automatic skill publication occurs.",
+    "Source and document licenses must both be explicitly reusable; a document license/redistribution flag cannot launder a proprietary source.",
+    "Blocked/proprietary metadata records archive only title/link/access status; no fulltext, extraction, inferred facts or skills are created.",
+    "Existing catalogue titles/access fields are preserved on URL reuse; latest metadata-only access observations live in this audit.",
+    "The existing fetched_at field records local import/read time, not an independently verified upstream HTTP retrieval time.",
+    "Hashes and exact namespace/holdout policy are not semantic plagiarism/dataset-solution detection or resistance to a privileged local writer.",
+    "Audit is prepared before SQLite COMMIT; committed DB rows and the returned imported result are authoritative; orphan intent is not completion."
+  ],
+  "preparedAt": "2026-10-27T21:15:57.166Z",
+  "manifestPath": "/Users/devo/Desktop/bitirme/research/corpus/expansion-20261026/semantic/state/v1/commits/commit_ffeadf0f86f61ad3e766ae6355ffcaa2c7108bd375b3b94a1551b2e2df626a22/corpus-import-001.json",
+  "extractionMethod": "AI-assisted-manual-curation",
+  "verifiedByHuman": false,
+  "rawTextServedToModel": false
+}

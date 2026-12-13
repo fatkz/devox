@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "kind": "harness-knowledge-pilot-extraction-spec",
+  "authorship": "AI-assisted manual curation from the pinned source fragments listed in fragment_ids. No dedicated extraction-model API or GPU extraction pipeline was run. This record does not claim human authorship or human verification.",
+  "extractor_model_value": "manual-curation@knowledge-pilot",
+  "verified_by_human_value": 0,
+  "field_policy": {
+    "not_stated_marker": "not stated in source",
+    "inference_marker": "inference: ",
+    "rule": "Every field is either (a) a close paraphrase of the cited fragment text, (b) marked 'not stated in source', or (c) marked 'inference: ' with the inferring basis named. Nothing is invented silently."
+  },
+  "extractions": [
+    {
+      "extraction_id": "ext_pilot_bola_0001",
+      "doc_key": "wstg-bola",
+      "item_key": "wstg-bola",
+      "vuln_class": "Broken Object Level Authorization (BOLA) / Insecure Direct Object Reference (IDOR)",
+      "cwe_id": "CWE-639",
+      "cwe_note": "CWE-639 (Authorization Bypass Through User-Controlled Key) is not named in the source document; it is the closest standard classification for the described weakness and is recorded as an analyst mapping, not a source statement.",
+      "target_technology": "not stated in source",
+      "affected_versions": "not stated in source",
+      "root_cause": "An API that does not properly enforce authorization checks for each object accessed by the client. Because the attacker can manipulate object identifiers in API requests (IDs, GUIDs or tokens), the client is able to reach or modify resources it is not authorized to. The source states this leads to unauthorized access to sensitive data, user impersonation, horizontal privilege escalation (other users' resources) and vertical privilege escalation (unauthorized admin-level access).",
+      "preconditions": "An API endpoint accepts a client-controllable object identifier (ID, UUID or similar reference). The source describes testing whether object access or modification lacks proper authorization; depending on application context, it describes using two accounts and a resource created by account A. Harness policy (not a source prerequisite): use only operator-owned accounts and resources, with an established expected ownership/permission boundary. A session-level authorization check is not asserted as a source-stated prerequisite.",
+      "discovery_method": "1) Review API documentation (e.g. OpenAPI specification), captured traffic, or an interception proxy (Burp Suite, ZAP) to identify endpoints that accept object identifiers of interest, such as `GET /api/users/{user_id}` or `GET /api/orders/{order_id}`. 2) Collect third-party object identifiers from the previous step and additionally generate a list of candidate object identifiers for brute-force (for example, several purchase-order IDs of an authenticated user). 3) Change the object identifier in the URL or request body, for example from `GET /api/users/123/profile` (the current user's ID) to `GET /api/users/124/profile` (another user's ID). 4) Use two different accounts: with account A create a resource that belongs exclusively to A (for example a purchase order), then with account B attempt to access the account A resource. 5) Repeat across HTTP methods: GET to read unauthorized objects, POST/PUT/PATCH to create or modify objects belonging to other users, DELETE to delete an object owned by another user. 6) For GraphQL APIs send a query with a modified object ID in the query parameters, for example `query { user(id: \"124\") { name, email } }`. 7) Test bulk access where an endpoint returns a list of objects, for example `GET /api/users` returning data for all users instead of only the authenticated user's data.",
+      "verification_proof": "Source indication: manipulating an object identifier exposes data or permits actions on an object the caller is not authorized to access. The source says secured APIs generally return 401/403 and treats 200 for another user's object as an indication. Harness semantic policy (inference): status alone neither confirms nor rules out BOLA; establish the protected object/data or state witness, a permitted owner baseline and a negative control. Inspect denial responses too, since a 401/403 body may still disclose protected data.",
+      "false_positive_conditions": "Harness semantic policy (inference): a 401/403 response without the protected data/state effect supports denial; a 401/403 response containing protected data is not ruled out by its status. A 200 response alone is not proof: establish the expected ownership/permission boundary using owned accounts and rule out a public object, intentionally shared access or the same result in the negative control. Mixed endpoint enforcement identifies a hypothesis; each endpoint still needs its own executed proof.",
+      "bypass_technique": "not stated in source",
+      "bypass_validity_constraints": "The source advises that non-predictable, non-sequential object identifiers (UUIDs instead of simple integers) make enumeration and brute-force harder; this is a remediation measure, not a validity limit on the test method itself. The source does not state which filters, WAF rules or product versions limit the described requests.",
+      "fragment_ids": [
+        "fr_bola_root_cause",
+        "fr_bola_objective",
+        "fr_bola_discovery_endpoints",
+        "fr_bola_discovery_manipulate",
+        "fr_bola_discovery_methods",
+        "fr_bola_discovery_graphql",
+        "fr_bola_discovery_bulk",
+        "fr_bola_verification",
+        "fr_bola_false_positive",
+        "fr_bola_constraints"
+      ],
+      "version_and_filter_constraints": "Source revision 6664009ef074ee08f349b9da1909acc4340c0e18 of OWASP/wstg (scenario WSTG-APIT-02). The stable published channel of this project is v4.2 (released 2020-12-03); this document's scenario IDs may differ between versions, so the version element must be kept when citing them. The source states no version-specific filter or WAF constraints."
+    },
+    {
+      "extraction_id": "ext_pilot_bfla_0001",
+      "doc_key": "wstg-bfla",
+      "item_key": "wstg-bfla",
+      "vuln_class": "Broken Function Level Authorization (BFLA)",
+      "cwe_id": "CWE-862",
+      "cwe_note": "CWE-862 (Missing Authorization) is not named in the source document; it is the closest standard classification for the described weakness and is recorded as an analyst mapping, not a source statement.",
+      "target_technology": "not stated in source",
+      "affected_versions": "not stated in source",
+      "root_cause": "An API that improperly enforces restrictions on users accessing certain functions or operations. The source states this commonly arises when APIs expose multiple endpoints serving different user roles (for example user versus admin) but fail to restrict access to those functions based on the user's authorization level. The consequence stated is privilege escalation, unauthorized access to sensitive functions such as administrative operations, or exposure of critical functionality that should only be reachable by specific roles.",
+      "preconditions": "The API exposes functionality-level endpoints that differ by role, at least one of which is reserved for a higher-privilege role, and the role-based restriction is missing or inconsistently applied. Testing requires access as a lower-privilege principal (for example a guest or a regular user) and knowledge of which endpoints belong to which role.",
+      "discovery_method": "1) Review API documentation (for example the OpenAPI specification), captured traffic, or an interception proxy (Burp Suite, ZAP) to identify function-level endpoints, for example administrative functions (`/api/admin/deleteUser`, `/api/admin/getAllUsers`), role-based operations (`/api/admin/promoteUser`, `/api/user/createOrder`) and critical user functions (`/api/user/withdrawFunds`). Focus on functionality differences between roles (regular user, admin, partner, guest) and on endpoints offering more sensitive capabilities. 2) Log in as a lower-privilege user and send requests to endpoints reserved for higher-privilege roles, for example a regular user sending `POST /api/admin/deleteUser` with `Authorization: Bearer <regular_user_token>` and body `{ \"userId\": \"12345\" }`. 3) Test each identified resource with alternative HTTP methods, issuing requests using methods other than those documented (such as `PUT`, `DELETE` or `PATCH`) against endpoints that normally accept only `GET` or `POST`, and record any difference in response behaviour or authorization outcome: GET to read high-privilege-only information, POST/PUT/PATCH to create or modify sensitive resources such as role changes, DELETE to delete sensitive resources. 4) For GraphQL APIs, modify the query to invoke functions restricted to higher-privilege roles, for example `mutation { deleteUser(id: \"12345\") { success } }`.",
+      "verification_proof": "Source indication: a lower-privilege caller executes a function or action reserved for another role. The source describes 401/403 as the generally expected secured response and 200 as an indication. Harness semantic policy (inference): status alone neither confirms nor rules out BFLA; establish the actual protected operation, data or state witness, an authorized-role baseline and negative controls. Inspect a denial response body for protected data and observe state when required by the operator recipe.",
+      "false_positive_conditions": "Harness semantic policy (inference): 401/403 supports denial only when no protected data/state effect is observed; a denial body can still disclose protected information. A 200 response alone is not proof. Establish the role restriction from permissions and the endpoint inventory rather than URL shape, and rule out public or intentionally permitted operations using positive and negative controls. Inconsistent enforcement does not prove any single endpoint is exploitable.",
+      "bypass_technique": "not stated in source",
+      "bypass_validity_constraints": "The source states no product versions, filters or WAF rules that limit the described requests. The listed tools (ZAP, Burp Suite, Postman, fuzzing tools) are the source's own suggested instruments, not validity constraints.",
+      "fragment_ids": [
+        "fr_bfla_root_cause",
+        "fr_bfla_objective",
+        "fr_bfla_discovery_endpoints",
+        "fr_bfla_discovery_manipulate",
+        "fr_bfla_discovery_methods",
+        "fr_bfla_discovery_graphql",
+        "fr_bfla_verification",
+        "fr_bfla_false_positive",
+        "fr_bfla_constraints"
+      ],
+      "version_and_filter_constraints": "Source revision 6664009ef074ee08f349b9da1909acc4340c0e18 of OWASP/wstg (scenario WSTG-APIT-04). The stable published channel of this project is v4.2 (released 2020-12-03); scenario identifiers may change between versions, so the version element must be kept when citing them. The source states no version-specific filter or WAF constraints."
+    },
+    {
+      "extraction_id": "ext_pilot_asvs_authz_0001",
+      "doc_key": "asvs-v8",
+      "item_key": "asvs-v8",
+      "vuln_class": "Authorization design and verification requirements (function-level, data-specific, field-level, cross-tenant)",
+      "cwe_id": "CWE-862",
+      "cwe_note": "CWE-862 (Missing Authorization) is not named in the source document; the source describes requirements, not a single weakness class. The mapping is an analyst choice, not a source statement.",
+      "target_technology": "not stated in source",
+      "affected_versions": "not stated in source",
+      "root_cause": "The source states the control objective rather than a single defect: authorization must be granted only to permitted consumers (users, servers and other clients) so that the Principle of Least Privilege holds. To meet it, authorization rules must be documented, including decision-making factors and environmental contexts, and consumers must have access only to the resources permitted by their defined entitlements. The concrete design requirements stated are that function-level, data-specific and field-level access are each restricted to consumers with explicit permissions, and that multi-tenant applications use cross-tenant controls so that consumer operations never affect tenants with which they have no permission to interact.",
+      "preconditions": "A documented authorization model exists or is being defined, covering function-level, data-specific and field-level restrictions based on consumer permissions and resource attributes, plus, at level 3, environmental and contextual attributes such as time of day, user location, IP address or device. Where the application is multi-tenant, cross-tenant controls are required. The source frames these as requirements an application must satisfy; it does not describe a single attack precondition.",
+      "discovery_method": "The source states verification requirements, not a probing procedure. Verify documented function/data permissions and resource attributes (8.1.1), field read/write rules (8.1.2), environmental/contextual attributes (8.1.3), and their decision factors, risk thresholds and actions (8.1.4). Verify that function (8.2.1), data (8.2.2) and field (8.2.3) access require explicit permissions; documented adaptive authentication/authorization controls apply both when starting a new session and during an existing session (8.2.4). Verify enforcement at a trusted service layer, rather than consumer-manipulable client logic (8.3.1); immediate application of authorization changes, or alert/revert mitigation when immediate change is impossible, noting that revert does not mitigate information leakage (8.3.2); and decisions based on the originating subject's permissions rather than an intermediary's machine-to-machine identity (8.3.3). Verify cross-tenant isolation (8.4.1) and layered administrative-interface security including continuous identity verification, device posture and contextual risk, beyond network location or trusted endpoints alone (8.4.2). inference: this sequence is an analyst mapping of the numbered requirements, not a source-printed attack procedure; black-box observations alone cannot establish every internal design requirement.",
+      "verification_proof": "The source's own evidence form is the 'Verify that ...' assertion for each numbered requirement, with a stated verification level. Level 1 requirements are 8.1.1, 8.2.1, 8.2.2 and 8.3.1; level 2 are 8.1.2, 8.2.3 and 8.4.1; level 3 are 8.1.3, 8.1.4, 8.2.4, 8.3.2, 8.3.3 and 8.4.2. A requirement is met only when the corresponding property is demonstrably present at the application layer the requirement names.",
+      "false_positive_conditions": "A control present only in client-side JavaScript does not satisfy 8.3.1, which requires enforcement at a trusted service layer. Under 8.3.2, where an immediate change is impossible, alerting and reverting the change are the stated mitigants, but the source explicitly notes this alternative does not mitigate information leakage, so a revert-only control must not be read as equivalent to immediate enforcement. Under 8.4.2, network location or a trusted endpoint alone is explicitly insufficient for administrative interfaces.",
+      "bypass_technique": "not stated in source",
+      "bypass_validity_constraints": "not stated in source; the document is a verification standard and states no filter, WAF or version constraints.",
+      "fragment_ids": [
+        "fr_asvs_objective",
+        "fr_asvs_v81",
+        "fr_asvs_v82",
+        "fr_asvs_v83",
+        "fr_asvs_v84"
+      ],
+      "version_and_filter_constraints": "Source revision 5cf9b032440be53ce345ab3c130fda46ba1ce7a2 of OWASP/ASVS, release tag v5.0.0_release (published 2025-05-30), section V8 Authorization. Requirement identifiers are version-scoped to ASVS 5.0.0 and must be cited with that version. The source states no filter constraints."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "kind": "readonly-public-mirror-content-review",
+  "checkedAt": "2026-10-25",
+  "transport": "connected-github-readonly",
+  "pocExecuted": false,
+  "reportBodiesPersistedByThisReview": 0,
+  "reviewScope": "Primary README, repository root entries, one original-content sample per mirror and published fetch script where present. Responses were inspected; this review did not persist report bodies or run scripts.",
+  "mirrors": [
+    {
+      "repository": "ajaysenr/HackerOne-Disclosed-Reports",
+      "readme": {
+        "url": "https://github.com/ajaysenr/HackerOne-Disclosed-Reports/blob/main/README.md",
+        "gitBlobSha1": "19a24e058bcfdc0e24079d146bd7ab97b5921576",
+        "claimedMetadataReports": 12672,
+        "claimedUrlTitleReports": 12543,
+        "countsBasis": "README claims, not complete tree verification by this review"
+      },
+      "sample": {
+        "path": "reports/1000567.md",
+        "url": "https://github.com/ajaysenr/HackerOne-Disclosed-Reports/blob/main/reports/1000567.md",
+        "canonicalReportUrl": "https://hackerone.com/reports/1000567",
+        "gitBlobSha1": "89dace8ce3041f7e527235b23a16da1331fe627c",
+        "bytes": 4240,
+        "actualContentObserved": true,
+        "representation": "converted markdown with metadata, vulnerability details, reproduction and impact",
+        "officialSummary": "explicitly absent in this sample",
+        "limitations": [
+          "Description includes abbreviated response excerpts, so the mirror must not be described as a complete capture of all source evidence.",
+          "Attachments and timelines were not downloaded or checked.",
+          "One sample establishes content availability for that sample, not a full-body count for the entire repository."
+        ]
+      },
+      "fetchScript": "No fetch script exposed in the inspected repository root listing; acquisition behavior not verified from source code.",
+      "rootLicenseFileObserved": false,
+      "contentsDirectoryListing": "The reports/ contents API returned 1000 entries; this is an API listing cap, not a repository total."
+    },
+    {
+      "repository": "zzzteph/bugbounty-monitor",
+      "readme": {
+        "url": "https://github.com/zzzteph/bugbounty-monitor/blob/main/README.md",
+        "gitBlobSha1": "948c8329e64610c2579f9632223e5c6019545418",
+        "reportsDirectoryClaim": "Full HackerOne report JSONs",
+        "skillsDirectoryClaim": "AI-generated hunter playbooks"
+      },
+      "fetchScript": {
+        "url": "https://github.com/zzzteph/bugbounty-monitor/blob/main/fetch.py",
+        "gitBlobSha1": "20fc6a784ebf35913da4661a3539616697492c7b",
+        "readOnlyCodeFinding": "The script fetches disclosed metadata stubs through Hacktivity GraphQL, then GETs https://hackerone.com/reports/{id}.json and writes parsed JSON under reports/category/weakness/year/id.json.",
+        "indexOnlyFields": ["title", "url", "disclosed_at", "severity", "cwe", "cve_ids", "team_handle", "team_name"],
+        "paginationLimit": 10000,
+        "completeness": "The source script explicitly notes older entries beyond its pagination limit are inaccessible through that index API. No full-HackerOne completeness claim is supported.",
+        "executed": false
+      },
+      "sample": {
+        "path": "reports/authn/authentication_bypass/2017/265943.json",
+        "url": "https://github.com/zzzteph/bugbounty-monitor/blob/main/reports/authn/authentication_bypass/2017/265943.json",
+        "canonicalReportUrl": "https://hackerone.com/reports/265943",
+        "gitBlobSha1": "bb781d2a14737a8063000723e8c59372de4de156",
+        "bytes": 10270,
+        "actualContentObserved": true,
+        "representation": "HackerOne JSON with original vulnerability_information and summaries",
+        "public": true,
+        "disclosedAt": "2021-07-29T22:37:09.907Z",
+        "descriptionCharacters": 5258,
+        "teamSummaryCharacters": 154,
+        "researcherSummary": "placeholder object without content",
+        "attachmentsDownloaded": false,
+        "limitations": [
+          "Metadata contains reporter avatar and attachment references; those references were not fetched.",
+          "A summary placeholder is not an available summary.",
+          "One sample establishes content availability for that sample, not a full-body count for the entire repository."
+        ]
+      },
+      "rootLicenseFileObserved": false,
+      "excludeFromOriginalReportCorpus": ["AI-generated skills", "generated fuzzing wordlists", "category README indexes"]
+    }
+  ],
+  "constraints": [
+    "Mirror provenance is secondary to HackerOne; copied original content must be labeled mirrored and retain the canonical report URL.",
+    "No report-level reuse license was established. Repository availability or a future repository license is not an automatic license for third-party report bodies.",
+    "References use the inspected default-branch path plus verified blob ID. A pinned commit and complete tree/file hashes must accompany any subsequent bulk acquisition.",
+    "No active OMP, browser profile, database corpus, provider configuration or working session was changed."
+  ]
+}

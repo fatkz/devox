@@ -1,0 +1,69 @@
+{
+  "profile": "rag",
+  "query": {
+    "normalized": "duplicate",
+    "tokens": [
+      "duplicate"
+    ],
+    "truncated": false
+  },
+  "limit": 8,
+  "contentPolicy": "untrusted-reference-data",
+  "taxonomyPolicy": "CWE values are taxonomy labels; source-stated versus analyst-mapped provenance is not recorded; invalid identifiers are omitted",
+  "corpus": {
+    "eligibleSources": 295,
+    "catalogItems": 2348,
+    "extractions": 13,
+    "rawDocuments": 13,
+    "loadableSkills": 3,
+    "fullTextCorpus": false,
+    "rawTextServed": false,
+    "readMode": "wal-readonly",
+    "note": "Raw document text is stored but is not full-text indexed and is never served by this API; only curated method extractions and Phase-1 catalog metadata are returned."
+  },
+  "sources": [],
+  "items": [
+    {
+      "kind": "catalog_item",
+      "itemId": "itm_corpus_1ef2729ae70870c7542902ca",
+      "sourceId": "SRC-0020",
+      "sourceName": "GitHub Advisory Database (GHSA)",
+      "title": "Craft CMS has Permission Bypass and IDOR in Duplicate Entry Action",
+      "url": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/03/GHSA-jxm3-pmm2-9gf6/GHSA-jxm3-pmm2-9gf6.json",
+      "publishedDate": "2026-03-03",
+      "language": "en",
+      "contentClass": "real_world_report",
+      "score": -6.185257917131488
+    }
+  ],
+  "extractions": [
+    {
+      "kind": "extraction",
+      "extractionId": "ext_corpus_24d166ab6aacbc37c8898141",
+      "sourceId": "SRC-0020",
+      "cweId": "CWE-639",
+      "vulnClass": "IDOR/BOLA",
+      "targetTechnology": "Craft CMS; PHP; craftcms/cms Duplicate entry action",
+      "affectedVersions": "[{\"package\":{\"ecosystem\":\"Packagist\",\"name\":\"craftcms/cms\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"5.0.0-RC1\"},{\"fixed\":\"5.9.0-beta.1\"}]}]},{\"package\":{\"ecosystem\":\"Packagist\",\"name\":\"craftcms/cms\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"4.0.0-RC1\"},{\"fixed\":\"4.17.0-beta.1\"}]}]}]",
+      "rootCause": "The source states that the Duplicate entry action checks neither the caller permission for the action on the selected elements nor ownership of the selected entry. A caller with View Entries can invoke the backend action directly and duplicate another user's content into a newly caller-owned entry, despite UI restrictions.",
+      "preconditions": "Source: authenticated user with View Entries permission, a reachable element action endpoint and a target entry ID; the published request also needs a valid session cookie and CSRF token. Host policy: two operator-owned accounts and disposable entries with an established owner/permission boundary; no third-party ID enumeration.",
+      "discoveryMethod": "Source procedure: compare UI restrictions with the direct Duplicate backend action; send a request selecting another account's entry ID and inspect whether a new entry becomes owned/readable by the caller. Host adaptation: create a unique private canary entry as owned account A, then attempt its duplicate as lower-privilege owned B and compare with an authorized baseline. The source's brute-force suggestion is not permission to enumerate third-party IDs.",
+      "verificationProof": "Source evidence is creation of a new entry owned by the unauthorized caller with access to original content. Host inference: require real mutation receipts, the original owner baseline, a unique protected-content marker in the resulting copy and a negative/public control; HTTP200 or a duplicate ID alone is insufficient.",
+      "falsePositiveConditions": "Host inference: rule out intentionally shared/duplicable content, a caller that actually has Duplicate permission, copied public metadata without protected content, or a negative/public control reproducing the same effect. UI absence alone is not backend authorization proof.",
+      "bypassTechnique": "Direct backend elementAction=Duplicate request bypasses the UI-level restriction and uses the supplied elementIds. No additional filter or WAF bypass is stated.",
+      "bypassValidityConstraints": "Pinned source versions are recorded separately from deployment verification. Mutation is destructive/test-state changing: use only disposable owned entries. Published PoC uses cookie+CSRF header; current model-facing target_request has no free headers/POST capability, so exact replay needs an operator-approved validator adapter. This source was not reproduced.\nCWE basis: Source-stated GHSA database_specific.cwe_ids: CWE-639. GitHub review is provider metadata, not local human verification.\nPinned source SHA-256: e09f4df5dcfba38f3cf1b543b56e7711bb918affcc8f762994c5f4e2e84fb08a\nSource fragments: fr_report_ghsa_jxm3_pmm2_9gf6_summary lines 9-9 sha256:0ab9be8fd8729632a0c0186992c066f5d05b51700a53997b14145eb5e85e609f; fr_report_ghsa_jxm3_pmm2_9gf6_details lines 10-10 sha256:1fa47d348f4f332c64ab4a8904cccc9752808d739edcbcb38c4ccb0b72db373f; fr_report_ghsa_jxm3_pmm2_9gf6_affected lines 17-56 sha256:25e20f623d4d43e80762140dd00bc285a2657bb6e341fb7777032debfcdf30d0; fr_report_ghsa_jxm3_pmm2_9gf6_classification lines 75-83 sha256:b393ed9ad29c531e3fa631c26e2d45e6041628e7680972183f78d0363c458e97",
+      "extractorModel": "AI-assisted-manual-curation@local-corpus-v1",
+      "verifiedByHuman": false,
+      "docId": "doc_corpus_2160170258dfe41e9dbc25fe",
+      "itemId": "itm_corpus_1ef2729ae70870c7542902ca",
+      "score": -3.9605129255771376
+    }
+  ],
+  "payload": {
+    "bytes": 5217,
+    "truncated": false,
+    "omittedExtractions": 0,
+    "omittedItems": 0,
+    "omittedSources": 0
+  }
+}

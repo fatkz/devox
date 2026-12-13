@@ -1,0 +1,22 @@
+bun test v1.4.2 (744846f84)
+
+harness/test/corpus-import.test.ts:
+(pass) dry-run plans on a disposable WAL-aware snapshot without changing production rows or creating a mutation backup [41.04ms]
+(pass) licensed fulltext and source-fragment extractions enter the existing schema atomically with FTS and no publication [123.48ms]
+(pass) consistent backup precedes mutation and repeated import reuses rows and preserves later human review [63.83ms]
+(pass) a skill-only URL quarantine rolls back all documents/items/extractions and FTS in the batch [34.96ms]
+(pass) proprietary source cannot be laundered by a CC-BY document label or redistribution flag [8.69ms]
+(pass) a permissive source ID cannot launder another origin or an unrelated source namespace [10.48ms]
+(pass) recognized repository-only MIT annotation applies only to that repository, never the publisher website [42.08ms]
+(pass) blocked metadata archives access evidence without raw text, extraction or fabricated skill [12.39ms]
+(pass) metadata may add the primary source while preserving a preexisting index row with the same URL [14.15ms]
+(pass) catalogue holdout and source quarantine cannot be silently reset by import [36.36ms]
+(pass) changed source bytes/fragments, missing extraction provenance and invalid document classes fail before admission [9.92ms]
+(pass) canonical URL and content collisions fail closed without changing previously imported data [63.73ms]
+(pass) source spans preserve exact CRLF and final-line bytes without adding a synthetic newline [35.19ms]
+(pass) an explicitly source-unstated CWE remains null rather than being invented [36.42ms]
+
+ 14 pass
+ 0 fail
+ 67 expect() calls
+Ran 14 tests across 1 file. [540.00ms]

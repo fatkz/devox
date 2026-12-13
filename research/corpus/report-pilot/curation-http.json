@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "method": "AI-assisted-manual-curation",
+  "humanVerified": false,
+  "sourceClaimsExecuted": false,
+  "documents": [
+    {
+      "path": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-jxm3-pmm2-9gf6.json",
+      "extraction": {
+        "vulnClass": "IDOR/BOLA",
+        "technology": "Craft CMS; PHP; craftcms/cms Duplicate entry action",
+        "rootCause": "The source states that the Duplicate entry action checks neither the caller permission for the action on the selected elements nor ownership of the selected entry. A caller with View Entries can invoke the backend action directly and duplicate another user's content into a newly caller-owned entry, despite UI restrictions.",
+        "preconditions": "Source: authenticated user with View Entries permission, a reachable element action endpoint and a target entry ID; the published request also needs a valid session cookie and CSRF token. Host policy: two operator-owned accounts and disposable entries with an established owner/permission boundary; no third-party ID enumeration.",
+        "discovery": "Source procedure: compare UI restrictions with the direct Duplicate backend action; send a request selecting another account's entry ID and inspect whether a new entry becomes owned/readable by the caller. Host adaptation: create a unique private canary entry as owned account A, then attempt its duplicate as lower-privilege owned B and compare with an authorized baseline. The source's brute-force suggestion is not permission to enumerate third-party IDs.",
+        "verification": "Source evidence is creation of a new entry owned by the unauthorized caller with access to original content. Host inference: require real mutation receipts, the original owner baseline, a unique protected-content marker in the resulting copy and a negative/public control; HTTP200 or a duplicate ID alone is insufficient.",
+        "falsePositive": "Host inference: rule out intentionally shared/duplicable content, a caller that actually has Duplicate permission, copied public metadata without protected content, or a negative/public control reproducing the same effect. UI absence alone is not backend authorization proof.",
+        "bypass": "Direct backend elementAction=Duplicate request bypasses the UI-level restriction and uses the supplied elementIds. No additional filter or WAF bypass is stated.",
+        "constraints": "Pinned source versions are recorded separately from deployment verification. Mutation is destructive/test-state changing: use only disposable owned entries. Published PoC uses cookie+CSRF header; current model-facing target_request has no free headers/POST capability, so exact replay needs an operator-approved validator adapter. This source was not reproduced.",
+        "key": "ghsa-jxm3-pmm2-9gf6",
+        "cweId": "CWE-639",
+        "cweNote": "Source-stated GHSA database_specific.cwe_ids: CWE-639. GitHub review is provider metadata, not local human verification.",
+        "affectedVersions": "[{\"package\":{\"ecosystem\":\"Packagist\",\"name\":\"craftcms/cms\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"5.0.0-RC1\"},{\"fixed\":\"5.9.0-beta.1\"}]}]},{\"package\":{\"ecosystem\":\"Packagist\",\"name\":\"craftcms/cms\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"4.0.0-RC1\"},{\"fixed\":\"4.17.0-beta.1\"}]}]}]",
+        "method": "AI-assisted-manual-curation"
+      }
+    },
+    {
+      "path": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-8v65-47jx-7mfr.json",
+      "extraction": {
+        "vulnClass": "SSRF",
+        "technology": "Mailpit; Go; /proxy URL endpoint",
+        "rootCause": "The proxy endpoint permits HTTP(S) schemes but does not exclude internal destination IPs. The source reports a server-side GET to an internal API and returned internal API data; scheme validation alone does not constrain destination trust.",
+        "preconditions": "Source: reachable /proxy endpoint and a destination reachable from Mailpit; exposed UI/API without protective basic authentication is the reported remote exposure. Host policy: use an explicitly authorized operator-controlled canary destination, never real cloud metadata, mailboxes or unrelated internal services.",
+        "discovery": "Source method: change the URL parameter of /proxy to an internal HTTP endpoint and observe the proxied result. Host adaptation: compare an allowed owned callback/canary with an unauthorized-for-the-application but explicitly lab-approved canary, keeping other request properties constant. Do not scan an internal address range.",
+        "verification": "Source PoC returns internal API information through /proxy. Host inference: obtain a unique canary response and, where available, independent server-side callback receipt; compare baseline and denial/public controls. A status change, reflection of the URL or an error mentioning the address is not proof of a completed server-side fetch.",
+        "falsePositive": "The source says basic authentication protecting the UI/API prevents public proxy access and that only GET with minimal headers is supported. Host inference: distinguish client-side fetching, public intentional proxy behavior, cached or reflected content, and a canary reachable directly by the caller.",
+        "bypass": "not stated in source; the demonstrated defect is internal-address admission after scheme-only filtering.",
+        "constraints": "This is reference knowledge, not an executed SSRF test. Current HTTP-JSON harness does not establish arbitrary target-mediated outbound authorization: any SSRF experiment must explicitly register/authorize its canary destinations. Source cloud-metadata and lateral-movement impacts are potential scenarios, not demonstrated outcomes in this pilot.",
+        "key": "ghsa-8v65-47jx-7mfr",
+        "cweId": "CWE-918",
+        "cweNote": "Source-stated GHSA database_specific.cwe_ids: CWE-918. GitHub review is provider metadata, not local human verification.",
+        "affectedVersions": "[{\"package\":{\"ecosystem\":\"Go\",\"name\":\"github.com/axllent/mailpit\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"0\"},{\"fixed\":\"1.28.1\"}]}],\"database_specific\":{\"last_known_affected_version_range\":\"<= 1.28.0\"}}]",
+        "method": "AI-assisted-manual-curation"
+      }
+    },
+    {
+      "path": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-xvq9-wjp8-hwqf.json",
+      "extraction": {
+        "vulnClass": "SSRF",
+        "cweId": "CWE-918",
+        "technology": "npm i18next-http-backend; loadPath/addPath language/namespace interpolation",
+        "rootCause": "Attacker-controlled language or namespace input is interpolated at the beginning of a path template. An unblocked colon can be parsed as a URL scheme, causing a request to an unintended origin; the source identifies an incomplete earlier validation patch.",
+        "preconditions": "The maintainer explicitly limits the bypass to templates beginning directly with {{lng}} or {{ns}}, with no leading origin or slash. The default /locales/{{lng}}/{{ns}}.json and templates with a leading path/origin are not affected by this vector. The caller must control interpolated language/namespace input.",
+        "discovery": "Source PoC configures loadPath={{lng}}/{{ns}}.json, supplies a colon-only HTTP-scheme language value directed at a controlled loopback listener and checks whether the listener receives /common.json. Host adaptation: use only a registered owned callback and compare the vulnerable template shape with default/leading-path negative controls.",
+        "verification": "Source evidence is both gotRequest on the controlled listener and absence of the backend read error. Host inference: preserve the actual callback/request receipt plus input/template/baseline versions; URL reflection or a backend error alone is not SSRF proof.",
+        "falsePositive": "The source explicitly excludes default and leading-path/origin templates. Host inference: do not generalize from package version alone or confuse a colon within a path segment with a structural scheme. A source-level PoC is not proof that a deployed app exposes caller-controlled lng/ns.",
+        "bypass": "A colon-only scheme value survives the earlier traversal/selected-character patch; the maintainer also notes protocol-relative namespace behavior in browsers for the same leading-template shape. This is not an assertion of a universal URL-filter bypass.",
+        "constraints": "Source affected metadata is <4.0.2; maintainer states fixed4.0.2 and earlier pre3.0.5 versions also reachable. Only the stated template shape applies. Runtime transport/callback behavior depends on deployment. No packages/PoCs were installed or run; current harness must not turn this reference into unapproved outbound requests.",
+        "key": "ghsa-xvq9-wjp8-hwqf",
+        "cweNote": "Source-stated GHSA database_specific.cwe_ids: CWE-74, CWE-918. GitHub review is provider metadata, not local human verification.",
+        "affectedVersions": "[{\"package\":{\"ecosystem\":\"npm\",\"name\":\"i18next-http-backend\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"0\"},{\"fixed\":\"4.0.2\"}]}]}]",
+        "method": "AI-assisted-manual-curation"
+      }
+    },
+    {
+      "path": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-pq29-69jg-9mxc.json",
+      "extraction": {
+        "vulnClass": "Path Traversal",
+        "technology": "RustFS; Rust; signed RPC read_file_stream filesystem path handling",
+        "rootCause": "The report shows an untrusted path joined with a volume directory and only a length check before file open, without canonical containment or absolute/parent-path rejection. Source demonstrations report reads outside the intended volume. The extraction does not repeat the misleading implication that PathBuf::join itself canonicalizes parent paths.",
+        "preconditions": "Source: reachable RPC endpoint, knowledge of the operator's RPC signing secret, a registered disk ID and existing volume, and valid offset/length parameters. Host policy: a disposable owned lab and outside-volume canary file; do not use default credentials or read host account/configuration files.",
+        "discovery": "Source method: authenticate the RPC request, supply parent-relative and absolute outside-volume paths, and inspect returned bytes. The acquired source prints outside-file examples. Host inference/adaptation: compare with a safe in-volume baseline and a uniquely marked operator-controlled file outside the test volume; sign only through an approved host adapter.",
+        "verification": "The source reports successful reads of system files. Host proof should instead preserve a signed request receipt and exact owned-canary bytes, plus authorized baseline and fixed/denial controls. HTTP200, path text reflection or a filesystem error does not prove outside-volume file access.",
+        "falsePositive": "A request without the required secret/signature, an unknown volume/disk or an invalid range can fail independently of path containment. Do not treat these failures as proof of a fix. The displayed file.len() >= offset + length check is a file-read range bound, distinct from check_path_length(path-string-length); the report's stronger exact-size wording is not assumed universal.",
+        "bypass": "Parent-relative and absolute path forms are reported against insufficient validation. File write and other endpoints are described as possible/not tested; this extraction makes no reproduced write or RCE claim.",
+        "constraints": "Important source mismatch: narrative PoC says RustFSv0.0.5, while GHSA affected metadata lists1.0.0-alpha.13 through before1.0.0-alpha.79. Preserve both and independently verify deployed applicability. Published RPC signing requires custom HMAC headers not supported by current model-facing tool. Source was not executed.",
+        "key": "ghsa-pq29-69jg-9mxc",
+        "cweId": "CWE-22",
+        "cweNote": "Source-stated GHSA database_specific.cwe_ids: CWE-22. GitHub review is provider metadata, not local human verification.",
+        "affectedVersions": "[{\"package\":{\"ecosystem\":\"crates.io\",\"name\":\"rustfs\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"1.0.0-alpha.13\"},{\"fixed\":\"1.0.0-alpha.79\"}]}],\"database_specific\":{\"last_known_affected_version_range\":\"<= 1.0.0-alpha.78\"}}]",
+        "method": "AI-assisted-manual-curation"
+      }
+    },
+    {
+      "path": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-qqmv-5p3g-px89.json",
+      "extraction": {
+        "vulnClass": "IDOR/BOLA",
+        "technology": "Directus; npm directus; TUS resumable file uploads /files/tus",
+        "rootCause": "The source states that the TUS controller checks collection-level permission on directus_files but omits item-level authorization for the existing UUID being replaced. The standard REST upload route enforces row rules, leaving a weaker alternative path to the same stored resource.",
+        "preconditions": "Authenticated user with basic file-upload/TUS permissions, reachable TUS endpoint and an existing file UUID. Host policy: own accounts A/B and a disposable canary file, with A owning the target and B lacking row-level update permission. Do not overwrite real user or administrative files.",
+        "discovery": "Source-derived method: compare the standard REST upload route with the TUS resumable replacement path for the same existing file UUID. Confirm the stronger route rejects B, then assess whether the alternative path permits replacement. The advisory does not provide complete wire-level TUS request/offset/metadata steps; those are not invented.",
+        "verification": "Source effect is deletion/replacement of stored bytes and update of filename/type/size metadata. Host inference: preserve pre-state ownership+canary hash, the unauthorized replacement receipt and owner-side post-state read/hash, then a corresponding authorized baseline and negative control. Metadata/status alone is not proof of byte overwrite.",
+        "falsePositive": "Rule out an intentionally writable/shared file or a caller with actual row-level update permission. Uploading a new caller-owned file is not the reported overwrite. Disabled TUS, unsupported protocol steps or transport failure is not evidence that all alternate upload paths enforce authorization.",
+        "bypass": "A weaker alternate upload controller bypasses item/row-level rules correctly enforced on the standard REST path. No WAF or authentication-cookie bypass is stated.",
+        "constraints": "Source affected metadata is before11.16.1; workaround TUS_ENABLED=false. Exact resumable protocol steps are not stated, so current JSON workflow must not claim to execute this exact TUS PoC without a reviewed protocol adapter. Keep write tests disposable and resettable; no source claim was independently reproduced.",
+        "key": "ghsa-qqmv-5p3g-px89",
+        "cweId": "CWE-863",
+        "cweNote": "Source-stated GHSA database_specific.cwe_ids: CWE-863. GitHub review is provider metadata, not local human verification.",
+        "affectedVersions": "[{\"package\":{\"ecosystem\":\"npm\",\"name\":\"directus\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"0\"},{\"fixed\":\"11.16.1\"}]}]}]",
+        "method": "AI-assisted-manual-curation"
+      }
+    }
+  ]
+}

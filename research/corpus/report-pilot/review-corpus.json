@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-report-corpus-curation-review",
+  "reviewer": "independent-ai-source-review",
+  "reviewedAt": "2026-10-25T20:18:41.692904+00:00",
+  "manifestPath": "research/corpus/report-pilot/corpus-manifest.json",
+  "manifestSha256": "9af58998e8cea538ba06f00a1bc91f8c87568b30143e9c0977edc86e45b87d40",
+  "decision": "approved",
+  "reviewBasis": "independent AI comparison of exact curated fields against ten pinned acquired source files; all source/fragment bytes and license namespace proofs independently recomputed",
+  "verifiedByHuman": false,
+  "pocExecuted": false,
+  "networkUsedForReview": false,
+  "productionDatabaseMutated": false,
+  "checks": {
+    "documentSourceSha256AndGitBlobSha1": 10,
+    "originalSourceLineSpansSha256": 34,
+    "extractionsRead": 10,
+    "metadataOnlyHackerOneItems": 4,
+    "sourceAndLicenseNamespacesMatchAcquisition": true,
+    "originalEscapedJsonLineSpansPreserved": true,
+    "allFragmentIdsUniqueAndDocumentLocal": true,
+    "allExtractionKeysUnique": true,
+    "noHackerOneFulltextOrSkillClaim": true,
+    "sourceNarrativeVsMaintainedVersionQualificationsRetained": true,
+    "hostInferenceAndCapabilityConstraintsExplicit": true,
+    "semanticPoCReproductionClaimAbsent": true
+  },
+  "correctedBeforeApproval": [
+    {
+      "previousManifestSha256": "3bb53d6bd7c582d00064b16b37d12824df2f4421265a833523fe59b6ad319e38",
+      "document": "GHSA-pq29-69jg-9mxc",
+      "fix": "Source reports outside-path reads; in-volume comparison now explicitly host inference. file.len()>=offset+length is distinguished from check_path_length(path-string-length)."
+    },
+    {
+      "previousManifestSha256": "3bb53d6bd7c582d00064b16b37d12824df2f4421265a833523fe59b6ad319e38",
+      "document": "GHSL-2023-085-libssh",
+      "fix": "Docker/local execution requirement now applies to reproducing the published demo, not the universal remote SSH attack precondition."
+    }
+  ],
+  "requiredCorrections": [],
+  "nonblockingNotes": [
+    {
+      "document": "GHSA-jxm3-pmm2-9gf6",
+      "field": "rootCause",
+      "note": "Prefer object-specific action permission terminology over a universal owner-only model in future revisions. Current explicit permission/shared-content controls prevent a blanket owner-only testing conclusion."
+    }
+  ],
+  "licenseProofs": [
+    {
+      "sourceId": "SRC-0020",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/LICENSE.md",
+      "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94"
+    },
+    {
+      "sourceId": "SRC-0021",
+      "license": "MIT",
+      "localPath": "research/corpus/report-pilot/sources/ghsl-c63e6ad/LICENSE.md",
+      "sha256": "16a8cc96e6b683a718e2f5638ffdd408c94867f0aaef4c0f80378c4616dd5220"
+    }
+  ],
+  "reviewedDocuments": [
+    {
+      "sourceId": "SRC-0020",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-f82v-jwr5-mffw.json",
+      "sourceSha256": "4c4e83fa19d0493d2844e2d980220655d2a81d50bb1f3200f9b7b6e424375914",
+      "gitBlobSha1": "f9b9347552e75be137f3419ff7ca0dd738f38dc0",
+      "extractionKeys": [
+        "nextjs-middleware-subrequest-authorization"
+      ]
+    },
+    {
+      "sourceId": "SRC-0020",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-5mj8-gf6m-fhw8.json",
+      "sourceSha256": "3f44969a8fcdcd50719cfd506a191232827556636fa8c4c98b33f8677847fbc1",
+      "gitBlobSha1": "04b3452010ccaeff14592a55f2daf4be487a738e",
+      "extractionKeys": [
+        "9router-client-address-header-auth-bypass"
+      ]
+    },
+    {
+      "sourceId": "SRC-0020",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-jxm3-pmm2-9gf6.json",
+      "sourceSha256": "e09f4df5dcfba38f3cf1b543b56e7711bb918affcc8f762994c5f4e2e84fb08a",
+      "gitBlobSha1": "b4e5103bc005b8fcb233dbde2b6141eccefed711",
+      "extractionKeys": [
+        "ghsa-jxm3-pmm2-9gf6"
+      ]
+    },
+    {
+      "sourceId": "SRC-0020",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-8v65-47jx-7mfr.json",
+      "sourceSha256": "e81797343009bb56be7ba77fc35ded7191cab61c29f84f84f5b6e30a5ab4fb5e",
+      "gitBlobSha1": "77c2990891c5bf939c501dfa8f5df16e96a844ae",
+      "extractionKeys": [
+        "ghsa-8v65-47jx-7mfr"
+      ]
+    },
+    {
+      "sourceId": "SRC-0020",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-xvq9-wjp8-hwqf.json",
+      "sourceSha256": "8aca2c0322a768cb5e8e8038a1936941eb189621b9f01cdaef1e90c480a3e071",
+      "gitBlobSha1": "4b064cf7f302eb9aad7bb96c72c7beedd440e282",
+      "extractionKeys": [
+        "ghsa-xvq9-wjp8-hwqf"
+      ]
+    },
+    {
+      "sourceId": "SRC-0020",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-pq29-69jg-9mxc.json",
+      "sourceSha256": "c44c4b9f05792684a1c4d1dab9acc0c95b88ca8dcd3a2db5d4d06b0ab282e359",
+      "gitBlobSha1": "077b2e8d13a6f5e8bd01fa422eb4fb51d8001008",
+      "extractionKeys": [
+        "ghsa-pq29-69jg-9mxc"
+      ]
+    },
+    {
+      "sourceId": "SRC-0020",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-qqmv-5p3g-px89.json",
+      "sourceSha256": "505ebdfc860a1efcd1817058eee1d45e769189d01a1d3e1b5f63ffc9a88b9396",
+      "gitBlobSha1": "e3fe2e4ce6de876c7fd5b0ff14c30fa4e90af04c",
+      "extractionKeys": [
+        "ghsa-qqmv-5p3g-px89"
+      ]
+    },
+    {
+      "sourceId": "SRC-0020",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-34r5-q4jw-r36m.json",
+      "sourceSha256": "4fd6cf773945d9430023a08d41391f01d615e5ed4c2f83992cf154ba97ae4f46",
+      "gitBlobSha1": "e4f5fedb49715c27099a0c0e3818727a334b737c",
+      "extractionKeys": [
+        "samlify-element-text-xml-attribute-injection"
+      ]
+    },
+    {
+      "sourceId": "SRC-0021",
+      "localPath": "research/corpus/report-pilot/sources/ghsl-c63e6ad/GHSL-2021-074-polkit.md",
+      "sourceSha256": "ff82080eaf39ced9a9d238259671e5db2b7eb414974869f76e2fc20547797b4a",
+      "gitBlobSha1": "8e3bc58043ab246e027dc2929f591a9b9589e89d",
+      "extractionKeys": [
+        "polkit-local-dbus-privileged-account-poc"
+      ]
+    },
+    {
+      "sourceId": "SRC-0021",
+      "localPath": "research/corpus/report-pilot/sources/ghsl-c63e6ad/GHSL-2023-085-libssh.md",
+      "sourceSha256": "15fde2e92181c260ff4d1b0da28d7e17a071395a8d125dd84cf22a27fbc69481",
+      "gitBlobSha1": "6cfb209e708c4366743d67292f3ceb7fa13e83f7",
+      "extractionKeys": [
+        "libssh-memory-pressure-public-key-auth-bypass"
+      ]
+    }
+  ],
+  "approvalScope": "Exact extraction/source fidelity and provenance only; no human verification, legal advice, implementation certification, successful harness vulnerability discovery, source PoC reproduction or later-manifest approval.",
+  "constraints": [
+    "No arbitrary-header, binary TUS, raw signed RPC, SAML/XML, SSH, shell or local-execution capability is granted by these references.",
+    "Missing payload/version/root-cause details remain not-stated; GitHub provider review is not local human verification.",
+    "HackerOne entries remain title/URL/access metadata only; no full report body, comments, attachments, extraction or method claim.",
+    "The importer must still apply current source/item/document/URL/holdout/license SQL gates, dry plan and backup; this content review does not authorize bypassing admission."
+  ]
+}

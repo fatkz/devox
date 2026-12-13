@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "kind": "harness-knowledge-pilot-audit",
+  "generated_at": "2026-10-25T16:33:06.341Z",
+  "manifest_digest": "bc8636406af1d3624686e0cf6cbac811017b4a82211ae3e0ea044a89e9af8d70",
+  "manifest_path": "research/corpus/harness-pilot/sources.manifest.json",
+  "database": {
+    "path": "deliverables/vuln_knowledge_base.db",
+    "backup": {
+      "path": "/Users/devo/Desktop/bitirme/deliverables/backups/vuln_knowledge_base.pre-pilot.bc8636406af1.1792945986330.db",
+      "sha256": "c73cbf6d06655151ed818ee7a90797c2e482164605c1456465af2fa01221f303",
+      "bytes": 3457024
+    }
+  },
+  "sources": [
+    {
+      "source_id": "SRC-0319",
+      "name": "OWASP Web Security Testing Guide (WSTG)",
+      "repository": "https://github.com/OWASP/wstg",
+      "revision": "6664009ef074ee08f349b9da1909acc4340c0e18",
+      "revision_date": "2026-10-23T21:31:22Z",
+      "release_tag": "v4.2",
+      "license": "CC-BY-SA-4.0",
+      "license_sha256": "9312b09a6848f26c6046652238ddd6b32ea2124847faed48854c375c5194238d",
+      "retrieval": "project-local git snapshot research/corpus/wstg (shallow, pinned commit)",
+      "retrieval_verified_by": "git hash-object of local file == GitHub tree blob SHA-1 via gh api repos/OWASP/wstg/git/trees/<rev>"
+    },
+    {
+      "source_id": "SRC-0312",
+      "name": "OWASP Application Security Verification Standard (ASVS)",
+      "repository": "https://github.com/OWASP/ASVS",
+      "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+      "revision_date": "2025-05-30T09:34:29Z",
+      "release_tag": "v5.0.0_release",
+      "license": "CC-BY-SA-4.0",
+      "license_sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "retrieval": "authenticated gh api repos/OWASP/ASVS/contents/<path>?ref=v5.0.0_release",
+      "retrieval_verified_by": "local file git blob sha1 == GitHub tree blob sha at the pinned tag commit"
+    }
+  ],
+  "documents": [
+    {
+      "docId": "doc_pilot_d9fcdbb2bae13507",
+      "itemId": "itm_pilot_261af9b4cbcaf2e8",
+      "url": "https://github.com/OWASP/wstg/blob/6664009ef074ee08f349b9da1909acc4340c0e18/document/4-Web_Application_Security_Testing/12-API_Testing/02-API_Broken_Object_Level_Authorization.md",
+      "sha256": "25760d7ed5fcccc31155a8ffd39ee9a32716ee993f77fd954525ec8225e3feff",
+      "inserted": true
+    },
+    {
+      "docId": "doc_pilot_779fe3d57e93e136",
+      "itemId": "itm_pilot_6c74ba463f15f908",
+      "url": "https://github.com/OWASP/wstg/blob/6664009ef074ee08f349b9da1909acc4340c0e18/document/4-Web_Application_Security_Testing/12-API_Testing/04-API_Broken_Function_Level_Authorization.md",
+      "sha256": "72b58de000fbc99ff4640731edcb6695d73666c2dc0fa6561e954d334ec92b49",
+      "inserted": true
+    },
+    {
+      "docId": "doc_pilot_75ce1c07bbf57e28",
+      "itemId": "itm_pilot_ac10719af946f3a6",
+      "url": "https://github.com/OWASP/ASVS/blob/5cf9b032440be53ce345ab3c130fda46ba1ce7a2/5.0/en/0x17-V8-Authorization.md",
+      "sha256": "60c188b1703cab2086841d8f1b4adc0ededf66ed38c676a11bb92347646b5330",
+      "inserted": true
+    }
+  ],
+  "extractions": [
+    {
+      "extractionId": "ext_pilot_bola_0001",
+      "docId": "doc_pilot_d9fcdbb2bae13507",
+      "itemId": "itm_pilot_261af9b4cbcaf2e8",
+      "fragments": 10,
+      "inserted": true
+    },
+    {
+      "extractionId": "ext_pilot_bfla_0001",
+      "docId": "doc_pilot_779fe3d57e93e136",
+      "itemId": "itm_pilot_6c74ba463f15f908",
+      "fragments": 9,
+      "inserted": true
+    },
+    {
+      "extractionId": "ext_pilot_asvs_authz_0001",
+      "docId": "doc_pilot_75ce1c07bbf57e28",
+      "itemId": "itm_pilot_ac10719af946f3a6",
+      "fragments": 5,
+      "inserted": true
+    }
+  ],
+  "skills": [
+    {
+      "skillId": "skl_pilot_52bbba101833a73a",
+      "slug": "pilot-bola-object-authorization",
+      "status": "draft",
+      "artifactDigest": "946756e0fad4ddab7da32ca030c295b9266b994e2c57b6c4cfd74d172b9286ac",
+      "extractedFrom": [
+        "ext_pilot_bola_0001"
+      ]
+    },
+    {
+      "skillId": "skl_pilot_e0a4e31652ecf262",
+      "slug": "pilot-bfla-function-authorization",
+      "status": "draft",
+      "artifactDigest": "165aab6287cb65179570599393835a71be77a52a87b08fea2da1cc411cd7c252",
+      "extractedFrom": [
+        "ext_pilot_bfla_0001"
+      ]
+    },
+    {
+      "skillId": "skl_pilot_17e000de62d52622",
+      "slug": "pilot-authorization-design-verification",
+      "status": "draft",
+      "artifactDigest": "ddf72731b21066522b3eae528c0218099e32e27e02b54a8bf7bdee51c4b875d7",
+      "extractedFrom": [
+        "ext_pilot_asvs_authz_0001"
+      ]
+    }
+  ],
+  "integrity": {
+    "extractions_verified_by_human": 0,
+    "extractor_model": "manual-curation@knowledge-pilot",
+    "independent_review_performed": false,
+    "published_skills": 0,
+    "loadable_skill_statuses": [
+      "reviewed",
+      "published"
+    ]
+  },
+  "honest_limitations": [
+    "The extractions were manually curated from the cited fragments; no language model produced them and no provider credential was used.",
+    "No independent human review has happened yet, so every skill row is 'draft' and is refused by the knowledge reader.",
+    "The pilot covers three documents from two sources and is not coverage of either corpus.",
+    "Fields the sources do not state are recorded as 'not stated in source'; analyst mappings (for example the CWE identifiers) are labelled as such in the extraction notes.",
+    "The ASVS extraction restates verification requirements; its step order is an analyst mapping, not a procedure printed in the source."
+  ]
+}

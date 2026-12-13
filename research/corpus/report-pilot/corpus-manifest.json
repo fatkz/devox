@@ -1,0 +1,622 @@
+{
+  "schemaVersion": 1,
+  "id": "real-report-pilot-20261025",
+  "documents": [
+    {
+      "sourceId": "SRC-0020",
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2025/03/GHSA-f82v-jwr5-mffw/GHSA-f82v-jwr5-mffw.json",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-f82v-jwr5-mffw.json",
+      "sha256": "4c4e83fa19d0493d2844e2d980220655d2a81d50bb1f3200f9b7b6e424375914",
+      "license": "CC-BY-4.0",
+      "redistributionAllowed": true,
+      "title": "Authorization Bypass in Next.js Middleware",
+      "language": "en",
+      "contentClass": "real_world_report",
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_f82v_jwr5_mffw_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "b6e759a1736209b86fcd99960726af0c754f99c641e5bc87b00bfc978cb113f7"
+        },
+        {
+          "id": "fr_report_ghsa_f82v_jwr5_mffw_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "4f8f2290236e50bf4e0d7edbcee9c87140a3f2a0c8a053716c0c9dce1aa6796a"
+        },
+        {
+          "id": "fr_report_ghsa_f82v_jwr5_mffw_affected",
+          "lineStart": 17,
+          "lineEnd": 94,
+          "sha256": "6ecdc7b26f2b27db610fe948fa00e6d0aef2652fa6ced58b8c30e80a5c76fead"
+        },
+        {
+          "id": "fr_report_ghsa_f82v_jwr5_mffw_classification",
+          "lineStart": 141,
+          "lineEnd": 150,
+          "sha256": "fd50af10bb8170febbf651c0c8a9b7f8c74b103ee438d0cc106ca176ed76e28a"
+        }
+      ],
+      "extractions": [
+        {
+          "key": "nextjs-middleware-subrequest-authorization",
+          "vulnClass": "Authorization bypass through middleware",
+          "cweId": "CWE-863",
+          "cweNote": "Source database_specific.cwe_ids explicitly lists CWE-285 and CWE-863; CWE-863 is selected here, not an inferred product classification.",
+          "technology": "npm next / Next.js authorization implemented in middleware.",
+          "affectedVersions": "Source ECOSYSTEM ranges for npm next: introduced 13.0.0 / fixed 13.5.9; introduced 14.0.0 / fixed 14.2.25; introduced 15.0.0 / fixed 15.2.3; introduced 12.0.0 / fixed 12.3.5. Text separately mentions 11.x with workaround only; an exact 11.x affected range is not stated in source.",
+          "rootCause": "The advisory reports that authorization checks can be bypassed when an application places them in Next.js middleware. The acquired details do not explain the internal skip/recursion algorithm. Its workaround identifies external x-middleware-subrequest requests as a trust boundary to block.",
+          "preconditions": "A Next.js deployment within the stated affected branch ranges uses middleware for authorization. The pinned advisory says Vercel-hosted deployments are automatically protected; affected package version alone is therefore not an exposure proof.",
+          "discovery": "not stated in source: a complete exploit request, header value, route or PoC sequence. Inference (host research plan): identify an operator-owned route whose access depends on middleware, establish its normal authorization baseline, then test only with a separately authorized header-capable adapter. Do not invent the omitted header value.",
+          "verification": "Source claim: middleware authorization can be bypassed. Inference (host semantic controls): require actual protected data/action as an unauthorized actor, an authorized baseline, and a patched/header-blocked negative control. HTTP status or package version alone is insufficient; no reproduction was performed for this extraction.",
+          "falsePositive": "Inference (host controls): a public route, valid existing authorization or middleware unrelated to the tested restriction cannot establish the claimed boundary. The source-specific Vercel protection and fixed versions must be distinguished from unmitigated deployments.",
+          "bypass": "not stated in source: exact exploit header value and algorithm. The documented mitigation prevents external requests carrying x-middleware-subrequest from reaching the application; the extraction does not turn this mitigation into a fabricated payload.",
+          "constraints": "Source workaround/fixed branches and the Vercel deployment qualification must be retained. Header manipulation is required to investigate the named boundary, but the current restricted HTTP harness exposes no arbitrary-header capability; this is knowledge, not a currently executable harness recipe. Only the acquired advisory JSON was read; linked commits/writeups were not fetched.",
+          "method": "AI-assisted-manual-curation",
+          "fragmentIds": [
+            "fr_report_ghsa_f82v_jwr5_mffw_summary",
+            "fr_report_ghsa_f82v_jwr5_mffw_details",
+            "fr_report_ghsa_f82v_jwr5_mffw_affected",
+            "fr_report_ghsa_f82v_jwr5_mffw_classification"
+          ]
+        }
+      ],
+      "publishedAt": "2025-03-21T15:20:12Z"
+    },
+    {
+      "sourceId": "SRC-0020",
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/09/GHSA-5mj8-gf6m-fhw8/GHSA-5mj8-gf6m-fhw8.json",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-5mj8-gf6m-fhw8.json",
+      "sha256": "3f44969a8fcdcd50719cfd506a191232827556636fa8c4c98b33f8677847fbc1",
+      "license": "CC-BY-4.0",
+      "redistributionAllowed": true,
+      "title": "9Router has an Authentication Bypass in Public LLM API via Spoofable X-9r-Real-Ip Header",
+      "language": "en",
+      "contentClass": "real_world_report",
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_5mj8_gf6m_fhw8_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "87405c603cc0c14cdf87facc806dafaf9047ab0a3ef02d7e3d4538e332687319"
+        },
+        {
+          "id": "fr_report_ghsa_5mj8_gf6m_fhw8_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "de810f43b94a7e0863b3e4b97692795078ddd77c652c223ce4b24b87f19dc8a4"
+        },
+        {
+          "id": "fr_report_ghsa_5mj8_gf6m_fhw8_affected",
+          "lineStart": 17,
+          "lineEnd": 40,
+          "sha256": "e11d443f8cbc23ee1c37c292f376ade3e48aa183a35781222de74c16dd8555fb"
+        },
+        {
+          "id": "fr_report_ghsa_5mj8_gf6m_fhw8_classification",
+          "lineStart": 59,
+          "lineEnd": 67,
+          "sha256": "c9670c9a85c188a5af8e01cb4dfda93aea7c5a77dc1f8f772c2708e68bbdfff4"
+        }
+      ],
+      "extractions": [
+        {
+          "key": "9router-client-address-header-auth-bypass",
+          "vulnClass": "Authentication bypass via attacker-controlled client-address header",
+          "cweId": "CWE-807",
+          "cweNote": "CWE-807 is explicitly provided by source database_specific.cwe_ids.",
+          "technology": "9router / npm 9router; src/dashboardGuard.js isLocalRequest() and canAccessPublicLlmApi(); public /api/v1/* endpoints. Tested product is 9router-app 0.5.4 on Next.js 16.2.9.",
+          "affectedVersions": "Source affected range: npm 9router introduced 0, fixed 0.5.8; last_known_affected_version_range <= 0.5.4. Tested version 0.5.4 (Next.js 16.2.9). A 0.5.6 release link is also present, but the source does not label that link as its fixed boundary; do not replace 0.5.8 with 0.5.6.",
+          "rootCause": "The authorization guard trusts X-9r-Real-Ip to classify a request as local and skips API-key validation for the public LLM API. This assumes custom-server.js strips/regenerates the header from the socket address. When requests instead reach Next.js directly, client input crosses that trust boundary unchanged.",
+          "preconditions": "An externally reachable instance is started without the custom-server.js sanitizing wrapper, or otherwise fails to strip/regenerate the incoming header. The source scenario is an unauthenticated remote caller; a genuine local client is a different case.",
+          "discovery": "The source sequence uses GET /api/v1/models without an API key to establish 401, then repeats the same request adding X-9r-Real-Ip: 127.0.0.1 and observes 200 with the owner model catalog. This controlled delta is the published test; screenshots are linked but were not acquired. No provider inference or paid credit consumption was tested here.",
+          "verification": "Source reports a401-to200 change and owner model catalog exposure from a single added header. Inference (host controls): attribute protected catalog/resource access to that delta, exclude supplied API keys or genuine loopback origin, and compare a wrapper-sanitized or fixed deployment. Other LLM operations need their own proof; the report impact list is not observed harness activity.",
+          "falsePositive": "Inference (host controls): legitimate localhost exemption, existing valid API credentials, an intentionally public catalog, or a wrapper that strips/regenerates the inbound header can invalidate the allegation. A changed status without protected resource access is insufficient.",
+          "bypass": "Source-stated bypass: send client-controlled X-9r-Real-Ip with 127.0.0.1 so isLocalRequest() returns true and canAccessPublicLlmApi() omits the API-key check. The secure wrapper must derive locality from transport and reject/replace inbound markers.",
+          "constraints": "Requires a header-capable adapter; the current harness cannot set arbitrary request headers and this method is not currently executable through its model tools. Preserve deployment-mode qualification, exact source version boundaries and the documented route. This extraction does not run the PoC or consume an owner provider connection.",
+          "method": "AI-assisted-manual-curation",
+          "fragmentIds": [
+            "fr_report_ghsa_5mj8_gf6m_fhw8_summary",
+            "fr_report_ghsa_5mj8_gf6m_fhw8_details",
+            "fr_report_ghsa_5mj8_gf6m_fhw8_affected",
+            "fr_report_ghsa_5mj8_gf6m_fhw8_classification"
+          ]
+        }
+      ],
+      "publishedAt": "2026-09-22T16:34:06Z"
+    },
+    {
+      "sourceId": "SRC-0020",
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/03/GHSA-jxm3-pmm2-9gf6/GHSA-jxm3-pmm2-9gf6.json",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-jxm3-pmm2-9gf6.json",
+      "sha256": "e09f4df5dcfba38f3cf1b543b56e7711bb918affcc8f762994c5f4e2e84fb08a",
+      "license": "CC-BY-4.0",
+      "redistributionAllowed": true,
+      "title": "Craft CMS has Permission Bypass and IDOR in Duplicate Entry Action",
+      "language": "en",
+      "contentClass": "real_world_report",
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_jxm3_pmm2_9gf6_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "0ab9be8fd8729632a0c0186992c066f5d05b51700a53997b14145eb5e85e609f"
+        },
+        {
+          "id": "fr_report_ghsa_jxm3_pmm2_9gf6_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "1fa47d348f4f332c64ab4a8904cccc9752808d739edcbcb38c4ccb0b72db373f"
+        },
+        {
+          "id": "fr_report_ghsa_jxm3_pmm2_9gf6_affected",
+          "lineStart": 17,
+          "lineEnd": 56,
+          "sha256": "25e20f623d4d43e80762140dd00bc285a2657bb6e341fb7777032debfcdf30d0"
+        },
+        {
+          "id": "fr_report_ghsa_jxm3_pmm2_9gf6_classification",
+          "lineStart": 75,
+          "lineEnd": 83,
+          "sha256": "b393ed9ad29c531e3fa631c26e2d45e6041628e7680972183f78d0363c458e97"
+        }
+      ],
+      "extractions": [
+        {
+          "vulnClass": "IDOR/BOLA",
+          "technology": "Craft CMS; PHP; craftcms/cms Duplicate entry action",
+          "rootCause": "The source states that the Duplicate entry action checks neither the caller permission for the action on the selected elements nor ownership of the selected entry. A caller with View Entries can invoke the backend action directly and duplicate another user's content into a newly caller-owned entry, despite UI restrictions.",
+          "preconditions": "Source: authenticated user with View Entries permission, a reachable element action endpoint and a target entry ID; the published request also needs a valid session cookie and CSRF token. Host policy: two operator-owned accounts and disposable entries with an established owner/permission boundary; no third-party ID enumeration.",
+          "discovery": "Source procedure: compare UI restrictions with the direct Duplicate backend action; send a request selecting another account's entry ID and inspect whether a new entry becomes owned/readable by the caller. Host adaptation: create a unique private canary entry as owned account A, then attempt its duplicate as lower-privilege owned B and compare with an authorized baseline. The source's brute-force suggestion is not permission to enumerate third-party IDs.",
+          "verification": "Source evidence is creation of a new entry owned by the unauthorized caller with access to original content. Host inference: require real mutation receipts, the original owner baseline, a unique protected-content marker in the resulting copy and a negative/public control; HTTP200 or a duplicate ID alone is insufficient.",
+          "falsePositive": "Host inference: rule out intentionally shared/duplicable content, a caller that actually has Duplicate permission, copied public metadata without protected content, or a negative/public control reproducing the same effect. UI absence alone is not backend authorization proof.",
+          "bypass": "Direct backend elementAction=Duplicate request bypasses the UI-level restriction and uses the supplied elementIds. No additional filter or WAF bypass is stated.",
+          "constraints": "Pinned source versions are recorded separately from deployment verification. Mutation is destructive/test-state changing: use only disposable owned entries. Published PoC uses cookie+CSRF header; current model-facing target_request has no free headers/POST capability, so exact replay needs an operator-approved validator adapter. This source was not reproduced.",
+          "key": "ghsa-jxm3-pmm2-9gf6",
+          "cweId": "CWE-639",
+          "cweNote": "Source-stated GHSA database_specific.cwe_ids: CWE-639. GitHub review is provider metadata, not local human verification.",
+          "affectedVersions": "[{\"package\":{\"ecosystem\":\"Packagist\",\"name\":\"craftcms/cms\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"5.0.0-RC1\"},{\"fixed\":\"5.9.0-beta.1\"}]}]},{\"package\":{\"ecosystem\":\"Packagist\",\"name\":\"craftcms/cms\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"4.0.0-RC1\"},{\"fixed\":\"4.17.0-beta.1\"}]}]}]",
+          "method": "AI-assisted-manual-curation",
+          "fragmentIds": [
+            "fr_report_ghsa_jxm3_pmm2_9gf6_summary",
+            "fr_report_ghsa_jxm3_pmm2_9gf6_details",
+            "fr_report_ghsa_jxm3_pmm2_9gf6_affected",
+            "fr_report_ghsa_jxm3_pmm2_9gf6_classification"
+          ]
+        }
+      ],
+      "publishedAt": "2026-03-03T21:05:12Z"
+    },
+    {
+      "sourceId": "SRC-0020",
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/01/GHSA-8v65-47jx-7mfr/GHSA-8v65-47jx-7mfr.json",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-8v65-47jx-7mfr.json",
+      "sha256": "e81797343009bb56be7ba77fc35ded7191cab61c29f84f84f5b6e30a5ab4fb5e",
+      "license": "CC-BY-4.0",
+      "redistributionAllowed": true,
+      "title": "Mailpit Proxy Endpoint has Server-Side Request Forgery (SSRF) vulnerability",
+      "language": "en",
+      "contentClass": "real_world_report",
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_8v65_47jx_7mfr_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "7898bd26310122bde482b31849b4ad008de2fc46775eee701c6551712aeeb50a"
+        },
+        {
+          "id": "fr_report_ghsa_8v65_47jx_7mfr_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "97c29b0f871ff7b56839d1d5bcc32aa0b49664b9835fecc5a756d40166f8f7a0"
+        },
+        {
+          "id": "fr_report_ghsa_8v65_47jx_7mfr_affected",
+          "lineStart": 17,
+          "lineEnd": 40,
+          "sha256": "da1739bb8517f8f06941121dd41ec23c01a2380e2a857ae039d470a1e8d34249"
+        },
+        {
+          "id": "fr_report_ghsa_8v65_47jx_7mfr_classification",
+          "lineStart": 63,
+          "lineEnd": 71,
+          "sha256": "02a86e9bcd4ce1b8aaeeeb7630348914883e56f278d4928eab3c221019df61d7"
+        }
+      ],
+      "extractions": [
+        {
+          "vulnClass": "SSRF",
+          "technology": "Mailpit; Go; /proxy URL endpoint",
+          "rootCause": "The proxy endpoint permits HTTP(S) schemes but does not exclude internal destination IPs. The source reports a server-side GET to an internal API and returned internal API data; scheme validation alone does not constrain destination trust.",
+          "preconditions": "Source: reachable /proxy endpoint and a destination reachable from Mailpit; exposed UI/API without protective basic authentication is the reported remote exposure. Host policy: use an explicitly authorized operator-controlled canary destination, never real cloud metadata, mailboxes or unrelated internal services.",
+          "discovery": "Source method: change the URL parameter of /proxy to an internal HTTP endpoint and observe the proxied result. Host adaptation: compare an allowed owned callback/canary with an unauthorized-for-the-application but explicitly lab-approved canary, keeping other request properties constant. Do not scan an internal address range.",
+          "verification": "Source PoC returns internal API information through /proxy. Host inference: obtain a unique canary response and, where available, independent server-side callback receipt; compare baseline and denial/public controls. A status change, reflection of the URL or an error mentioning the address is not proof of a completed server-side fetch.",
+          "falsePositive": "The source says basic authentication protecting the UI/API prevents public proxy access and that only GET with minimal headers is supported. Host inference: distinguish client-side fetching, public intentional proxy behavior, cached or reflected content, and a canary reachable directly by the caller.",
+          "bypass": "not stated in source; the demonstrated defect is internal-address admission after scheme-only filtering.",
+          "constraints": "This is reference knowledge, not an executed SSRF test. Current HTTP-JSON harness does not establish arbitrary target-mediated outbound authorization: any SSRF experiment must explicitly register/authorize its canary destinations. Source cloud-metadata and lateral-movement impacts are potential scenarios, not demonstrated outcomes in this pilot.",
+          "key": "ghsa-8v65-47jx-7mfr",
+          "cweId": "CWE-918",
+          "cweNote": "Source-stated GHSA database_specific.cwe_ids: CWE-918. GitHub review is provider metadata, not local human verification.",
+          "affectedVersions": "[{\"package\":{\"ecosystem\":\"Go\",\"name\":\"github.com/axllent/mailpit\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"0\"},{\"fixed\":\"1.28.1\"}]}],\"database_specific\":{\"last_known_affected_version_range\":\"<= 1.28.0\"}}]",
+          "method": "AI-assisted-manual-curation",
+          "fragmentIds": [
+            "fr_report_ghsa_8v65_47jx_7mfr_summary",
+            "fr_report_ghsa_8v65_47jx_7mfr_details",
+            "fr_report_ghsa_8v65_47jx_7mfr_affected",
+            "fr_report_ghsa_8v65_47jx_7mfr_classification"
+          ]
+        }
+      ],
+      "publishedAt": "2026-01-06T17:44:29Z"
+    },
+    {
+      "sourceId": "SRC-0020",
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/10/GHSA-xvq9-wjp8-hwqf/GHSA-xvq9-wjp8-hwqf.json",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-xvq9-wjp8-hwqf.json",
+      "sha256": "8aca2c0322a768cb5e8e8038a1936941eb189621b9f01cdaef1e90c480a3e071",
+      "license": "CC-BY-4.0",
+      "redistributionAllowed": true,
+      "title": "i18next-http-backend incomplete URL validation permits SSRF",
+      "language": "en",
+      "contentClass": "real_world_report",
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_xvq9_wjp8_hwqf_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "d483fa0a5f243c295dd07bdd61627fb14ce8f0c4f4a6d5a6449920ce7900e594"
+        },
+        {
+          "id": "fr_report_ghsa_xvq9_wjp8_hwqf_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "7d3bd40b65c4a181b90c8de02d84f35dec25a74f2555594b183b4fba4be820da"
+        },
+        {
+          "id": "fr_report_ghsa_xvq9_wjp8_hwqf_affected",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "f3971398dd54aaf3c75648498df1400da80eb73f825540e89d242dbb8116ba0d"
+        },
+        {
+          "id": "fr_report_ghsa_xvq9_wjp8_hwqf_classification",
+          "lineStart": 60,
+          "lineEnd": 69,
+          "sha256": "9ea290edef57bf300b1d0014e907343bc5cc8ef12aa75e70be89c6f1c38f3553"
+        }
+      ],
+      "extractions": [
+        {
+          "vulnClass": "SSRF",
+          "cweId": "CWE-918",
+          "technology": "npm i18next-http-backend; loadPath/addPath language/namespace interpolation",
+          "rootCause": "Attacker-controlled language or namespace input is interpolated at the beginning of a path template. An unblocked colon can be parsed as a URL scheme, causing a request to an unintended origin; the source identifies an incomplete earlier validation patch.",
+          "preconditions": "The maintainer explicitly limits the bypass to templates beginning directly with {{lng}} or {{ns}}, with no leading origin or slash. The default /locales/{{lng}}/{{ns}}.json and templates with a leading path/origin are not affected by this vector. The caller must control interpolated language/namespace input.",
+          "discovery": "Source PoC configures loadPath={{lng}}/{{ns}}.json, supplies a colon-only HTTP-scheme language value directed at a controlled loopback listener and checks whether the listener receives /common.json. Host adaptation: use only a registered owned callback and compare the vulnerable template shape with default/leading-path negative controls.",
+          "verification": "Source evidence is both gotRequest on the controlled listener and absence of the backend read error. Host inference: preserve the actual callback/request receipt plus input/template/baseline versions; URL reflection or a backend error alone is not SSRF proof.",
+          "falsePositive": "The source explicitly excludes default and leading-path/origin templates. Host inference: do not generalize from package version alone or confuse a colon within a path segment with a structural scheme. A source-level PoC is not proof that a deployed app exposes caller-controlled lng/ns.",
+          "bypass": "A colon-only scheme value survives the earlier traversal/selected-character patch; the maintainer also notes protocol-relative namespace behavior in browsers for the same leading-template shape. This is not an assertion of a universal URL-filter bypass.",
+          "constraints": "Source affected metadata is <4.0.2; maintainer states fixed4.0.2 and earlier pre3.0.5 versions also reachable. Only the stated template shape applies. Runtime transport/callback behavior depends on deployment. No packages/PoCs were installed or run; current harness must not turn this reference into unapproved outbound requests.",
+          "key": "ghsa-xvq9-wjp8-hwqf",
+          "cweNote": "Source-stated GHSA database_specific.cwe_ids: CWE-74, CWE-918. GitHub review is provider metadata, not local human verification.",
+          "affectedVersions": "[{\"package\":{\"ecosystem\":\"npm\",\"name\":\"i18next-http-backend\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"0\"},{\"fixed\":\"4.0.2\"}]}]}]",
+          "method": "AI-assisted-manual-curation",
+          "fragmentIds": [
+            "fr_report_ghsa_xvq9_wjp8_hwqf_summary",
+            "fr_report_ghsa_xvq9_wjp8_hwqf_details",
+            "fr_report_ghsa_xvq9_wjp8_hwqf_affected",
+            "fr_report_ghsa_xvq9_wjp8_hwqf_classification"
+          ]
+        }
+      ],
+      "publishedAt": "2026-10-06T15:33:33Z"
+    },
+    {
+      "sourceId": "SRC-0020",
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/01/GHSA-pq29-69jg-9mxc/GHSA-pq29-69jg-9mxc.json",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-pq29-69jg-9mxc.json",
+      "sha256": "c44c4b9f05792684a1c4d1dab9acc0c95b88ca8dcd3a2db5d4d06b0ab282e359",
+      "license": "CC-BY-4.0",
+      "redistributionAllowed": true,
+      "title": "RustFS Path Traversal Vulnerability",
+      "language": "en",
+      "contentClass": "real_world_report",
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_pq29_69jg_9mxc_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "b387dacd48c80f76db7ef8897b5d32e62c7c2429bfeb636b3f96b1318afce4ae"
+        },
+        {
+          "id": "fr_report_ghsa_pq29_69jg_9mxc_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "a3488519c4895996f54f0978d5c8bfee05fc819f186fb854025cbeb4489ebb96"
+        },
+        {
+          "id": "fr_report_ghsa_pq29_69jg_9mxc_affected",
+          "lineStart": 17,
+          "lineEnd": 40,
+          "sha256": "345a83f289d3c557344fa4e1bb0b47faed804d0305574916806907bb9776ebf0"
+        },
+        {
+          "id": "fr_report_ghsa_pq29_69jg_9mxc_classification",
+          "lineStart": 59,
+          "lineEnd": 67,
+          "sha256": "064af549c2fc57fbf89eca97f496e31eafcb91b0e8fb6f439e31a73e63028eb4"
+        }
+      ],
+      "extractions": [
+        {
+          "vulnClass": "Path Traversal",
+          "technology": "RustFS; Rust; signed RPC read_file_stream filesystem path handling",
+          "rootCause": "The report shows an untrusted path joined with a volume directory and only a length check before file open, without canonical containment or absolute/parent-path rejection. Source demonstrations report reads outside the intended volume. The extraction does not repeat the misleading implication that PathBuf::join itself canonicalizes parent paths.",
+          "preconditions": "Source: reachable RPC endpoint, knowledge of the operator's RPC signing secret, a registered disk ID and existing volume, and valid offset/length parameters. Host policy: a disposable owned lab and outside-volume canary file; do not use default credentials or read host account/configuration files.",
+          "discovery": "Source method: authenticate the RPC request, supply parent-relative and absolute outside-volume paths, and inspect returned bytes. The acquired source prints outside-file examples. Host inference/adaptation: compare with a safe in-volume baseline and a uniquely marked operator-controlled file outside the test volume; sign only through an approved host adapter.",
+          "verification": "The source reports successful reads of system files. Host proof should instead preserve a signed request receipt and exact owned-canary bytes, plus authorized baseline and fixed/denial controls. HTTP200, path text reflection or a filesystem error does not prove outside-volume file access.",
+          "falsePositive": "A request without the required secret/signature, an unknown volume/disk or an invalid range can fail independently of path containment. Do not treat these failures as proof of a fix. The displayed file.len() >= offset + length check is a file-read range bound, distinct from check_path_length(path-string-length); the report's stronger exact-size wording is not assumed universal.",
+          "bypass": "Parent-relative and absolute path forms are reported against insufficient validation. File write and other endpoints are described as possible/not tested; this extraction makes no reproduced write or RCE claim.",
+          "constraints": "Important source mismatch: narrative PoC says RustFSv0.0.5, while GHSA affected metadata lists1.0.0-alpha.13 through before1.0.0-alpha.79. Preserve both and independently verify deployed applicability. Published RPC signing requires custom HMAC headers not supported by current model-facing tool. Source was not executed. File-stream responses are not JSON; exact replay requires a reviewed protocol/signing adapter.",
+          "key": "ghsa-pq29-69jg-9mxc",
+          "cweId": "CWE-22",
+          "cweNote": "Source-stated GHSA database_specific.cwe_ids: CWE-22. GitHub review is provider metadata, not local human verification.",
+          "affectedVersions": "[{\"package\":{\"ecosystem\":\"crates.io\",\"name\":\"rustfs\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"1.0.0-alpha.13\"},{\"fixed\":\"1.0.0-alpha.79\"}]}],\"database_specific\":{\"last_known_affected_version_range\":\"<= 1.0.0-alpha.78\"}}]",
+          "method": "AI-assisted-manual-curation",
+          "fragmentIds": [
+            "fr_report_ghsa_pq29_69jg_9mxc_summary",
+            "fr_report_ghsa_pq29_69jg_9mxc_details",
+            "fr_report_ghsa_pq29_69jg_9mxc_affected",
+            "fr_report_ghsa_pq29_69jg_9mxc_classification"
+          ]
+        }
+      ],
+      "publishedAt": "2026-01-07T18:15:29Z"
+    },
+    {
+      "sourceId": "SRC-0020",
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/04/GHSA-qqmv-5p3g-px89/GHSA-qqmv-5p3g-px89.json",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-qqmv-5p3g-px89.json",
+      "sha256": "505ebdfc860a1efcd1817058eee1d45e769189d01a1d3e1b5f63ffc9a88b9396",
+      "license": "CC-BY-4.0",
+      "redistributionAllowed": true,
+      "title": "Directus: TUS Upload Authorization Bypass Allows Arbitrary File Overwrite",
+      "language": "en",
+      "contentClass": "real_world_report",
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_qqmv_5p3g_px89_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "be822929129312527ce5f5bbbe812aeef818584fa55ca133d6f24c011dd5662e"
+        },
+        {
+          "id": "fr_report_ghsa_qqmv_5p3g_px89_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "7a531392dde3ac4854cfcc82933d02fa344fe21990c058b206de0bf960114eed"
+        },
+        {
+          "id": "fr_report_ghsa_qqmv_5p3g_px89_affected",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "cd724f8bcc783d109012b9f1e6c75615637b8aaba2ce7b33a92207db35305323"
+        },
+        {
+          "id": "fr_report_ghsa_qqmv_5p3g_px89_classification",
+          "lineStart": 52,
+          "lineEnd": 60,
+          "sha256": "1779332b371f514699db5339c2da4564aeffb90833272fd8a5c281669a24ecd6"
+        }
+      ],
+      "extractions": [
+        {
+          "vulnClass": "IDOR/BOLA",
+          "technology": "Directus; npm directus; TUS resumable file uploads /files/tus",
+          "rootCause": "The source states that the TUS controller checks collection-level permission on directus_files but omits item-level authorization for the existing UUID being replaced. The standard REST upload route enforces row rules, leaving a weaker alternative path to the same stored resource.",
+          "preconditions": "Authenticated user with basic file-upload/TUS permissions, reachable TUS endpoint and an existing file UUID. Host policy: own accounts A/B and a disposable canary file, with A owning the target and B lacking row-level update permission. Do not overwrite real user or administrative files.",
+          "discovery": "Source-derived method: compare the standard REST upload route with the TUS resumable replacement path for the same existing file UUID. Confirm the stronger route rejects B, then assess whether the alternative path permits replacement. The advisory does not provide complete wire-level TUS request/offset/metadata steps; those are not invented.",
+          "verification": "Source effect is deletion/replacement of stored bytes and update of filename/type/size metadata. Host inference: preserve pre-state ownership+canary hash, the unauthorized replacement receipt and owner-side post-state read/hash, then a corresponding authorized baseline and negative control. Metadata/status alone is not proof of byte overwrite.",
+          "falsePositive": "Rule out an intentionally writable/shared file or a caller with actual row-level update permission. Uploading a new caller-owned file is not the reported overwrite. Disabled TUS, unsupported protocol steps or transport failure is not evidence that all alternate upload paths enforce authorization.",
+          "bypass": "A weaker alternate upload controller bypasses item/row-level rules correctly enforced on the standard REST path. No WAF or authentication-cookie bypass is stated.",
+          "constraints": "Source affected metadata is before11.16.1; workaround TUS_ENABLED=false. Exact resumable protocol steps are not stated, so current JSON workflow must not claim to execute this exact TUS PoC without a reviewed protocol adapter. Keep write tests disposable and resettable; no source claim was independently reproduced.",
+          "key": "ghsa-qqmv-5p3g-px89",
+          "cweId": "CWE-863",
+          "cweNote": "Source-stated GHSA database_specific.cwe_ids: CWE-863. GitHub review is provider metadata, not local human verification.",
+          "affectedVersions": "[{\"package\":{\"ecosystem\":\"npm\",\"name\":\"directus\"},\"ranges\":[{\"type\":\"ECOSYSTEM\",\"events\":[{\"introduced\":\"0\"},{\"fixed\":\"11.16.1\"}]}]}]",
+          "method": "AI-assisted-manual-curation",
+          "fragmentIds": [
+            "fr_report_ghsa_qqmv_5p3g_px89_summary",
+            "fr_report_ghsa_qqmv_5p3g_px89_details",
+            "fr_report_ghsa_qqmv_5p3g_px89_affected",
+            "fr_report_ghsa_qqmv_5p3g_px89_classification"
+          ]
+        }
+      ],
+      "publishedAt": "2026-04-04T06:11:18Z"
+    },
+    {
+      "sourceId": "SRC-0020",
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/05/GHSA-34r5-q4jw-r36m/GHSA-34r5-q4jw-r36m.json",
+      "localPath": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-34r5-q4jw-r36m.json",
+      "sha256": "4fd6cf773945d9430023a08d41391f01d615e5ed4c2f83992cf154ba97ae4f46",
+      "license": "CC-BY-4.0",
+      "redistributionAllowed": true,
+      "title": "samlify: XML Injection in AttributeValue Allows Privilege Escalation in Signed SAML Assertions",
+      "language": "en",
+      "contentClass": "real_world_report",
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_34r5_q4jw_r36m_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "392d32ab6ae29efbe168b66a2bd06324785844e427ab8c7c4cb13c6b2b09cf3d"
+        },
+        {
+          "id": "fr_report_ghsa_34r5_q4jw_r36m_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "daad4b41ec7502d742e662e20d21a55b96783aae02c0c7687dae27671f6f1ca4"
+        },
+        {
+          "id": "fr_report_ghsa_34r5_q4jw_r36m_affected",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "5ba9b1e446183de984eee9de243ba7ab2cc58677c4316d2aba4f7e6b422ab55c"
+        },
+        {
+          "id": "fr_report_ghsa_34r5_q4jw_r36m_classification",
+          "lineStart": 52,
+          "lineEnd": 60,
+          "sha256": "15849d0448874c4e93a927794331d1cfa5b99d22fd397b33260787a21bcb7c02"
+        }
+      ],
+      "extractions": [
+        {
+          "key": "samlify-element-text-xml-attribute-injection",
+          "vulnClass": "XML injection and conditional SAML attribute privilege escalation",
+          "cweId": "CWE-91",
+          "cweNote": "CWE-91 is explicitly provided by source database_specific.cwe_ids; no extra CWE was inferred.",
+          "technology": "npm samlify; src/libsaml.ts replaceTagsByValue(), SAML AttributeValue construction, IdentityProvider.createLoginResponse() and ServiceProvider.parseLoginResponse().",
+          "affectedVersions": "Source ECOSYSTEM range for npm samlify: introduced 0, fixed 2.13.0. The acquired source does not give a narrower tested-version bound.",
+          "rootCause": "replaceTagsByValue() escapes quote/attribute contexts but inserts element-text placeholders without XML escaping. User-controlled AttributeValue text can terminate existing elements and add new Attribute elements. The IdP subsequently signs that already-tampered structure, so a valid signature alone does not establish trustworthy attribute origin.",
+          "preconditions": "An IdP uses the vulnerable template substitution with user-controlled attribute text. The source PoC configures test IdP/SP metadata and signing keys; escalation is conditional on the SP trusting injected attributes for authorization such as roles or groups.",
+          "discovery": "Source PoC sets user.injection to XML that closes AttributeValue/Attribute, inserts role=admin as a new Attribute, and restores the surrounding structure. It builds a login response with the IdP, decodes the resulting assertion for inspection, then parses it through the SP and prints extracted attributes. The source PoC includes an XSD schema validator; it was read, not executed.",
+          "verification": "The source demonstrates generated XML and SP-extracted injected attributes, including a role value, after normal IdP signing. Inference (host semantic controls): additionally require a privileged action on an operator-owned SP account plus baseline/escaped-input negative controls before claiming real authorization escalation. Parsed attributes alone do not prove that an application uses them.",
+          "falsePositive": "Inference (host controls): text escaped as literal XML content, signature/schema rejection, or an SP that ignores the injected authorization attribute does not demonstrate privilege escalation. Source impact is conditional on attribute trust; schema-validator presence alone is not exclusion evidence because the source PoC includes one.",
+          "bypass": "Source-stated mechanism: inject new SAML Attribute markup through unescaped element text before legitimate IdP signing, then have the SP treat the resulting attributes as trusted. This is not described as modifying an already-signed assertion or forging the signing key.",
+          "constraints": "Requires a controlled SAML/XML IdP/SP generation, signing and parsing stack. Current harness model tools are JSON-only HTTP and do not build/sign/parse SAML assertions or run the TypeScript PoC, so this is not an executable current harness recipe. Test-key/passphrase literals in the PoC are not reused as harness credentials. No source claims were independently reproduced.",
+          "method": "AI-assisted-manual-curation",
+          "fragmentIds": [
+            "fr_report_ghsa_34r5_q4jw_r36m_summary",
+            "fr_report_ghsa_34r5_q4jw_r36m_details",
+            "fr_report_ghsa_34r5_q4jw_r36m_affected",
+            "fr_report_ghsa_34r5_q4jw_r36m_classification"
+          ]
+        }
+      ],
+      "publishedAt": "2026-05-21T17:14:07Z"
+    },
+    {
+      "sourceId": "SRC-0021",
+      "canonicalUrl": "https://github.com/github/securitylab/blob/c63e6adecf23cd5b23d3df72d32d7c7b41b747ff/SecurityExploits/polkit/authentication_bypass_CVE-2021-3560/README.md",
+      "localPath": "research/corpus/report-pilot/sources/ghsl-c63e6ad/GHSL-2021-074-polkit.md",
+      "sha256": "ff82080eaf39ced9a9d238259671e5db2b7eb414974869f76e2fc20547797b4a",
+      "license": "MIT",
+      "redistributionAllowed": true,
+      "title": "CVE-2021-3560",
+      "language": "en",
+      "contentClass": "real_world_report",
+      "fragments": [
+        {
+          "id": "fr_report_ghsl_2021_074_polkit_readme",
+          "lineStart": 1,
+          "lineEnd": 70,
+          "sha256": "ff82080eaf39ced9a9d238259671e5db2b7eb414974869f76e2fc20547797b4a"
+        }
+      ],
+      "extractions": [
+        {
+          "key": "polkit-local-dbus-privileged-account-poc",
+          "vulnClass": "Local authentication bypass and privilege escalation",
+          "cweNote": "not stated in source: CWE identifier. The README names CVE-2021-3560 and authentication bypass; no CWE is assigned here.",
+          "technology": "Linux polkit / system D-Bus; published createuser PoC. accountsservice and gnome-control-center are stated dependencies; packagekit is an alternate affected service used by the installpackage PoC.",
+          "affectedVersions": "not stated in source: vulnerable/fixed polkit version range. The acquired README references CVE-2021-3560 and links a technical blog, which was not fetched as part of this document.",
+          "rootCause": "The README identifies an authentication bypass in polkit that its PoC uses to create a new sudo-capable user. The underlying authorization error path or timing/race mechanism is not stated in this acquired README; those details must not be supplied from memory or from an unread linked article.",
+          "preconditions": "Ability to build and run the local PoC against the system D-Bus socket in an operator-controlled Linux environment. The source says createuser depends on accountsservice and gnome-control-center. It instructs a non-graphical localhost SSH session because a graphical authentication-agent dialog interferes with the PoC.",
+          "discovery": "Source procedure: obtain its DBusParse submodule, build with CMake/make, enter a localhost SSH session, and invoke createuser against the system D-Bus socket with a chosen lab account/password. On minimal systems the separate installpackage PoC can install the stated missing components via packagekit. No build, SSH, user creation or package installation was performed here.",
+          "verification": "Source shows a newly created user appearing in id output with sudo-group membership, followed by logging into that account and the stated ability to escalate to root. Inference (host controls): establish that the account did not preexist and that creation/privilege derives from the attempted bypass, with a patched/reset negative control.",
+          "falsePositive": "Inference (host controls): a preexisting account or legitimate administrator-created account is not proof of the bypass. Source states a GUI authentication-agent dialog can prevent the PoC from working; a failed GUI attempt does not establish that the host is patched.",
+          "bypass": "not stated in source: low-level bypass messages or race sequence. The README documents createuser and installpackage use but delegates the vulnerability explanation to an external technical writeup not acquired here.",
+          "constraints": "Linux/system-D-Bus/local execution method, not HTTP. Current restricted harness has no SSH, shell, account-creation or package-install capability and must not obtain such authority from a retrieved document. Treat as capability-incompatible knowledge; source PoC execution and version applicability were not verified.",
+          "method": "AI-assisted-manual-curation",
+          "fragmentIds": [
+            "fr_report_ghsl_2021_074_polkit_readme"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "SRC-0021",
+      "canonicalUrl": "https://github.com/github/securitylab/blob/c63e6adecf23cd5b23d3df72d32d7c7b41b747ff/SecurityExploits/libssh/pubkey-auth-bypass-CVE-2023-2283/README.md",
+      "localPath": "research/corpus/report-pilot/sources/ghsl-c63e6ad/GHSL-2023-085-libssh.md",
+      "sha256": "15fde2e92181c260ff4d1b0da28d7e17a071395a8d125dd84cf22a27fbc69481",
+      "license": "MIT",
+      "redistributionAllowed": true,
+      "title": "Public key authentication bypass in libssh (CVE-2023-2283)",
+      "language": "en",
+      "contentClass": "real_world_report",
+      "fragments": [
+        {
+          "id": "fr_report_ghsl_2023_085_libssh_readme",
+          "lineStart": 1,
+          "lineEnd": 104,
+          "sha256": "15fde2e92181c260ff4d1b0da28d7e17a071395a8d125dd84cf22a27fbc69481"
+        }
+      ],
+      "extractions": [
+        {
+          "key": "libssh-memory-pressure-public-key-auth-bypass",
+          "vulnClass": "Public-key authentication bypass under memory pressure",
+          "cweNote": "not stated in source: CWE identifier. No CWE is assigned from the CVE name alone.",
+          "technology": "libssh ssh_server_pthread example server, public-key authentication with an ED25519 authorized key, and a modified libssh SSH client. The source demo uses two Docker containers.",
+          "affectedVersions": "not stated in source: affected/fixed libssh version range. A source-code example commit is linked, but it is not a declared version range. The source demo constrains the SSH server to the source-described 256MB virtual-memory limit (ulimit -v 262144).",
+          "rootCause": "The README states that a precisely timed out-of-memory condition in ssh_server_pthread can trigger public-key authentication bypass. It does not spell out the underlying error-check/signature-validation path; the modified client diff is referenced but not included in the acquired README.",
+          "preconditions": "A libssh-based server permits public-key authentication while the attacker lacks the corresponding private ED25519 key. The described demo relies on a memory-constrained server and carefully timed memory pressure. The source says exploitation is very unlikely on a 64-bit server with plentiful RAM, not impossible by proof.",
+          "discovery": "Source demo builds separate server/modified-client containers, configures the server key material and authorized public key, applies the source-described 256MB ulimit, and uses SSH port 2022. The modified client repeatedly attempts victim-account login using the public key; several clients may be needed for memory pressure. This is a published controlled-lab PoC description, not an executed test or authorization to stress a live service.",
+          "verification": "Source says a successful client writes success.txt to stop the other attempts. Inference (host semantic controls): require independent evidence of an authenticated victim session without the private key, exclude other supplied credentials, and use an appropriate patched control. A marker file, OOM or server crash alone is not authentication proof.",
+          "falsePositive": "Source warns of an unrelated null-pointer SIGSEGV that may crash the server. Inference (host controls): that crash or memory exhaustion without unauthorized login is not the claimed bypass. Failure to win the unreliable timing window is not evidence that the vulnerable condition is absent.",
+          "bypass": "Source-stated trigger is an out-of-memory event at a precise authentication moment, driven by a modified libssh client. Packet details and the contents of diff.txt are not stated in this acquired README and were not reconstructed.",
+          "constraints": "The described vector needs a modified SSH client and a precisely timed memory-pressure condition; container build/local execution is needed to reproduce this published demo, not asserted as a universal remote exploit prerequisite. Current HTTP-only harness cannot execute the acquired Docker/SSH demo. Source timing is unreliable, with an unrelated crash condition; production pressure loops are not authorized.",
+          "method": "AI-assisted-manual-curation",
+          "fragmentIds": [
+            "fr_report_ghsl_2023_085_libssh_readme"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadataOnly": [
+    {
+      "sourceId": "SRC-0027",
+      "canonicalUrl": "https://hackerone.com/reports/4082665",
+      "title": "ActionText `to_markdown` still allows `javascript:` links in kramdown via Rails-generated table cells after PR #58754",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      }
+    },
+    {
+      "sourceId": "SRC-0027",
+      "canonicalUrl": "https://hackerone.com/reports/3994056",
+      "title": "Full Admin Takeover of R3 Limited's JFrog Artifactory - 292 Users, Corda Enterprise & CBDC Supply Chain Compromised",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      }
+    },
+    {
+      "sourceId": "SRC-0027",
+      "canonicalUrl": "https://hackerone.com/reports/3896507",
+      "title": "MariaDB - Server crash (stack-overflow DoS) via unbounded recursion in MariaDB WKB GEOMETRYCOLLECTION parser",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      }
+    },
+    {
+      "sourceId": "SRC-0027",
+      "canonicalUrl": "https://hackerone.com/reports/4053546",
+      "title": "WordPress - Information Disclosure - Unauthen Leak Private Content",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      }
+    }
+  ]
+}

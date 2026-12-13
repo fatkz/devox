@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "kind": "corpus-import-intent",
+  "status": "imported",
+  "manifestId": "real-report-pilot-20261025",
+  "manifestDigest": "15ba8f853917ea1e270403bd2e8484d2a8739b2e4bbaedb62934f074b5fb4662",
+  "database": "/Users/devo/Desktop/bitirme/deliverables/vuln_knowledge_base.db",
+  "dryRun": false,
+  "modelOrNetworkCalls": 0,
+  "skillsPublished": 0,
+  "humanVerificationAsserted": false,
+  "counts": {
+    "itemsInserted": 12,
+    "itemsReused": 2,
+    "documentsInserted": 10,
+    "documentsReused": 0,
+    "extractionsInserted": 10,
+    "extractionsReused": 0,
+    "metadataOnly": 4
+  },
+  "documents": [
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2025/03/GHSA-f82v-jwr5-mffw/GHSA-f82v-jwr5-mffw.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_fa3c39e1bee9836043a41ff8",
+      "documentId": "doc_corpus_898ae055a27e9855b8b28f9b",
+      "sha256": "4c4e83fa19d0493d2844e2d980220655d2a81d50bb1f3200f9b7b6e424375914",
+      "extractions": [
+        {
+          "key": "nextjs-middleware-subrequest-authorization",
+          "extractionId": "ext_corpus_32375fadce1b31731250ba6c",
+          "fragmentIds": [
+            "fr_report_ghsa_f82v_jwr5_mffw_summary",
+            "fr_report_ghsa_f82v_jwr5_mffw_details",
+            "fr_report_ghsa_f82v_jwr5_mffw_affected",
+            "fr_report_ghsa_f82v_jwr5_mffw_classification"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_f82v_jwr5_mffw_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "b6e759a1736209b86fcd99960726af0c754f99c641e5bc87b00bfc978cb113f7"
+        },
+        {
+          "id": "fr_report_ghsa_f82v_jwr5_mffw_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "4f8f2290236e50bf4e0d7edbcee9c87140a3f2a0c8a053716c0c9dce1aa6796a"
+        },
+        {
+          "id": "fr_report_ghsa_f82v_jwr5_mffw_affected",
+          "lineStart": 17,
+          "lineEnd": 94,
+          "sha256": "6ecdc7b26f2b27db610fe948fa00e6d0aef2652fa6ced58b8c30e80a5c76fead"
+        },
+        {
+          "id": "fr_report_ghsa_f82v_jwr5_mffw_classification",
+          "lineStart": 141,
+          "lineEnd": 150,
+          "sha256": "fd50af10bb8170febbf651c0c8a9b7f8c74b103ee438d0cc106ca176ed76e28a"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/09/GHSA-5mj8-gf6m-fhw8/GHSA-5mj8-gf6m-fhw8.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_fe0d5d32681d792c2974fb72",
+      "documentId": "doc_corpus_ff36a1d75e3debfa30423901",
+      "sha256": "3f44969a8fcdcd50719cfd506a191232827556636fa8c4c98b33f8677847fbc1",
+      "extractions": [
+        {
+          "key": "9router-client-address-header-auth-bypass",
+          "extractionId": "ext_corpus_65d34b151d6ed4cad720cb1c",
+          "fragmentIds": [
+            "fr_report_ghsa_5mj8_gf6m_fhw8_summary",
+            "fr_report_ghsa_5mj8_gf6m_fhw8_details",
+            "fr_report_ghsa_5mj8_gf6m_fhw8_affected",
+            "fr_report_ghsa_5mj8_gf6m_fhw8_classification"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_5mj8_gf6m_fhw8_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "87405c603cc0c14cdf87facc806dafaf9047ab0a3ef02d7e3d4538e332687319"
+        },
+        {
+          "id": "fr_report_ghsa_5mj8_gf6m_fhw8_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "de810f43b94a7e0863b3e4b97692795078ddd77c652c223ce4b24b87f19dc8a4"
+        },
+        {
+          "id": "fr_report_ghsa_5mj8_gf6m_fhw8_affected",
+          "lineStart": 17,
+          "lineEnd": 40,
+          "sha256": "e11d443f8cbc23ee1c37c292f376ade3e48aa183a35781222de74c16dd8555fb"
+        },
+        {
+          "id": "fr_report_ghsa_5mj8_gf6m_fhw8_classification",
+          "lineStart": 59,
+          "lineEnd": 67,
+          "sha256": "c9670c9a85c188a5af8e01cb4dfda93aea7c5a77dc1f8f772c2708e68bbdfff4"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/03/GHSA-jxm3-pmm2-9gf6/GHSA-jxm3-pmm2-9gf6.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_1ef2729ae70870c7542902ca",
+      "documentId": "doc_corpus_2160170258dfe41e9dbc25fe",
+      "sha256": "e09f4df5dcfba38f3cf1b543b56e7711bb918affcc8f762994c5f4e2e84fb08a",
+      "extractions": [
+        {
+          "key": "ghsa-jxm3-pmm2-9gf6",
+          "extractionId": "ext_corpus_24d166ab6aacbc37c8898141",
+          "fragmentIds": [
+            "fr_report_ghsa_jxm3_pmm2_9gf6_summary",
+            "fr_report_ghsa_jxm3_pmm2_9gf6_details",
+            "fr_report_ghsa_jxm3_pmm2_9gf6_affected",
+            "fr_report_ghsa_jxm3_pmm2_9gf6_classification"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_jxm3_pmm2_9gf6_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "0ab9be8fd8729632a0c0186992c066f5d05b51700a53997b14145eb5e85e609f"
+        },
+        {
+          "id": "fr_report_ghsa_jxm3_pmm2_9gf6_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "1fa47d348f4f332c64ab4a8904cccc9752808d739edcbcb38c4ccb0b72db373f"
+        },
+        {
+          "id": "fr_report_ghsa_jxm3_pmm2_9gf6_affected",
+          "lineStart": 17,
+          "lineEnd": 56,
+          "sha256": "25e20f623d4d43e80762140dd00bc285a2657bb6e341fb7777032debfcdf30d0"
+        },
+        {
+          "id": "fr_report_ghsa_jxm3_pmm2_9gf6_classification",
+          "lineStart": 75,
+          "lineEnd": 83,
+          "sha256": "b393ed9ad29c531e3fa631c26e2d45e6041628e7680972183f78d0363c458e97"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/01/GHSA-8v65-47jx-7mfr/GHSA-8v65-47jx-7mfr.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_d3d3ee42e075ddc3346336f1",
+      "documentId": "doc_corpus_61d59704149ff9381223f193",
+      "sha256": "e81797343009bb56be7ba77fc35ded7191cab61c29f84f84f5b6e30a5ab4fb5e",
+      "extractions": [
+        {
+          "key": "ghsa-8v65-47jx-7mfr",
+          "extractionId": "ext_corpus_018b6a28b44f54e7cb11c494",
+          "fragmentIds": [
+            "fr_report_ghsa_8v65_47jx_7mfr_summary",
+            "fr_report_ghsa_8v65_47jx_7mfr_details",
+            "fr_report_ghsa_8v65_47jx_7mfr_affected",
+            "fr_report_ghsa_8v65_47jx_7mfr_classification"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_8v65_47jx_7mfr_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "7898bd26310122bde482b31849b4ad008de2fc46775eee701c6551712aeeb50a"
+        },
+        {
+          "id": "fr_report_ghsa_8v65_47jx_7mfr_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "97c29b0f871ff7b56839d1d5bcc32aa0b49664b9835fecc5a756d40166f8f7a0"
+        },
+        {
+          "id": "fr_report_ghsa_8v65_47jx_7mfr_affected",
+          "lineStart": 17,
+          "lineEnd": 40,
+          "sha256": "da1739bb8517f8f06941121dd41ec23c01a2380e2a857ae039d470a1e8d34249"
+        },
+        {
+          "id": "fr_report_ghsa_8v65_47jx_7mfr_classification",
+          "lineStart": 63,
+          "lineEnd": 71,
+          "sha256": "02a86e9bcd4ce1b8aaeeeb7630348914883e56f278d4928eab3c221019df61d7"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/10/GHSA-xvq9-wjp8-hwqf/GHSA-xvq9-wjp8-hwqf.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_e9e41bed6925ea7c6ec85d64",
+      "documentId": "doc_corpus_4cb36ac8bb82905e37feaaff",
+      "sha256": "8aca2c0322a768cb5e8e8038a1936941eb189621b9f01cdaef1e90c480a3e071",
+      "extractions": [
+        {
+          "key": "ghsa-xvq9-wjp8-hwqf",
+          "extractionId": "ext_corpus_d35654d5505b1284fca0f70c",
+          "fragmentIds": [
+            "fr_report_ghsa_xvq9_wjp8_hwqf_summary",
+            "fr_report_ghsa_xvq9_wjp8_hwqf_details",
+            "fr_report_ghsa_xvq9_wjp8_hwqf_affected",
+            "fr_report_ghsa_xvq9_wjp8_hwqf_classification"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_xvq9_wjp8_hwqf_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "d483fa0a5f243c295dd07bdd61627fb14ce8f0c4f4a6d5a6449920ce7900e594"
+        },
+        {
+          "id": "fr_report_ghsa_xvq9_wjp8_hwqf_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "7d3bd40b65c4a181b90c8de02d84f35dec25a74f2555594b183b4fba4be820da"
+        },
+        {
+          "id": "fr_report_ghsa_xvq9_wjp8_hwqf_affected",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "f3971398dd54aaf3c75648498df1400da80eb73f825540e89d242dbb8116ba0d"
+        },
+        {
+          "id": "fr_report_ghsa_xvq9_wjp8_hwqf_classification",
+          "lineStart": 60,
+          "lineEnd": 69,
+          "sha256": "9ea290edef57bf300b1d0014e907343bc5cc8ef12aa75e70be89c6f1c38f3553"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/01/GHSA-pq29-69jg-9mxc/GHSA-pq29-69jg-9mxc.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_b6c82bbe8b99553109bf38ce",
+      "documentId": "doc_corpus_2841acdaae66c6ce688492d7",
+      "sha256": "c44c4b9f05792684a1c4d1dab9acc0c95b88ca8dcd3a2db5d4d06b0ab282e359",
+      "extractions": [
+        {
+          "key": "ghsa-pq29-69jg-9mxc",
+          "extractionId": "ext_corpus_c9e18ff042ab279989936196",
+          "fragmentIds": [
+            "fr_report_ghsa_pq29_69jg_9mxc_summary",
+            "fr_report_ghsa_pq29_69jg_9mxc_details",
+            "fr_report_ghsa_pq29_69jg_9mxc_affected",
+            "fr_report_ghsa_pq29_69jg_9mxc_classification"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_pq29_69jg_9mxc_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "b387dacd48c80f76db7ef8897b5d32e62c7c2429bfeb636b3f96b1318afce4ae"
+        },
+        {
+          "id": "fr_report_ghsa_pq29_69jg_9mxc_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "a3488519c4895996f54f0978d5c8bfee05fc819f186fb854025cbeb4489ebb96"
+        },
+        {
+          "id": "fr_report_ghsa_pq29_69jg_9mxc_affected",
+          "lineStart": 17,
+          "lineEnd": 40,
+          "sha256": "345a83f289d3c557344fa4e1bb0b47faed804d0305574916806907bb9776ebf0"
+        },
+        {
+          "id": "fr_report_ghsa_pq29_69jg_9mxc_classification",
+          "lineStart": 59,
+          "lineEnd": 67,
+          "sha256": "064af549c2fc57fbf89eca97f496e31eafcb91b0e8fb6f439e31a73e63028eb4"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/04/GHSA-qqmv-5p3g-px89/GHSA-qqmv-5p3g-px89.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_1817eaa1be54ab34fdc54ce6",
+      "documentId": "doc_corpus_bc13e3ed614fa60345cc9f9c",
+      "sha256": "505ebdfc860a1efcd1817058eee1d45e769189d01a1d3e1b5f63ffc9a88b9396",
+      "extractions": [
+        {
+          "key": "ghsa-qqmv-5p3g-px89",
+          "extractionId": "ext_corpus_ef7e397b70835830d468402b",
+          "fragmentIds": [
+            "fr_report_ghsa_qqmv_5p3g_px89_summary",
+            "fr_report_ghsa_qqmv_5p3g_px89_details",
+            "fr_report_ghsa_qqmv_5p3g_px89_affected",
+            "fr_report_ghsa_qqmv_5p3g_px89_classification"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_qqmv_5p3g_px89_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "be822929129312527ce5f5bbbe812aeef818584fa55ca133d6f24c011dd5662e"
+        },
+        {
+          "id": "fr_report_ghsa_qqmv_5p3g_px89_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "7a531392dde3ac4854cfcc82933d02fa344fe21990c058b206de0bf960114eed"
+        },
+        {
+          "id": "fr_report_ghsa_qqmv_5p3g_px89_affected",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "cd724f8bcc783d109012b9f1e6c75615637b8aaba2ce7b33a92207db35305323"
+        },
+        {
+          "id": "fr_report_ghsa_qqmv_5p3g_px89_classification",
+          "lineStart": 52,
+          "lineEnd": 60,
+          "sha256": "1779332b371f514699db5339c2da4564aeffb90833272fd8a5c281669a24ecd6"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438/advisories/github-reviewed/2026/05/GHSA-34r5-q4jw-r36m/GHSA-34r5-q4jw-r36m.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_159e90243b2ad67219a66104",
+      "documentId": "doc_corpus_0c40ecc5b635b800d1dcce4a",
+      "sha256": "4fd6cf773945d9430023a08d41391f01d615e5ed4c2f83992cf154ba97ae4f46",
+      "extractions": [
+        {
+          "key": "samlify-element-text-xml-attribute-injection",
+          "extractionId": "ext_corpus_97c56c99c831997c6956f0c3",
+          "fragmentIds": [
+            "fr_report_ghsa_34r5_q4jw_r36m_summary",
+            "fr_report_ghsa_34r5_q4jw_r36m_details",
+            "fr_report_ghsa_34r5_q4jw_r36m_affected",
+            "fr_report_ghsa_34r5_q4jw_r36m_classification"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_report_ghsa_34r5_q4jw_r36m_summary",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "sha256": "392d32ab6ae29efbe168b66a2bd06324785844e427ab8c7c4cb13c6b2b09cf3d"
+        },
+        {
+          "id": "fr_report_ghsa_34r5_q4jw_r36m_details",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "daad4b41ec7502d742e662e20d21a55b96783aae02c0c7687dae27671f6f1ca4"
+        },
+        {
+          "id": "fr_report_ghsa_34r5_q4jw_r36m_affected",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "5ba9b1e446183de984eee9de243ba7ab2cc58677c4316d2aba4f7e6b422ab55c"
+        },
+        {
+          "id": "fr_report_ghsa_34r5_q4jw_r36m_classification",
+          "lineStart": 52,
+          "lineEnd": 60,
+          "sha256": "15849d0448874c4e93a927794331d1cfa5b99d22fd397b33260787a21bcb7c02"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/securitylab/blob/c63e6adecf23cd5b23d3df72d32d7c7b41b747ff/SecurityExploits/polkit/authentication_bypass_CVE-2021-3560/README.md",
+      "sourceId": "SRC-0021",
+      "itemId": "itm_corpus_21ef9b4d299ffcb2119f10ad",
+      "documentId": "doc_corpus_8c3b5f9833e6eb26af43fc2c",
+      "sha256": "ff82080eaf39ced9a9d238259671e5db2b7eb414974869f76e2fc20547797b4a",
+      "extractions": [
+        {
+          "key": "polkit-local-dbus-privileged-account-poc",
+          "extractionId": "ext_corpus_51e5a486b09c1e0852665841",
+          "fragmentIds": [
+            "fr_report_ghsl_2021_074_polkit_readme"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_report_ghsl_2021_074_polkit_readme",
+          "lineStart": 1,
+          "lineEnd": 70,
+          "sha256": "ff82080eaf39ced9a9d238259671e5db2b7eb414974869f76e2fc20547797b4a"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/securitylab/blob/c63e6adecf23cd5b23d3df72d32d7c7b41b747ff/SecurityExploits/libssh/pubkey-auth-bypass-CVE-2023-2283/README.md",
+      "sourceId": "SRC-0021",
+      "itemId": "itm_corpus_471eef1c3cde4966584c625a",
+      "documentId": "doc_corpus_e8d73f4f682b313429efa199",
+      "sha256": "15fde2e92181c260ff4d1b0da28d7e17a071395a8d125dd84cf22a27fbc69481",
+      "extractions": [
+        {
+          "key": "libssh-memory-pressure-public-key-auth-bypass",
+          "extractionId": "ext_corpus_fe4dedb4e4b365c3c644adfc",
+          "fragmentIds": [
+            "fr_report_ghsl_2023_085_libssh_readme"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_report_ghsl_2023_085_libssh_readme",
+          "lineStart": 1,
+          "lineEnd": 104,
+          "sha256": "15fde2e92181c260ff4d1b0da28d7e17a071395a8d125dd84cf22a27fbc69481"
+        }
+      ]
+    }
+  ],
+  "metadataOnly": [
+    {
+      "canonicalUrl": "https://hackerone.com/reports/4082665",
+      "sourceId": "SRC-0027",
+      "itemId": "ITM-00180",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      },
+      "fullTextImported": false,
+      "latestAccessInAuditOnly": true
+    },
+    {
+      "canonicalUrl": "https://hackerone.com/reports/3994056",
+      "sourceId": "SRC-0027",
+      "itemId": "ITM-00181",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      },
+      "fullTextImported": false,
+      "latestAccessInAuditOnly": true
+    },
+    {
+      "canonicalUrl": "https://hackerone.com/reports/3896507",
+      "sourceId": "SRC-0027",
+      "itemId": "itm_corpus_9f45864a4a5ed4a481b2f59a",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      },
+      "fullTextImported": false,
+      "latestAccessInAuditOnly": false
+    },
+    {
+      "canonicalUrl": "https://hackerone.com/reports/4053546",
+      "sourceId": "SRC-0027",
+      "itemId": "itm_corpus_1cab4277f494c67c374865e5",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      },
+      "fullTextImported": false,
+      "latestAccessInAuditOnly": false
+    }
+  ],
+  "backup": {
+    "path": "/Users/devo/Desktop/bitirme/deliverables/backups/knowledge.pre-corpus.15ba8f853917.1792959564761.0db0d573.db",
+    "sha256": "3f2551b90af171dd47b1fb5df9b83de6b74c60973163d9039949f3e4594ad6a0",
+    "bytes": 3543040
+  },
+  "auditPath": "/Users/devo/Desktop/bitirme/research/corpus/import-audit/corpus-import.15ba8f853917.1792959564761.0db0d573.json",
+  "contentPolicy": "untrusted-reference-data",
+  "limitations": [
+    "Only bounded project-local UTF-8 report bytes and declared licenses/provenance are imported; this function fetches nothing.",
+    "Every fulltext document requires a source-bound curated extraction and the reader's exact admission gate. No raw-only or automatic skill publication occurs.",
+    "Source and document licenses must both be explicitly reusable; a document license/redistribution flag cannot launder a proprietary source.",
+    "Blocked/proprietary metadata records archive only title/link/access status; no fulltext, extraction, inferred facts or skills are created.",
+    "Existing catalogue titles/access fields are preserved on URL reuse; latest metadata-only access observations live in this audit.",
+    "The existing fetched_at field records local import/read time, not an independently verified upstream HTTP retrieval time.",
+    "Hashes and exact namespace/holdout policy are not semantic plagiarism/dataset-solution detection or resistance to a privileged local writer.",
+    "Audit is prepared before SQLite COMMIT; committed DB rows and the returned imported result are authoritative; orphan intent is not completion."
+  ],
+  "preparedAt": "2026-10-25T20:19:25.075Z",
+  "manifestPath": "/Users/devo/Desktop/bitirme/research/corpus/report-pilot/corpus-manifest.json",
+  "extractionMethod": "AI-assisted-manual-curation",
+  "verifiedByHuman": false,
+  "rawTextServedToModel": false
+}

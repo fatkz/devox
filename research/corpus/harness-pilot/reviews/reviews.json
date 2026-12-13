@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "harness-knowledge-pilot-reviews",
+  "note": "Independent AI source/content review only. This is not human verification or runtime certification. Older release 4875642b2b5e53d11a92d628a94eea170616e66f7f3e1dc94e6beacf33f61041 was not approved; its content and publication issues were corrected before this decision.",
+  "reviews": [
+    {
+      "reviewId": "rev-ai-pilot-20261025-ca5fbb87",
+      "reviewer": "independent-ai-adversarial-modeler-20261025",
+      "decidedAt": "2026-10-25",
+      "releaseDigest": "ca5fbb87c2019f1ce341f6603160ed8f74388e744a533d5c6f33eff099454407",
+      "skills": [
+        { "skillSlug": "pilot-authorization-design-verification", "artifactDigest": "fa11bab974e263a689c3f3badc6cbdbc2d4ff30de175cc31ccb563efeea87ac4" },
+        { "skillSlug": "pilot-bfla-function-authorization", "artifactDigest": "e6fb4b57ed1a20c24cef6171224a96040be61756688b333e0d5fdfea74fa9df6" },
+        { "skillSlug": "pilot-bola-object-authorization", "artifactDigest": "ae2b868ab2a9beaf061618b346cb0fe8ebec18ed8087e05e2b91ad7da3db5ddd" }
+      ],
+      "note": "Read-only independent AI review of all three exact artifact bytes, complete extraction specs, 24 fragment line/hash bindings, three pinned OWASP documents and both CC-BY-SA licenses. Independently recomputed artifact/release hashes and manifest/extraction spec hashes. Required and rechecked corrections: AI-assisted authorship without human claims, conditional two-account source wording, ASVS 8.2.4 at new/existing sessions, and status-independent protected data/state semantics labelled as host policy. CWE mappings and inferred procedure order are labelled; host scope/accounts and negative controls are explicit. No code/test/network execution or file writes by reviewer. Content approval does not certify runtime behavior or claim human verification. Decision relayed by the independent reviewer and recorded by the primary agent."
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "kind": "hackerone-disclosed-report-access-pilot",
+  "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+  "scope": {
+    "knownCatalogReportUrls": 4,
+    "bruteEnumeration": false,
+    "bulkIngestion": false,
+    "databaseModified": false,
+    "harnessModified": false,
+    "installedOmpModified": false,
+    "browserProfileUsed": false,
+    "accessBypassAttempted": false
+  },
+  "sourceDatabaseSnapshots": [
+    {
+      "source_id": "SRC-0027",
+      "name": "HackerOne Hacktivity (disclosed reports)",
+      "main_url": "https://hackerone.com/hacktivity",
+      "license": "Proprietary; HackerOne General Terms https://www.hackerone.com/terms/general, Community Member Terms https://www.hackerone.com/terms/community, Disclosure Guidelines https://www.hackerone.com/terms/disclosure-guidelines",
+      "access": "open",
+      "is_rag_eligible": 1
+    },
+    {
+      "source_id": "SRC-0043",
+      "name": "reddelexc/hackerone-reports (index of disclosed HackerOne reports)",
+      "main_url": "https://github.com/reddelexc/hackerone-reports",
+      "license": "none declared (GitHub license field null)",
+      "access": "open",
+      "is_rag_eligible": 1
+    }
+  ],
+  "terms": {
+    "path": "terms-observations.json",
+    "sha256": "32a0b24e74ffd0c60ab9be8475ef3580fa1d6c5fb2f20d1ee13badc457e03a9d",
+    "rightsConclusion": "No open report-level third-party redistribution/RAG right established; metadata only. Platform ownership does not imply ownership of all researcher report data. Index repository metadata cannot transfer report rights."
+  },
+  "fetchResults": {
+    "fullTextReports": 0,
+    "metadataOnlyReports": 4,
+    "publicHtmlToolShells": 4,
+    "uniqueArchivedRenderedShellBodies": 1,
+    "jsonHttpAttempts": 1,
+    "jsonHttpStatusesObserved": [],
+    "jsonTransportFailures": 1,
+    "jsonWebFailures": 1,
+    "http403Observed": false,
+    "robotsOutcome": "https://hackerone.com/robots.txt was inaccessible to web tool; do not interpret this as allow-all",
+    "stopReason": "Report full text unavailable through permitted anonymous fetches; no auth/browser/challenge bypass or endpoint enumeration performed.",
+    "rendererAttempt": {
+      "requestedUrl": "https://hackerone.com/reports/4082665",
+      "operation": "cua.createBrowserTab",
+      "browser": "iab",
+      "visible": false,
+      "outcome": "renderer-unavailable",
+      "error": "Browser not available: iab",
+      "tabCreated": false,
+      "userBrowserProfileChanged": false,
+      "reportedBy": "parent-agent actual tool result",
+      "recordedAt": "2026-10-25T20:05:47.619030+00:00"
+    }
+  },
+  "reports": [
+    {
+      "canonicalUrl": "https://hackerone.com/reports/4082665",
+      "sourceId": "SRC-0027",
+      "sourceName": "HackerOne Hacktivity (disclosed reports)",
+      "title": "ActionText `to_markdown` still allows `javascript:` links in kramdown via Rails-generated table cells after PR #58754",
+      "titleBasis": "existing catalog metadata; not reverified from report body",
+      "discovery": {
+        "catalogItemId": "ITM-00180",
+        "catalogSourceId": "SRC-0027",
+        "catalogSourceName": "HackerOne Hacktivity (disclosed reports)",
+        "catalogContentClass": "real_world_report",
+        "catalogPublishedDate": "2026-10-03"
+      },
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      },
+      "receiptPath": "report-4082665.web-fetch.json",
+      "redistributionAllowed": 0,
+      "ragEligible": false,
+      "skillSynthesisEligible": false,
+      "licenseStatus": "report-level reuse license not established; HackerOne platform/view terms are not an open corpus grant",
+      "isEvalHoldout": false,
+      "alternateRepresentationAttempt": {
+        "url": "https://hackerone.com/reports/4082665.json",
+        "localReceiptPath": "report-4082665.fetch.json",
+        "localOutcome": "DNS transport failure; no HTTP status or body",
+        "webOutcome": "URL not accessible through web fetch tool; no HTTP status exposed",
+        "retried": false
+      },
+      "rendererAttempt": {
+        "requestedUrl": "https://hackerone.com/reports/4082665",
+        "operation": "cua.createBrowserTab",
+        "browser": "iab",
+        "visible": false,
+        "outcome": "renderer-unavailable",
+        "error": "Browser not available: iab",
+        "tabCreated": false,
+        "userBrowserProfileChanged": false,
+        "reportedBy": "parent-agent actual tool result",
+        "recordedAt": "2026-10-25T20:05:47.619030+00:00"
+      }
+    },
+    {
+      "canonicalUrl": "https://hackerone.com/reports/3994056",
+      "sourceId": "SRC-0027",
+      "sourceName": "HackerOne Hacktivity (disclosed reports)",
+      "title": "Full Admin Takeover of R3 Limited's JFrog Artifactory - 292 Users, Corda Enterprise & CBDC Supply Chain Compromised",
+      "titleBasis": "existing catalog metadata; not reverified from report body",
+      "discovery": {
+        "catalogItemId": "ITM-00181",
+        "catalogSourceId": "SRC-0027",
+        "catalogSourceName": "HackerOne Hacktivity (disclosed reports)",
+        "catalogContentClass": "real_world_report",
+        "catalogPublishedDate": "2026-09-03"
+      },
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      },
+      "receiptPath": "report-3994056.web-fetch.json",
+      "redistributionAllowed": 0,
+      "ragEligible": false,
+      "skillSynthesisEligible": false,
+      "licenseStatus": "report-level reuse license not established; HackerOne platform/view terms are not an open corpus grant",
+      "isEvalHoldout": false
+    },
+    {
+      "canonicalUrl": "https://hackerone.com/reports/3896507",
+      "sourceId": "SRC-0027",
+      "sourceName": "HackerOne Hacktivity (disclosed reports)",
+      "title": "MariaDB - Server crash (stack-overflow DoS) via unbounded recursion in MariaDB WKB GEOMETRYCOLLECTION parser",
+      "titleBasis": "existing catalog metadata; not reverified from report body",
+      "discovery": {
+        "catalogItemId": "ITM-00262",
+        "catalogSourceId": "SRC-0043",
+        "catalogSourceName": "reddelexc/hackerone-reports (index of disclosed HackerOne reports)",
+        "catalogContentClass": "discovery_index",
+        "catalogPublishedDate": "unknown"
+      },
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      },
+      "receiptPath": "report-3896507.web-fetch.json",
+      "redistributionAllowed": 0,
+      "ragEligible": false,
+      "skillSynthesisEligible": false,
+      "licenseStatus": "report-level reuse license not established; HackerOne platform/view terms are not an open corpus grant",
+      "isEvalHoldout": false
+    },
+    {
+      "canonicalUrl": "https://hackerone.com/reports/4053546",
+      "sourceId": "SRC-0027",
+      "sourceName": "HackerOne Hacktivity (disclosed reports)",
+      "title": "WordPress - Information Disclosure - Unauthen Leak Private Content",
+      "titleBasis": "existing catalog metadata; not reverified from report body",
+      "discovery": {
+        "catalogItemId": "ITM-00263",
+        "catalogSourceId": "SRC-0043",
+        "catalogSourceName": "reddelexc/hackerone-reports (index of disclosed HackerOne reports)",
+        "catalogContentClass": "discovery_index",
+        "catalogPublishedDate": "unknown"
+      },
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      },
+      "receiptPath": "report-4053546.web-fetch.json",
+      "redistributionAllowed": 0,
+      "ragEligible": false,
+      "skillSynthesisEligible": false,
+      "licenseStatus": "report-level reuse license not established; HackerOne platform/view terms are not an open corpus grant",
+      "isEvalHoldout": false
+    }
+  ],
+  "metadataOnly": [
+    {
+      "sourceId": "SRC-0027",
+      "canonicalUrl": "https://hackerone.com/reports/4082665",
+      "title": "ActionText `to_markdown` still allows `javascript:` links in kramdown via Rails-generated table cells after PR #58754",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      }
+    },
+    {
+      "sourceId": "SRC-0027",
+      "canonicalUrl": "https://hackerone.com/reports/3994056",
+      "title": "Full Admin Takeover of R3 Limited's JFrog Artifactory - 292 Users, Corda Enterprise & CBDC Supply Chain Compromised",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      }
+    },
+    {
+      "sourceId": "SRC-0027",
+      "canonicalUrl": "https://hackerone.com/reports/3896507",
+      "title": "MariaDB - Server crash (stack-overflow DoS) via unbounded recursion in MariaDB WKB GEOMETRYCOLLECTION parser",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      }
+    },
+    {
+      "sourceId": "SRC-0027",
+      "canonicalUrl": "https://hackerone.com/reports/4053546",
+      "title": "WordPress - Information Disclosure - Unauthen Leak Private Content",
+      "access": {
+        "status": "metadata-only",
+        "checkedAt": "2026-10-25T20:05:22.292293+00:00",
+        "reason": "Public canonical page returned only JavaScript access shell through web fetch; no report content, comments or attachments retrieved. No browser, authentication, GraphQL or wall bypass attempted."
+      }
+    }
+  ],
+  "rawDocuments": [],
+  "importDecision": {
+    "redistributionAllowed": 0,
+    "ragEligible": false,
+    "skillSynthesisEligible": false,
+    "contentStatus": "access outcomes and existing catalog metadata only; no raw report documents and no method extraction",
+    "note": "Source DB flags is_rag_eligible=1 do not override the live reader license/provenance gate. SRC-0043 is a discovery index, not a licensor of HackerOne report contents."
+  }
+}

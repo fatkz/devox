@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "harness-verification",
+  "id": "verification_0dfd1a031ddf4c29afee2db0583d22e3",
+  "requestedMode": "offline",
+  "executedMode": "offline",
+  "status": "passed",
+  "tests": {
+    "files": [
+      "harness/test/api-inventory.test.ts",
+      "harness/test/broker-errors.test.ts",
+      "harness/test/checker-predicates.test.ts",
+      "harness/test/corpus-import.test.ts",
+      "harness/test/coverage.test.ts",
+      "harness/test/evaluation.test.ts",
+      "harness/test/experiment.test.ts",
+      "harness/test/knowledge.test.ts",
+      "harness/test/lab-reset.test.ts",
+      "harness/test/method-planner.test.ts",
+      "harness/test/offline-fixture.test.ts",
+      "harness/test/omp-receipt-offline.test.ts",
+      "harness/test/pilot.test.ts",
+      "harness/test/report-offline.test.ts",
+      "harness/test/session-evidence.test.ts",
+      "harness/test/session-runner.test.ts",
+      "harness/test/session.test.ts",
+      "harness/test/target-state.test.ts",
+      "harness/test/taxonomy.test.ts",
+      "harness/test/traffic-startup.test.ts",
+      "harness/test/witness.test.ts",
+      "harness/test/workflow.test.ts"
+    ],
+    "exitCode": 0,
+    "passed": 275,
+    "failed": 0,
+    "assertions": 1486
+  },
+  "loopback": null,
+  "actualProviderExperiment": "not-run",
+  "gpuRequired": false,
+  "sourcePolicy": "Offline injected fixtures verify protocol/control paths, not live HTTP or LLM discovery ability.",
+  "artifact": ".state/harness/verification/verification_0dfd1a031ddf4c29afee2db0583d22e3/result.json"
+}

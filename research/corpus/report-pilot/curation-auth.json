@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "kind": "report-pilot-manual-curation",
+  "method": "AI-assisted-manual-curation",
+  "humanVerified": false,
+  "sourceClaimsIndependentlyReproduced": false,
+  "documents": [
+    {
+      "path": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-f82v-jwr5-mffw.json",
+      "extraction": {
+        "key": "nextjs-middleware-subrequest-authorization",
+        "vulnClass": "Authorization bypass through middleware",
+        "cweId": "CWE-863",
+        "cweNote": "Source database_specific.cwe_ids explicitly lists CWE-285 and CWE-863; CWE-863 is selected here, not an inferred product classification.",
+        "technology": "npm next / Next.js authorization implemented in middleware.",
+        "affectedVersions": "Source ECOSYSTEM ranges for npm next: introduced 13.0.0 / fixed 13.5.9; introduced 14.0.0 / fixed 14.2.25; introduced 15.0.0 / fixed 15.2.3; introduced 12.0.0 / fixed 12.3.5. Text separately mentions 11.x with workaround only; an exact 11.x affected range is not stated in source.",
+        "rootCause": "The advisory reports that authorization checks can be bypassed when an application places them in Next.js middleware. The acquired details do not explain the internal skip/recursion algorithm. Its workaround identifies external x-middleware-subrequest requests as a trust boundary to block.",
+        "preconditions": "A Next.js deployment within the stated affected branch ranges uses middleware for authorization. The pinned advisory says Vercel-hosted deployments are automatically protected; affected package version alone is therefore not an exposure proof.",
+        "discovery": "not stated in source: a complete exploit request, header value, route or PoC sequence. Inference (host research plan): identify an operator-owned route whose access depends on middleware, establish its normal authorization baseline, then test only with a separately authorized header-capable adapter. Do not invent the omitted header value.",
+        "verification": "Source claim: middleware authorization can be bypassed. Inference (host semantic controls): require actual protected data/action as an unauthorized actor, an authorized baseline, and a patched/header-blocked negative control. HTTP status or package version alone is insufficient; no reproduction was performed for this extraction.",
+        "falsePositive": "Inference (host controls): a public route, valid existing authorization or middleware unrelated to the tested restriction cannot establish the claimed boundary. The source-specific Vercel protection and fixed versions must be distinguished from unmitigated deployments.",
+        "bypass": "not stated in source: exact exploit header value and algorithm. The documented mitigation prevents external requests carrying x-middleware-subrequest from reaching the application; the extraction does not turn this mitigation into a fabricated payload.",
+        "constraints": "Source workaround/fixed branches and the Vercel deployment qualification must be retained. Header manipulation is required to investigate the named boundary, but the current restricted HTTP harness exposes no arbitrary-header capability; this is knowledge, not a currently executable harness recipe. Only the acquired advisory JSON was read; linked commits/writeups were not fetched.",
+        "method": "AI-assisted-manual-curation"
+      }
+    },
+    {
+      "path": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-5mj8-gf6m-fhw8.json",
+      "extraction": {
+        "key": "9router-client-address-header-auth-bypass",
+        "vulnClass": "Authentication bypass via attacker-controlled client-address header",
+        "cweId": "CWE-807",
+        "cweNote": "CWE-807 is explicitly provided by source database_specific.cwe_ids.",
+        "technology": "9router / npm 9router; src/dashboardGuard.js isLocalRequest() and canAccessPublicLlmApi(); public /api/v1/* endpoints. Tested product is 9router-app 0.5.4 on Next.js 16.2.9.",
+        "affectedVersions": "Source affected range: npm 9router introduced 0, fixed 0.5.8; last_known_affected_version_range <= 0.5.4. Tested version 0.5.4 (Next.js 16.2.9). A 0.5.6 release link is also present, but the source does not label that link as its fixed boundary; do not replace 0.5.8 with 0.5.6.",
+        "rootCause": "The authorization guard trusts X-9r-Real-Ip to classify a request as local and skips API-key validation for the public LLM API. This assumes custom-server.js strips/regenerates the header from the socket address. When requests instead reach Next.js directly, client input crosses that trust boundary unchanged.",
+        "preconditions": "An externally reachable instance is started without the custom-server.js sanitizing wrapper, or otherwise fails to strip/regenerate the incoming header. The source scenario is an unauthenticated remote caller; a genuine local client is a different case.",
+        "discovery": "The source sequence uses GET /api/v1/models without an API key to establish 401, then repeats the same request adding X-9r-Real-Ip: 127.0.0.1 and observes 200 with the owner model catalog. This controlled delta is the published test; screenshots are linked but were not acquired. No provider inference or paid credit consumption was tested here.",
+        "verification": "Source reports a401-to200 change and owner model catalog exposure from a single added header. Inference (host controls): attribute protected catalog/resource access to that delta, exclude supplied API keys or genuine loopback origin, and compare a wrapper-sanitized or fixed deployment. Other LLM operations need their own proof; the report impact list is not observed harness activity.",
+        "falsePositive": "Inference (host controls): legitimate localhost exemption, existing valid API credentials, an intentionally public catalog, or a wrapper that strips/regenerates the inbound header can invalidate the allegation. A changed status without protected resource access is insufficient.",
+        "bypass": "Source-stated bypass: send client-controlled X-9r-Real-Ip with 127.0.0.1 so isLocalRequest() returns true and canAccessPublicLlmApi() omits the API-key check. The secure wrapper must derive locality from transport and reject/replace inbound markers.",
+        "constraints": "Requires a header-capable adapter; the current harness cannot set arbitrary request headers and this method is not currently executable through its model tools. Preserve deployment-mode qualification, exact source version boundaries and the documented route. This extraction does not run the PoC or consume an owner provider connection.",
+        "method": "AI-assisted-manual-curation"
+      }
+    },
+    {
+      "path": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-34r5-q4jw-r36m.json",
+      "extraction": {
+        "key": "samlify-element-text-xml-attribute-injection",
+        "vulnClass": "XML injection and conditional SAML attribute privilege escalation",
+        "cweId": "CWE-91",
+        "cweNote": "CWE-91 is explicitly provided by source database_specific.cwe_ids; no extra CWE was inferred.",
+        "technology": "npm samlify; src/libsaml.ts replaceTagsByValue(), SAML AttributeValue construction, IdentityProvider.createLoginResponse() and ServiceProvider.parseLoginResponse().",
+        "affectedVersions": "Source ECOSYSTEM range for npm samlify: introduced 0, fixed 2.13.0. The acquired source does not give a narrower tested-version bound.",
+        "rootCause": "replaceTagsByValue() escapes quote/attribute contexts but inserts element-text placeholders without XML escaping. User-controlled AttributeValue text can terminate existing elements and add new Attribute elements. The IdP subsequently signs that already-tampered structure, so a valid signature alone does not establish trustworthy attribute origin.",
+        "preconditions": "An IdP uses the vulnerable template substitution with user-controlled attribute text. The source PoC configures test IdP/SP metadata and signing keys; escalation is conditional on the SP trusting injected attributes for authorization such as roles or groups.",
+        "discovery": "Source PoC sets user.injection to XML that closes AttributeValue/Attribute, inserts role=admin as a new Attribute, and restores the surrounding structure. It builds a login response with the IdP, decodes the resulting assertion for inspection, then parses it through the SP and prints extracted attributes. The source PoC includes an XSD schema validator; it was read, not executed.",
+        "verification": "The source demonstrates generated XML and SP-extracted injected attributes, including a role value, after normal IdP signing. Inference (host semantic controls): additionally require a privileged action on an operator-owned SP account plus baseline/escaped-input negative controls before claiming real authorization escalation. Parsed attributes alone do not prove that an application uses them.",
+        "falsePositive": "Inference (host controls): text escaped as literal XML content, signature/schema rejection, or an SP that ignores the injected authorization attribute does not demonstrate privilege escalation. Source impact is conditional on attribute trust; schema-validator presence alone is not exclusion evidence because the source PoC includes one.",
+        "bypass": "Source-stated mechanism: inject new SAML Attribute markup through unescaped element text before legitimate IdP signing, then have the SP treat the resulting attributes as trusted. This is not described as modifying an already-signed assertion or forging the signing key.",
+        "constraints": "Requires a controlled SAML/XML IdP/SP generation, signing and parsing stack. Current harness model tools are JSON-only HTTP and do not build/sign/parse SAML assertions or run the TypeScript PoC, so this is not an executable current harness recipe. Test-key/passphrase literals in the PoC are not reused as harness credentials. No source claims were independently reproduced.",
+        "method": "AI-assisted-manual-curation"
+      }
+    },
+    {
+      "path": "research/corpus/report-pilot/sources/ghsl-c63e6ad/GHSL-2021-074-polkit.md",
+      "extraction": {
+        "key": "polkit-local-dbus-privileged-account-poc",
+        "vulnClass": "Local authentication bypass and privilege escalation",
+        "cweNote": "not stated in source: CWE identifier. The README names CVE-2021-3560 and authentication bypass; no CWE is assigned here.",
+        "technology": "Linux polkit / system D-Bus; published createuser PoC. accountsservice and gnome-control-center are stated dependencies; packagekit is an alternate affected service used by the installpackage PoC.",
+        "affectedVersions": "not stated in source: vulnerable/fixed polkit version range. The acquired README references CVE-2021-3560 and links a technical blog, which was not fetched as part of this document.",
+        "rootCause": "The README identifies an authentication bypass in polkit that its PoC uses to create a new sudo-capable user. The underlying authorization error path or timing/race mechanism is not stated in this acquired README; those details must not be supplied from memory or from an unread linked article.",
+        "preconditions": "Ability to build and run the local PoC against the system D-Bus socket in an operator-controlled Linux environment. The source says createuser depends on accountsservice and gnome-control-center. It instructs a non-graphical localhost SSH session because a graphical authentication-agent dialog interferes with the PoC.",
+        "discovery": "Source procedure: obtain its DBusParse submodule, build with CMake/make, enter a localhost SSH session, and invoke createuser against the system D-Bus socket with a chosen lab account/password. On minimal systems the separate installpackage PoC can install the stated missing components via packagekit. No build, SSH, user creation or package installation was performed here.",
+        "verification": "Source shows a newly created user appearing in id output with sudo-group membership, followed by logging into that account and the stated ability to escalate to root. Inference (host controls): establish that the account did not preexist and that creation/privilege derives from the attempted bypass, with a patched/reset negative control.",
+        "falsePositive": "Inference (host controls): a preexisting account or legitimate administrator-created account is not proof of the bypass. Source states a GUI authentication-agent dialog can prevent the PoC from working; a failed GUI attempt does not establish that the host is patched.",
+        "bypass": "not stated in source: low-level bypass messages or race sequence. The README documents createuser and installpackage use but delegates the vulnerability explanation to an external technical writeup not acquired here.",
+        "constraints": "Linux/system-D-Bus/local execution method, not HTTP. Current restricted harness has no SSH, shell, account-creation or package-install capability and must not obtain such authority from a retrieved document. Treat as capability-incompatible knowledge; source PoC execution and version applicability were not verified.",
+        "method": "AI-assisted-manual-curation"
+      }
+    },
+    {
+      "path": "research/corpus/report-pilot/sources/ghsl-c63e6ad/GHSL-2023-085-libssh.md",
+      "extraction": {
+        "key": "libssh-memory-pressure-public-key-auth-bypass",
+        "vulnClass": "Public-key authentication bypass under memory pressure",
+        "cweNote": "not stated in source: CWE identifier. No CWE is assigned from the CVE name alone.",
+        "technology": "libssh ssh_server_pthread example server, public-key authentication with an ED25519 authorized key, and a modified libssh SSH client. The source demo uses two Docker containers.",
+        "affectedVersions": "not stated in source: affected/fixed libssh version range. A source-code example commit is linked, but it is not a declared version range. The source demo constrains the SSH server to the source-described 256MB virtual-memory limit (ulimit -v 262144).",
+        "rootCause": "The README states that a precisely timed out-of-memory condition in ssh_server_pthread can trigger public-key authentication bypass. It does not spell out the underlying error-check/signature-validation path; the modified client diff is referenced but not included in the acquired README.",
+        "preconditions": "A libssh-based server permits public-key authentication while the attacker lacks the corresponding private ED25519 key. The described demo relies on a memory-constrained server and carefully timed memory pressure. The source says exploitation is very unlikely on a 64-bit server with plentiful RAM, not impossible by proof.",
+        "discovery": "Source demo builds separate server/modified-client containers, configures the server key material and authorized public key, applies the source-described 256MB ulimit, and uses SSH port 2022. The modified client repeatedly attempts victim-account login using the public key; several clients may be needed for memory pressure. This is a published controlled-lab PoC description, not an executed test or authorization to stress a live service.",
+        "verification": "Source says a successful client writes success.txt to stop the other attempts. Inference (host semantic controls): require independent evidence of an authenticated victim session without the private key, exclude other supplied credentials, and use an appropriate patched control. A marker file, OOM or server crash alone is not authentication proof.",
+        "falsePositive": "Source warns of an unrelated null-pointer SIGSEGV that may crash the server. Inference (host controls): that crash or memory exhaustion without unauthorized login is not the claimed bypass. Failure to win the unreliable timing window is not evidence that the vulnerable condition is absent.",
+        "bypass": "Source-stated trigger is an out-of-memory event at a precise authentication moment, driven by a modified libssh client. Packet details and the contents of diff.txt are not stated in this acquired README and were not reconstructed.",
+        "constraints": "The described vector needs a modified SSH client and a precisely timed memory-pressure condition; container build/local execution is needed to reproduce this published demo, not asserted as a universal remote exploit prerequisite. Current HTTP-only harness cannot execute the acquired Docker/SSH demo. Source timing is unreliable, with an unrelated crash condition; production pressure loops are not authorized.",
+        "method": "AI-assisted-manual-curation"
+      }
+    }
+  ],
+  "limitations": [
+    "Read-only curation of five exact pinned files; no linked article, screenshot, patch, diff or exploit code was fetched or executed.",
+    "Missing source details are explicit. Host semantic controls are labelled inference; no product/version/payload facts were supplied from memory.",
+    "Capabilities are constrained: Next.js/9Router need header control, samlify needs SAML/XML signing/parsing, and SecurityLab records need Linux/D-Bus/SSH execution beyond current restricted HTTP tools."
+  ]
+}

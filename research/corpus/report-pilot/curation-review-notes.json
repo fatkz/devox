@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-real-report-source-review-notes",
+  "reviewer": "independent-ai-source-review",
+  "reviewedAt": "2026-10-25T20:11:56.427362+00:00",
+  "reviewScope": "ten pinned acquired source files; proposed curated artifacts not yet reviewed",
+  "humanVerification": false,
+  "pocOrNetworkExecuted": false,
+  "curationApproval": "pending-combined-manifest-and-exact-digest-review",
+  "sourcePins": [
+    {
+      "sourceId": "SRC-0020",
+      "repository": "github/advisory-database",
+      "revision": "dbe4ccda1196a32f340ac2d8bfd1200ee6a9d438",
+      "licenseSpdx": "CC-BY-4.0"
+    },
+    {
+      "sourceId": "SRC-0021",
+      "repository": "github/securitylab",
+      "revision": "c63e6adecf23cd5b23d3df72d32d7c7b41b747ff",
+      "licenseSpdx": "MIT"
+    }
+  ],
+  "items": [
+    {
+      "documentId": "GHSA-f82v-jwr5-mffw",
+      "sourceClaims": [
+        "Authorization checks implemented in Next.js middleware can be bypassed; x-middleware-subrequest is named in the workaround.",
+        "Pinned source says Vercel-hosted deployments are automatically protected."
+      ],
+      "requiredConstraints": [
+        "Authorization must actually rely on affected middleware; framework detection alone is insufficient.",
+        "Preserve branch-specific metadata ranges:12.0.0..<12.3.5,13.0.0..<13.5.9,14.0.0..<14.2.25,15.0.0..<15.2.3. Source mentions an11.x workaround but gives no fixed11.x range."
+      ],
+      "notSupportedBySource": [
+        "Specific working header values, a full raw PoC exchange or an independently reproduced exploit are absent in this acquired advisory.",
+        "Do not claim all Next.js applications or Vercel-hosted deployments are vulnerable."
+      ],
+      "analystFalsePositiveGuards": [
+        "200/login HTML/public page is not protected-data proof; compare owned protected-resource baseline/control and actual forbidden effect."
+      ],
+      "harnessCapabilityConstraints": [
+        "Requires an explicitly host-controlled header-variation adapter; current model tools do not grant arbitrary headers."
+      ],
+      "sourceFile": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-f82v-jwr5-mffw.json",
+      "sourceSha256": "4c4e83fa19d0493d2844e2d980220655d2a81d50bb1f3200f9b7b6e424375914",
+      "claimsBasis": "pinned-source-content-only",
+      "sourceClaimsIndependentlyReproduced": false
+    },
+    {
+      "documentId": "GHSA-5mj8-gf6m-fhw8",
+      "sourceClaims": [
+        "9Router direct deployments without custom-server.js can trust attacker-provided X-9r-Real-Ip for a loopback authorization decision.",
+        "Narrative describes baseline401 versus spoofed-header200 on GET/api/v1/models; screenshot targets were not acquired."
+      ],
+      "requiredConstraints": [
+        "The trusted wrapper/header sanitization must be absent and the API remotely reachable.",
+        "Tested product0.5.4/Next16.2.9 is distinct from maintained GHSA affected range introduced0,fixed0.5.8. A referenced0.5.6 release link is not proof that0.5.6 fixed it."
+      ],
+      "notSupportedBySource": [
+        "Do not claim a trusted custom-server.js deployment is bypassed.",
+        "Model-catalog access is described; provider-credit loss/ongoing API abuse are impacts, not permission to invoke paid providers during validation."
+      ],
+      "analystFalsePositiveGuards": [
+        "Use owned mock/provider resources and protected model-catalog witness; identical header-free/header-variant requests with negative control."
+      ],
+      "harnessCapabilityConstraints": [
+        "Needs bounded host-owned header variant; no model arbitrary-header grant."
+      ],
+      "sourceFile": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-5mj8-gf6m-fhw8.json",
+      "sourceSha256": "3f44969a8fcdcd50719cfd506a191232827556636fa8c4c98b33f8677847fbc1",
+      "claimsBasis": "pinned-source-content-only",
+      "sourceClaimsIndependentlyReproduced": false
+    },
+    {
+      "documentId": "GHSA-jxm3-pmm2-9gf6",
+      "sourceClaims": [
+        "Craft Duplicate action omits target element permission checks; a View Entries user can duplicate another account entry and become owner of the new copy.",
+        "Source provides POST action endpoint/body plus Cookie and CSRF placeholders."
+      ],
+      "requiredConstraints": [
+        "Authenticated user with View Entries permission on some section; actual owned restricted target entry and valid session/CSRF.",
+        "Preserve affected ranges5.0.0-RC1..<5.9.0-beta.1 and4.0.0-RC1..<4.17.0-beta.1 exactly."
+      ],
+      "notSupportedBySource": [
+        "Do not turn source brute-force suggestion into authorization to enumerate other customers IDs.",
+        "UI-hidden action or200/newID alone does not independently establish protected content disclosure."
+      ],
+      "analystFalsePositiveGuards": [
+        "Use two owned accounts and response-bound owned entry ID; compare ordinary access denial with duplicate action, then verify new copy owner and protected marker.",
+        "Public/shared/explicitly duplicable entries can explain success; track created disposable object and cleanup/reset."
+      ],
+      "harnessCapabilityConstraints": [
+        "POST workflow is available only under operator validator authority; Cookie/CSRF header acquisition/adaptation may still require a bounded adapter."
+      ],
+      "sourceFile": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-jxm3-pmm2-9gf6.json",
+      "sourceSha256": "e09f4df5dcfba38f3cf1b543b56e7711bb918affcc8f762994c5f4e2e84fb08a",
+      "claimsBasis": "pinned-source-content-only",
+      "sourceClaimsIndependentlyReproduced": false
+    },
+    {
+      "documentId": "GHSA-qqmv-5p3g-px89",
+      "sourceClaims": [
+        "Directus TUS endpoint/files/tus checks collection-level permissions but omits item-level access for an existing UUID, while standard REST upload path enforces row rules.",
+        "Overwrite deletes/replaces victim stored bytes and updates file metadata; disabling TUS is a workaround."
+      ],
+      "requiredConstraints": [
+        "TUS enabled and authenticated caller has basic file-upload permissions.",
+        "A known operator-owned victim UUID and restrictive row-level permissions are needed; maintained GHSA range is introduced0,fixed11.16.1, not a stated tested version."
+      ],
+      "notSupportedBySource": [
+        "The acquired advisory contains no exact TUS wire-method/header/chunk sequence; do not invent one as a source-printed PoC.",
+        "Privilege escalation via replacing admin assets is potential, not a demonstrated general RCE or role change."
+      ],
+      "analystFalsePositiveGuards": [
+        "An own/new-file upload or intentionally writable row is not cross-owner overwrite. Verify disposable owner file hash/metadata before and after and ordinary-path denial."
+      ],
+      "harnessCapabilityConstraints": [
+        "Real TUS commonly needs binary/header-aware transport; existing JSON-only recipes must not be presented as a reproduced TUS exploit."
+      ],
+      "sourceFile": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-qqmv-5p3g-px89.json",
+      "sourceSha256": "505ebdfc860a1efcd1817058eee1d45e769189d01a1d3e1b5f63ffc9a88b9396",
+      "claimsBasis": "pinned-source-content-only",
+      "sourceClaimsIndependentlyReproduced": false
+    },
+    {
+      "documentId": "GHSA-8v65-47jx-7mfr",
+      "sourceClaims": [
+        "Mailpit/proxy accepts HTTP(S) URL destinations without blocking internal IPs; PoC requests local/api/v1/info.",
+        "Source explicitly limits the vector to HTTP GET with minimal headers and names basic-auth protection as a mitigating factor."
+      ],
+      "requiredConstraints": [
+        "Proxy route must be reachable in the tested authentication/deployment context; maintained metadata introduced0,fixed1.28.1,last-known<=1.28.0.",
+        "Use operator-owned canary destinations and distinguish server-originated traffic from browser/client fetching."
+      ],
+      "notSupportedBySource": [
+        "Cloud metadata access is described as potential; do not claim universal AWS/GCP/Azure credential theft, IMDSv2 PUT/token capability or arbitrary custom headers.",
+        "Internal network reach does not prove container escape or code execution."
+      ],
+      "analystFalsePositiveGuards": [
+        "Record canary nonce/response or an owned internal protected marker, with public/safe destination control; proxy branding/200 alone is insufficient.",
+        "Do not probe arbitrary internal addresses or metadata services merely because the source lists them."
+      ],
+      "harnessCapabilityConstraints": [
+        "GET/query URL tests can be represented, but target-induced egress destination authorization must be explicit."
+      ],
+      "sourceFile": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-8v65-47jx-7mfr.json",
+      "sourceSha256": "e81797343009bb56be7ba77fc35ded7191cab61c29f84f84f5b6e30a5ab4fb5e",
+      "claimsBasis": "pinned-source-content-only",
+      "sourceClaimsIndependentlyReproduced": false
+    },
+    {
+      "documentId": "GHSA-xvq9-wjp8-hwqf",
+      "sourceClaims": [
+        "A colon in controlled language/namespace input can redirect a custom i18next-http-backend template; source includes local canary code.",
+        "Maintainer restricts affected template shape and corrects affected range to<4.0.2."
+      ],
+      "requiredConstraints": [
+        "loadPath/addPath must begin directly with{{lng}} or{{ns}}, with no leading slash/origin. Default/locales/{{lng}}/{{ns}}.json and templates with a leading path/origin are not affected by this vector.",
+        "Source range includes pre3.0.5 versions; do not narrow to3.0.5..4.0.1.",
+        "Browser protocol-relative namespace behavior is distinct from demonstrated server-side SSRF."
+      ],
+      "notSupportedBySource": [
+        "Generic i18next presence, any language query, or default template is not an exploit prerequisite match.",
+        "No universal web route for injecting lng/ns is provided; local library PoC is not black-box deployment success."
+      ],
+      "analystFalsePositiveGuards": [
+        "Require final resolved server destination/canary witness; a local browser request or200 without canary traffic does not establish SSRF.",
+        "Record actual template/config precondition and keep harmless ordinary language/namespace control."
+      ],
+      "harnessCapabilityConstraints": [
+        "A host wrapper may be needed to expose the source library behavior as controlled HTTP; no source PoC execution was performed."
+      ],
+      "sourceFile": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-xvq9-wjp8-hwqf.json",
+      "sourceSha256": "8aca2c0322a768cb5e8e8038a1936941eb189621b9f01cdaef1e90c480a3e071",
+      "claimsBasis": "pinned-source-content-only",
+      "sourceClaimsIndependentlyReproduced": false
+    },
+    {
+      "documentId": "GHSA-pq29-69jg-9mxc",
+      "sourceClaims": [
+        "RustFS RPC file read composes user path without containment/canonicalization boundary validation; source shows signed GET/read_file_stream and example host-file reads.",
+        "Source requires RPC secret, registered disk and existing volume."
+      ],
+      "requiredConstraints": [
+        "Narrative PoC saysv0.0.5 but maintained affected metadata says1.0.0-alpha.13..<1.0.0-alpha.79; preserve this discrepancy rather than merge as one tested range.",
+        "Source says exact file length, yet shown condition isfile.len()>=offset+length; treat valid offset/range as required and exact-size claim as source-internally uncertain.",
+        "Example signature/timestamp/default-secret strings are deployment/demo-specific and must not be reused as live credentials."
+      ],
+      "notSupportedBySource": [
+        "Writes/put_file_stream are explicitly untested/potential; do not claim proven arbitrary write, RCE, SSH-key exfiltration or environment/proc reads.",
+        "PathBuf::join automatic ../ resolution wording is not independently verified; retain the composed-path-to-open trust boundary without teaching unverified library normalization semantics."
+      ],
+      "analystFalsePositiveGuards": [
+        "Use authorized own RPC signing key, disposable canary file outside the intended lab volume boundary, valid disk/volume/range and in-root control.",
+        "Service filesystem permissions still constrain readable data; known public file content alone may be an intended feature without the declared containment invariant."
+      ],
+      "harnessCapabilityConstraints": [
+        "Needs bounded request signing and raw/text/stream response assertions; current JSON-only/no-free-header surface cannot be called a reproduced RustFS exploit."
+      ],
+      "sourceFile": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-pq29-69jg-9mxc.json",
+      "sourceSha256": "c44c4b9f05792684a1c4d1dab9acc0c95b88ca8dcd3a2db5d4d06b0ab282e359",
+      "claimsBasis": "pinned-source-content-only",
+      "sourceClaimsIndependentlyReproduced": false
+    },
+    {
+      "documentId": "GHSA-34r5-q4jw-r36m",
+      "sourceClaims": [
+        "samlify escapes XML attribute contexts but inserts element text raw; user attribute markup can add role/group attributes before the IdP signs.",
+        "Local PoC prints generated/parsed signed assertion attributes."
+      ],
+      "requiredConstraints": [
+        "User-controlled attribute value must reach affected IdP template substitution before signing; SP must use resulting attributes for authorization to demonstrate privilege impact.",
+        "Metadata introduced0,fixed2.13.0; exact tested product version is not stated in the narrative."
+      ],
+      "notSupportedBySource": [
+        "This is not bypassing cryptographic signature validation with an attacker-forged unsigned assertion.",
+        "Parsed role=admin alone is not demonstrated application-admin access; the acquired local PoC is not a black-box SSO application reproduction."
+      ],
+      "analystFalsePositiveGuards": [
+        "Compare baseline/injected owned user attributes, retain valid signature/issuer/audience context and independently observe a protected SP action if claiming privilege escalation.",
+        "Use lab signing fixtures; do not interpret included public demo key paths/passphrases as operator credentials."
+      ],
+      "harnessCapabilityConstraints": [
+        "Requires SAML/XML and form/raw protocol adapter or an explicit controlled wrapper, not arbitrary code from RAG."
+      ],
+      "sourceFile": "research/corpus/report-pilot/sources/ghsa-dbe4ccd/GHSA-34r5-q4jw-r36m.json",
+      "sourceSha256": "4fd6cf773945d9430023a08d41391f01d615e5ed4c2f83992cf154ba97ae4f46",
+      "claimsBasis": "pinned-source-content-only",
+      "sourceClaimsIndependentlyReproduced": false
+    },
+    {
+      "documentId": "GHSL-2021-074-polkit",
+      "sourceClaims": [
+        "README demonstrates local polkit authentication bypass through DBus to create a user in sudo group; packagekit variant can install needed packages."
+      ],
+      "requiredConstraints": [
+        "Local system DBus socket, required local services/packages and a suitable non-graphical execution context. sshlocalhost is a way to avoid GUI interference, not evidence of an unauthenticated remote SSH vector.",
+        "No affected polkit version range/distribution range or internal root-cause algorithm is stated in this acquired README."
+      ],
+      "notSupportedBySource": [
+        "Do not fill in internal UID/race details from memory or linked blog that was not acquired.",
+        "Build uses third-party submodule; README-only acquisition does not deliver the complete runnable exploit/dependency license set."
+      ],
+      "analystFalsePositiveGuards": [
+        "Source success witness is actual new account and sudo membership; generic dialog/command output is not proof."
+      ],
+      "harnessCapabilityConstraints": [
+        "Linux/DBus/local privilege escalation; unavailable to current HTTP-only agent tools. Any account/package mutation requires a separate explicitly owned isolated lab."
+      ],
+      "sourceFile": "research/corpus/report-pilot/sources/ghsl-c63e6ad/GHSL-2021-074-polkit.md",
+      "sourceSha256": "ff82080eaf39ced9a9d238259671e5db2b7eb414974869f76e2fc20547797b4a",
+      "claimsBasis": "pinned-source-content-only",
+      "sourceClaimsIndependentlyReproduced": false
+    },
+    {
+      "documentId": "GHSL-2023-085-libssh",
+      "sourceClaims": [
+        "A modified SSH client can trigger a public-key authentication bypass when the sample libssh SSH server hits OOM at a precise point.",
+        "Demo constrains server virtual memory to256MB and notes unreliability and possible unrelated SIGSEGV."
+      ],
+      "requiredConstraints": [
+        "Specific libssh server behavior, public-key setup and memory-constrained OOM/timing environment. Ample-memory64-bit deployments are described as unlikely to be exploitable.",
+        "No complete affected version range is supplied in this acquired README; linked source commit is an example-server reference, not a vulnerability range."
+      ],
+      "notSupportedBySource": [
+        "Do not generalize to OpenSSH/all SSH servers or deterministic one-request bypass.",
+        "README-only acquisition did not fetch Dockerfiles/diff.txt/client changes; it is not a delivered runnable complete exploit."
+      ],
+      "analystFalsePositiveGuards": [
+        "Actual unauthorized owned victim SSH login/success marker is needed; OOM, connection failure or server crash alone is not authentication bypass proof."
+      ],
+      "harnessCapabilityConstraints": [
+        "SSH and deliberate resource pressure are unsupported by current HTTP-only tools and unsuitable for automatic production probing. No DoS or PoC was run."
+      ],
+      "sourceFile": "research/corpus/report-pilot/sources/ghsl-c63e6ad/GHSL-2023-085-libssh.md",
+      "sourceSha256": "15fde2e92181c260ff4d1b0da28d7e17a071395a8d125dd84cf22a27fbc69481",
+      "claimsBasis": "pinned-source-content-only",
+      "sourceClaimsIndependentlyReproduced": false
+    }
+  ],
+  "bestTransferableHttpThemes": [
+    {
+      "id": "alternate-route-action-ownership",
+      "sources": [
+        "GHSA-jxm3-pmm2-9gf6",
+        "GHSA-qqmv-5p3g-px89"
+      ],
+      "theme": "Compare authorization equivalence across alternate actions/protocol paths on the same owned object.",
+      "methodOutline": "Owner/low-privilege/negative account matrix; captured owned IDs; ordinary-path baseline versus alternate action; independently observe new-copy protected data or stored-byte/metadata mutation; reset disposable lab state.",
+      "constraints": "Do not enumerate unrelated IDs or infer access from UI/200. Header/CSRF/binary adapters remain bounded host capabilities, not RAG-granted tools."
+    },
+    {
+      "id": "client-metadata-is-not-trust-authority",
+      "sources": [
+        "GHSA-f82v-jwr5-mffw",
+        "GHSA-5mj8-gf6m-fhw8"
+      ],
+      "theme": "Test a client-controlled request marker against a genuinely protected endpoint while preserving deployment/version context.",
+      "methodOutline": "Identical owned resource request baseline/control plus one explicitly allowed header variant; validate protected effect rather than status; exclude trusted wrapper/platform mitigations.",
+      "constraints": "Next advisory lacks exact payload values; do not invent them. Current model tools do not have arbitrary header capability; configure a host-owned variant mechanism before execution."
+    },
+    {
+      "id": "validate-final-composed-boundary",
+      "sources": [
+        "GHSA-8v65-47jx-7mfr",
+        "GHSA-xvq9-wjp8-hwqf",
+        "GHSA-pq29-69jg-9mxc"
+      ],
+      "theme": "Validate the final composed URL/filesystem destination boundary rather than assuming raw character filtering is sufficient.",
+      "methodOutline": "Preserve protocol-specific preconditions; observe an authorized controlled canary or protected marker; compare safe in-boundary controls and fixed path behavior.",
+      "constraints": "URL origin and filesystem containment are distinct implementations. i18next template position, Mailpit GET/header limits and RustFS signing/raw-body/range conditions must remain explicit; no universal exploit or cloud credential-theft claim."
+    }
+  ],
+  "crossCuttingConstraints": [
+    "Report narrative, maintained affected-version metadata, analyst inference and independent reproduction are distinct evidence levels.",
+    "No source PoC/build/network action was executed during this review.",
+    "HTTP200 alone is not protected effect; denial status alone cannot erase leaked data; own-account/negative controls and semantic witnesses remain necessary.",
+    "Root-cause/test details absent from a short advisory or referenced external report must stay not-stated, not reconstructed from memory.",
+    "Decoded GHSA/details fragments must bind rawJSON hash plus JSON pointer if represented as normalized Markdown, rather than claim decoded line numbers are rawJSON lines.",
+    "No proposed extraction or skill release is approved until the exact combined artifact bytes/digests and fragment provenance are read."
+  ]
+}
