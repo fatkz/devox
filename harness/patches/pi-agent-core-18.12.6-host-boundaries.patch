@@ -1,0 +1,393 @@
+diff --git a/dist/types/agent.d.ts b/dist/types/agent.d.ts
+--- a/dist/types/agent.d.ts
++++ b/dist/types/agent.d.ts
+@@ -1,6 +1,7 @@
+ import { type ApiKey, type AssistantMessage, type AssistantMessageEvent, type Context, type CursorExecHandlers, type CursorToolResultHandler, type Effort, type ImageContent, type Message, type Model, type ProviderSessionState, type ServiceTier, type SimpleStreamOptions, type ThinkingBudgets, type ToolChoice, type ToolResultMessage } from "@oh-my-pi/pi-ai";
+ import type { Dialect } from "@oh-my-pi/pi-ai/dialect";
+ import type { HarmonyAuditEvent } from "@oh-my-pi/pi-ai/utils/harmony-leak";
++import type { NativeInferencePurpose } from "@oh-my-pi/pi-ai/utils/inference-context";
+ import type { AppendOnlyContextManager } from "./append-only-context.js";
+ import { Tokenizer } from "./tokenizer.js";
+ import type { AgentBeforeModelCall, AgentContext, AgentEvent, AgentLoopConfig, AgentMessage, AgentState, AgentTool, AgentToolContext, AgentTurnEndContext, AsideMessage, PrepareQueuedMessages, SpeculativeToolExecutionConfig, StreamFn, ToolCallContext, ToolChoiceDirective } from "./types.js";
+@@ -8,6 +9,8 @@
+     constructor(message?: string);
+ }
+ export interface AgentOptions {
++    resolveInferenceOwner?: () => object | undefined;
++    inferencePurpose?: NativeInferencePurpose;
+     initialState?: Partial<AgentState>;
+     /**
+      * Converts AgentMessage[] to LLM-compatible Message[] before each LLM call.
+diff --git a/dist/types/compaction/compaction-v2-streaming.d.ts b/dist/types/compaction/compaction-v2-streaming.d.ts
+--- a/dist/types/compaction/compaction-v2-streaming.d.ts
++++ b/dist/types/compaction/compaction-v2-streaming.d.ts
+@@ -68,14 +68,23 @@
+     retainedUserItems?: unknown[];
+ }): CompactionV2Request;
+ /** Request V2 compaction over the normal OpenAI Responses streaming endpoint. */
+-export declare function requestCompactionV2Streaming(model: Model, apiKey: string, request: CompactionV2Request, signal?: AbortSignal, options?: {
++export type CompactionRequestAdmission = (request: {
++    model: Model;
++    body: Readonly<object>;
++    signal?: AbortSignal;
++}) => void | Promise<void>;
++
++export interface CompactionV2StreamingOptions {
+     fetch?: FetchImpl;
+     timeoutMs?: number;
+     retryWait?: (delayMs: number, signal?: AbortSignal) => Promise<void>;
+     providerSessionState?: Map<string, ProviderSessionState>;
+     codexCompaction?: CodexCompactionContext;
+     preferWebsockets?: boolean;
+-}): Promise<CompactionV2Response>;
++    beforeSend?: CompactionRequestAdmission;
++}
++
++export declare function requestCompactionV2Streaming(model: Model, apiKey: string, request: CompactionV2Request, signal?: AbortSignal, options?: CompactionV2StreamingOptions): Promise<CompactionV2Response>;
+ /** Build Codex-style V2 replacement history from retention candidates plus compaction output. */
+ export declare function buildCompactionV2ReplacementHistory(input: unknown[], compactionItem: Record<string, unknown>, retainedMessageBudget?: number): {
+     replacementHistory: Array<Record<string, unknown>>;
+diff --git a/dist/types/compaction/compaction.d.ts b/dist/types/compaction/compaction.d.ts
+--- a/dist/types/compaction/compaction.d.ts
++++ b/dist/types/compaction/compaction.d.ts
+@@ -191,6 +191,7 @@
+  * If previousSummary is provided, uses the update prompt to merge.
+  */
+ export interface SummaryOptions {
++    beforeSend?: import("./compaction-v2-streaming.js").CompactionRequestAdmission;
+     promptOverride?: string;
+     extraContext?: string[];
+     remoteEndpoint?: string;
+diff --git a/dist/types/compaction/openai.d.ts b/dist/types/compaction/openai.d.ts
+--- a/dist/types/compaction/openai.d.ts
++++ b/dist/types/compaction/openai.d.ts
+@@ -128,6 +128,7 @@
+     codexCompaction?: CodexCompactionContext;
+     /** Forwarded to {@link trimRemoteCompactionInputToContextWindow}. */
+     rewriteOutputs?: boolean;
++    beforeSend?: import("./compaction-v2-streaming.js").CompactionRequestAdmission;
+ }): Promise<OpenAiRemoteCompactionResponse>;
+ /**
+  * Generic remote-compaction POST. Two wire shapes are auto-selected by
+@@ -149,4 +150,5 @@
+     timeoutMs?: number;
+     model?: Model;
+     apiKey?: string;
++    beforeSend?: import("./compaction-v2-streaming.js").CompactionRequestAdmission;
+ }): Promise<RemoteCompactionResponse>;
+diff --git a/src/agent.ts b/src/agent.ts
+--- a/src/agent.ts
++++ b/src/agent.ts
+@@ -2,6 +2,7 @@
+  * No transport abstraction - calls streamSimple via the loop.
+  */
+ import { isPromise } from "node:util/types";
++import { runNativeInference, runWithNativeInferencePurpose, type NativeInferencePurpose } from "@oh-my-pi/pi-ai/utils/inference-context";
+ import {
+ 	type ApiKey,
+ 	type AssistantMessage,
+@@ -109,6 +110,8 @@
+ 	}
+ }
+ export interface AgentOptions {
++	resolveInferenceOwner?: () => object | undefined;
++	inferencePurpose?: NativeInferencePurpose;
+ 	initialState?: Partial<AgentState>;
+ 
+ 	/**
+@@ -510,6 +513,8 @@
+ 	#cursorToolResultDrain: CursorToolResultEntry[] | undefined;
+ 
+ 	streamFn: StreamFn;
++	#resolveInferenceOwner?: () => object | undefined;
++	#inferencePurpose: NativeInferencePurpose;
+ 	getApiKey?: (model: Model) => Promise<ApiKey | undefined> | ApiKey | undefined;
+ 	/** Prepare actual queue deliveries after dequeue gates; commit runs only while ownership remains valid. */
+ 	prepareQueuedMessages?: PrepareQueuedMessages;
+@@ -557,6 +562,8 @@
+ 		this.#followUpMode = opts.followUpMode || "one-at-a-time";
+ 		this.#interruptMode = opts.interruptMode || "immediate";
+ 		this.streamFn = opts.streamFn || streamSimple;
++		this.#resolveInferenceOwner = opts.resolveInferenceOwner;
++		this.#inferencePurpose = opts.inferencePurpose ?? "turn";
+ 		this.#sessionId = opts.sessionId;
+ 		this.#deadline = opts.deadline;
+ 		this.#promptCacheKey = opts.promptCacheKey;
+@@ -1755,6 +1762,15 @@
+ 	 * Otherwise, continues from existing context.
+ 	 */
+ 	async #runLoop(
++		messages?: AgentMessage[],
++		options?: AgentPromptOptions & { skipInitialSteeringPoll?: boolean },
++		continuationSignal?: AbortSignal,
++		runStateClaimed = false,
++	) {
++		return runNativeInference(this.#resolveInferenceOwner?.(), "unknown", () => this.#runOwnedLoop(messages, options, continuationSignal, runStateClaimed));
++	}
++
++	async #runOwnedLoop(
+ 		messages?: AgentMessage[],
+ 		options?: AgentPromptOptions & { skipInitialSteeringPoll?: boolean },
+ 		continuationSignal?: AbortSignal,
+@@ -1992,9 +2008,12 @@
+ 		let turnOpen = false;
+ 
+ 		try {
++			const attributedStream: StreamFn = (model, context, streamOptions) =>
++				runWithNativeInferencePurpose(this.#inferencePurpose, () => this.streamFn(model, context, streamOptions));
++
+ 			const stream = messages
+-				? agentLoop(messages, context, config, loopSignal, this.streamFn)
+-				: agentLoopContinue(context, config, loopSignal, this.streamFn);
++				? agentLoop(messages, context, config, loopSignal, attributedStream)
++				: agentLoopContinue(context, config, loopSignal, attributedStream);
+ 
+ 			for await (let event of stream) {
+ 				if (this.#abortController !== loopAbortController) return;
+diff --git a/src/compaction/compaction-v2-streaming.ts b/src/compaction/compaction-v2-streaming.ts
+--- a/src/compaction/compaction-v2-streaming.ts
++++ b/src/compaction/compaction-v2-streaming.ts
+@@ -24,6 +24,8 @@
+ 	resolveOpenAIRequestSetup,
+ } from "@oh-my-pi/pi-ai/providers/openai-shared";
+ import { captureOpenAIHttpError } from "@oh-my-pi/pi-ai/utils/openai-http";
++import { transportFetch } from "@oh-my-pi/pi-ai/utils/transport-fetch";
++import { runWithNativeInferencePurpose } from "@oh-my-pi/pi-ai/utils/inference-context";
+ import { isBedrockOpenAIUrl } from "@oh-my-pi/pi-catalog/hosts";
+ import {
+ 	applyCodexResidencyHeader,
+@@ -98,6 +100,22 @@
+ // ============================================================================
+ 
+ /** Resolve the streaming Responses endpoint for a V2-capable model. */
++export type CompactionRequestAdmission = (request: {
++	model: Model;
++	body: Readonly<object>;
++	signal?: AbortSignal;
++}) => void | Promise<void>;
++
++export interface CompactionV2StreamingOptions {
++	fetch?: FetchImpl;
++	timeoutMs?: number;
++	retryWait?: (delayMs: number, signal?: AbortSignal) => Promise<void>;
++	providerSessionState?: Map<string, ProviderSessionState>;
++	codexCompaction?: CodexCompactionContext;
++	preferWebsockets?: boolean;
++	beforeSend?: CompactionRequestAdmission;
++}
++
+ export function getCompactionV2Endpoint(model: Model): string | undefined {
+ 	if (model.remoteCompaction?.enabled === false) return undefined;
+ 	if (!isOpenAiRemoteCompactionApi(compactionV2Api(model))) return undefined;
+@@ -250,14 +268,17 @@
+ 	apiKey: string,
+ 	request: CompactionV2Request,
+ 	signal?: AbortSignal,
+-	options?: {
+-		fetch?: FetchImpl;
+-		timeoutMs?: number;
+-		retryWait?: (delayMs: number, signal?: AbortSignal) => Promise<void>;
+-		providerSessionState?: Map<string, ProviderSessionState>;
+-		codexCompaction?: CodexCompactionContext;
+-		preferWebsockets?: boolean;
+-	},
++	options?: CompactionV2StreamingOptions,
++): Promise<CompactionV2Response> {
++	return runWithNativeInferencePurpose("compaction", () => requestCompactionV2StreamingOwned(model, apiKey, request, signal, options));
++}
++
++async function requestCompactionV2StreamingOwned(
++	model: Model,
++	apiKey: string,
++	request: CompactionV2Request,
++	signal?: AbortSignal,
++	options?: CompactionV2StreamingOptions,
+ ): Promise<CompactionV2Response> {
+ 	let fetchImpl: FetchImpl = options?.fetch ?? globalThis.fetch;
+ 	if (isBedrockOpenAIUrl(model.baseUrl)) {
+@@ -296,6 +317,7 @@
+ 				providerSessionState: options?.providerSessionState,
+ 				codexCompaction: options?.codexCompaction,
+ 				preferWebsockets: options?.preferWebsockets,
++				beforeSend: options?.beforeSend,
+ 			});
+ 		} catch (err) {
+ 			const error = err instanceof Error ? err : new Error(String(err));
+@@ -332,6 +354,7 @@
+ 		providerSessionState?: Map<string, ProviderSessionState>;
+ 		codexCompaction?: CodexCompactionContext;
+ 		preferWebsockets?: boolean;
++		beforeSend?: CompactionRequestAdmission;
+ 	},
+ ): Promise<CompactionV2Response> {
+ 	// Faithful to Codex: append the compaction trigger as the final input item
+@@ -347,6 +370,11 @@
+ 		body.client_metadata = options.codexMetadata.clientMetadata;
+ 	}
+ 
++	if (options.beforeSend) {
++		signal?.throwIfAborted();
++		await options.beforeSend({ model, body, signal });
++		signal?.throwIfAborted();
++	}
+ 	if (shouldUseCodexProviderTransport(model)) {
+ 		const eventStream = await openCodexCompactionEventStream(model, body, {
+ 			apiKey,
+@@ -364,7 +392,7 @@
+ 		return collectCompactionV2Events(eventStream, request);
+ 	}
+ 
+-	const response = await fetchImpl(endpoint, {
++	const response = await transportFetch(model, fetchImpl)(endpoint, {
+ 		method: "POST",
+ 		headers: buildCompactionV2Headers(model, apiKey, request, options.codexMetadata),
+ 		body: stringifyJson(body),
+diff --git a/src/compaction/compaction.ts b/src/compaction/compaction.ts
+--- a/src/compaction/compaction.ts
++++ b/src/compaction/compaction.ts
+@@ -43,6 +43,7 @@
+ import * as snapcompact from "@oh-my-pi/snapcompact";
+ import { type AgentTelemetry, instrumentedCompleteSimple } from "../telemetry";
+ import { ThinkingLevel } from "../thinking";
++import { runWithNativeInferencePurpose } from "@oh-my-pi/pi-ai/utils/inference-context";
+ import { Tokenizer } from "../tokenizer";
+ import type { AgentMessage } from "../types";
+ import {
+@@ -683,6 +684,7 @@
+  * If previousSummary is provided, uses the update prompt to merge.
+  */
+ export interface SummaryOptions {
++	beforeSend?: import("./compaction-v2-streaming").CompactionRequestAdmission;
+ 	promptOverride?: string;
+ 	extraContext?: string[];
+ 	remoteEndpoint?: string;
+@@ -1023,7 +1025,7 @@
+ 					endpoint,
+ 					{ systemPrompt: SUMMARIZATION_SYSTEM_PROMPT, prompt: promptText, maxTokens },
+ 					signal,
+-					{ fetch: options.fetch, model, apiKey: key },
++					{ fetch: options.fetch, model, apiKey: key, beforeSend: options.beforeSend },
+ 				),
+ 			{ signal, missingKeyMessage: "Remote compaction credentials unavailable" },
+ 		);
+@@ -1238,7 +1240,7 @@
+ 					endpoint,
+ 					{ systemPrompt: SUMMARIZATION_SYSTEM_PROMPT, prompt: promptText, maxTokens },
+ 					signal,
+-					{ fetch: options?.fetch, model, apiKey: key },
++					{ fetch: options?.fetch, model, apiKey: key, beforeSend: options?.beforeSend },
+ 				),
+ 			{ signal, missingKeyMessage: "Remote compaction credentials unavailable" },
+ 		);
+@@ -1641,6 +1643,17 @@
+ 	signal?: AbortSignal,
+ 	options?: SummaryOptions,
+ ): Promise<CompactionResult> {
++	return runWithNativeInferencePurpose("compaction", () => compactOwned(preparation, model, apiKey, customInstructions, signal, options));
++}
++
++async function compactOwned(
++	preparation: CompactionPreparation,
++	model: Model,
++	apiKey: ApiKey,
++	customInstructions?: string,
++	signal?: AbortSignal,
++	options?: SummaryOptions,
++): Promise<CompactionResult> {
+ 	const {
+ 		firstKeptEntryId,
+ 		messagesToSummarize,
+@@ -1682,6 +1695,7 @@
+ 		codexCompaction: options?.codexCompaction,
+ 		tools: options?.tools,
+ 		fetch: options?.fetch,
++		beforeSend: options?.beforeSend,
+ 		completeImpl: options?.completeImpl,
+ 		// The caller's opt-out must reach every summarization oneshot, otherwise
+ 		// an outer retry loop multiplies with the inner one (see SummaryOptions).
+@@ -1904,6 +1918,7 @@
+ 				key =>
+ 					requestCompactionV2Streaming(model, key, request, signal, {
+ 						fetch: summaryOptions.fetch,
++						beforeSend: summaryOptions.beforeSend,
+ 						providerSessionState: summaryOptions.providerSessionState,
+ 						preferWebsockets: summaryOptions.preferWebsockets,
+ 						codexCompaction: summaryOptions.codexCompaction,
+@@ -1969,6 +1984,7 @@
+ 						signal,
+ 						{
+ 							fetch: summaryOptions.fetch,
++							beforeSend: summaryOptions.beforeSend,
+ 							sessionId: summaryOptions.sessionId,
+ 							providerSessionState: summaryOptions.providerSessionState,
+ 							codexCompaction: summaryOptions.codexCompaction,
+diff --git a/src/compaction/openai.ts b/src/compaction/openai.ts
+--- a/src/compaction/openai.ts
++++ b/src/compaction/openai.ts
+@@ -45,6 +45,7 @@
+ 	truncateResponseItemId,
+ } from "@oh-my-pi/pi-ai/utils";
+ import { captureOpenAIHttpError } from "@oh-my-pi/pi-ai/utils/openai-http";
++import { inferenceTransportPolicyInstalled, transportFetch } from "@oh-my-pi/pi-ai/utils/transport-fetch";
+ import { isBedrockOpenAIUrl } from "@oh-my-pi/pi-catalog/hosts";
+ import {
+ 	applyCodexResidencyHeader,
+@@ -59,7 +60,7 @@
+ import { Tokenizer } from "../tokenizer";
+ import { appendAzureApiVersion, resolveAzureOpenAiBaseUrl } from "./azure-openai-endpoint";
+ import { prepareBedrockCompactionRequest } from "./bedrock";
+-import { isOpenAiRemoteCompactionApi } from "./compaction-v2-streaming";
++import { type CompactionRequestAdmission, isOpenAiRemoteCompactionApi } from "./compaction-v2-streaming";
+ import contextWindowTruncatedOutputPrompt from "./prompts/context-window-truncated-output.md" with { type: "text" };
+ 
+ export * from "./compaction-v2-streaming";
+@@ -862,6 +863,7 @@
+ 		codexCompaction?: CodexCompactionContext;
+ 		/** Forwarded to {@link trimRemoteCompactionInputToContextWindow}. */
+ 		rewriteOutputs?: boolean;
++		beforeSend?: CompactionRequestAdmission;
+ 	},
+ ): Promise<OpenAiRemoteCompactionResponse> {
+ 	let fetchImpl: FetchImpl = opts?.fetch ?? fetch;
+@@ -955,7 +957,12 @@
+ 		}
+ 	}
+ 
+-	const response = await fetchImpl(endpoint, {
++	if (opts?.beforeSend) {
++		signal?.throwIfAborted();
++		await opts.beforeSend({ model, body: request, signal });
++		signal?.throwIfAborted();
++	}
++	const response = await transportFetch(model, fetchImpl)(endpoint, {
+ 		method: "POST",
+ 		headers,
+ 		body: stringifyJson(request),
+@@ -1027,7 +1034,7 @@
+ 	endpoint: string,
+ 	request: RemoteCompactionRequest,
+ 	signal?: AbortSignal,
+-	opts?: { fetch?: FetchImpl; timeoutMs?: number; model?: Model; apiKey?: string },
++	opts?: { fetch?: FetchImpl; timeoutMs?: number; model?: Model; apiKey?: string; beforeSend?: CompactionRequestAdmission },
+ ): Promise<RemoteCompactionResponse> {
+ 	let endpointPath = endpoint;
+ 	try {
+@@ -1054,7 +1061,17 @@
+ 			}
+ 		: { systemPrompt: request.systemPrompt, prompt: request.prompt, maxTokens: request.maxTokens };
+ 
+-	const response = await (opts?.fetch ?? fetch)(endpoint, {
++	if (!opts?.model && inferenceTransportPolicyInstalled()) {
++		throw new Error("Managed remote compaction requires an attributed model");
++	}
++	if (opts?.beforeSend) {
++		if (!opts.model) throw new Error("Compaction attachment admission requires an attributed model");
++		signal?.throwIfAborted();
++		await opts.beforeSend({ model: opts.model, body, signal });
++		signal?.throwIfAborted();
++	}
++	const send = opts?.model ? transportFetch(opts.model, opts.fetch) : opts?.fetch ?? fetch;
++	const response = await send(endpoint, {
+ 		method: "POST",
+ 		headers,
+ 		body: stringifyJson(body),

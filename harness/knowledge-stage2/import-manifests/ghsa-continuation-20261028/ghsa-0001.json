@@ -1,0 +1,1288 @@
+{
+  "schemaVersion": 1,
+  "id": "ghsa_continuation_20261028_0001",
+  "documents": [
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-7pc3-pr3q-58vg/GHSA-7pc3-pr3q-58vg.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "Before 2.214.3",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The stated workaround is to retain the default requirements_path rather than overriding it.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_e5378f449b0a97cb32706e9391dfdd2b801a8e89d83242aa4b31e47e208e5213"
+          ],
+          "key": "ext_d3faade640e0fbe8062b1a8dacdc73682fc146b9dd4d58c242fa8b49dfeb13d2",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "not stated in source: not established in the inspected excerpts",
+          "rootCause": "An inappropriate command passed as requirements_path can lead to unsafe OS command execution.",
+          "technology": "SageMaker capture_dependencies in sagemaker.serve.save_retrive.version_1_0_0.save.utils",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "OS command injection"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_e5378f449b0a97cb32706e9391dfdd2b801a8e89d83242aa4b31e47e208e5213",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "81a91ea2233948dbcac4b3d2811e3e5cc2757339f19cdbb7b13a326ca9fbfd9f"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-7pc3-pr3q-58vg/GHSA-7pc3-pr3q-58vg.json",
+      "publishedAt": "2024-05-03T20:26:03Z",
+      "redistributionAllowed": true,
+      "sha256": "72906de3035d38f329807a9e4f4bc563e86bca9e4a3d39476fadfa0004584ad8",
+      "sourceId": "SRC-0020",
+      "title": "sagemaker-python-sdk Command Injection vulnerability"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-7pjr-2rgh-fc5g/GHSA-7pjr-2rgh-fc5g.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "Since 8.1.5; patched in 8.1.6.",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_b01cac9ac46a43746d55f018008cbc019cbfa65ae43577eeb7c8ae06633b324e"
+          ],
+          "key": "ext_dc441932c9446e80cfa8b5565d360ce7f43baf2697c43264921ab354a624ed17",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "Anonymous front-office access to the invoice download route.",
+          "rootCause": "Supplying a random secure_key in the URL allows any invoice to be downloaded anonymously.",
+          "technology": "PrestaShop front-office invoice download",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Unauthorized invoice disclosure"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_b01cac9ac46a43746d55f018008cbc019cbfa65ae43577eeb7c8ae06633b324e",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "5036f72e05713d78963491bf8afc3bf25d38676611496d733feaecf765f363be"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-7pjr-2rgh-fc5g/GHSA-7pjr-2rgh-fc5g.json",
+      "publishedAt": "2024-05-14T20:17:27Z",
+      "redistributionAllowed": true,
+      "sha256": "fb406371d6d4b406c132b0e0b8bd755ae09c5eddf8bfb75daec110dd77109e22",
+      "sourceId": "SRC-0020",
+      "title": "Anonymous PrestaShop customer can download other customers' invoices"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-7prj-9ccr-hr3q/GHSA-7prj-9ccr-hr3q.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "Only the provided base UI Shop is affected; later workaround code remains unread.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_c188f6a0b4693d9acb99f3b58fe65b6d38aeec6ad8598489fb46ab02dba0280b"
+          ],
+          "key": "ext_3c3f050265f6e9b48146b79c77301f2f530bf72e8ebce93ccadf8301dd39ec83",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "not stated in source: not established in the inspected excerpts",
+          "rootCause": "XSS code saved in the province field executes when the checkout address step or address-edit page is opened.",
+          "technology": "Sylius base UI Shop checkout and address book",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Stored cross-site scripting"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_c188f6a0b4693d9acb99f3b58fe65b6d38aeec6ad8598489fb46ab02dba0280b",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "659d3904dbef0d8147100005940b89558e936a691feee5c114f32e4056f68a98"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-7prj-9ccr-hr3q/GHSA-7prj-9ccr-hr3q.json",
+      "publishedAt": "2024-05-10T15:33:22Z",
+      "redistributionAllowed": true,
+      "sha256": "34a5702b0e78fa3256805861e911c53c559faa35cee472ffe518d441a37a3114",
+      "sourceId": "SRC-0020",
+      "title": "Sylius has potential Cross Site Scripting vulnerability via the \"Province\" field in the Checkout and Address Book"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-7r3j-qmr4-jfpj/GHSA-7r3j-qmr4-jfpj.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The source recommends 0.16.2 or later, or file mode 644 as an interim measure.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "gem install, gem unpack, and bundle install users are explicitly unaffected; some flagged spec files are not loaded at runtime.",
+          "fragmentIds": [
+            "fr_ff7c2900c558621e65bf6b8d922d945453a8b931836d6961e4dd27874b0bbc2f"
+          ],
+          "key": "ext_47ba390dc450a3bb500e9ff2d15a50ff734cbe6e83252e2d7ed980e7e956a425",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "The affected package is manually downloaded and decompressed.",
+          "rootCause": "Permissions on particular packaged Ruby files permit unauthorized writes after manual download and decompression.",
+          "technology": "Kaminari Ruby on Rails library",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Insecure file permissions"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_ff7c2900c558621e65bf6b8d922d945453a8b931836d6961e4dd27874b0bbc2f",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "62e1e1f83b85e921f858e2863ecc2b1619bc4fd9997ddd6749d55779155a9582"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-7r3j-qmr4-jfpj/GHSA-7r3j-qmr4-jfpj.json",
+      "publishedAt": "2024-05-28T15:47:00Z",
+      "redistributionAllowed": true,
+      "sha256": "a17db52e5421ffb7545cf003e0ad6a8e6a17a729930d84110e146d71d6e5fb63",
+      "sourceId": "SRC-0020",
+      "title": "Kaminari Insecure File Permissions Vulnerability"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-7v7m-pcw5-h3cg/GHSA-7v7m-pcw5-h3cg.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "The signed value can grant access to other private channels; in specific cases it can also authenticate an HTTP API request.",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_ec5cf68c1b8990d6f9516e97683de3ba057beba5b2a9b0d8cb68ec146c1deb5b"
+          ],
+          "key": "ext_82161ffb95d0a9b0bd51f1f7906f6a5fb2f20a1cea0b750de8522f9fdf5c5a29",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "The end user can obtain permission for one private channel owned by the same customer.",
+          "rootCause": "Malformed socket_id input can cause the customer to sign a string authorizing a different private channel.",
+          "technology": "Pusher customer authentication libraries",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Private-channel authorization bypass"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_ec5cf68c1b8990d6f9516e97683de3ba057beba5b2a9b0d8cb68ec146c1deb5b",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "bf98170718dc74aef1ddf14740c041f827b1f15b37f8dae3d2b5426ee7685f80"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-7v7m-pcw5-h3cg/GHSA-7v7m-pcw5-h3cg.json",
+      "publishedAt": "2024-05-20T17:49:10Z",
+      "redistributionAllowed": true,
+      "sha256": "4d7bc5ae21d4055889a42f32e49a80f5b3a588df8d484850a5810bb282494648",
+      "sourceId": "SRC-0020",
+      "title": " Pusher Service Channel Authentication Bypass"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-7vw7-qx38-37vr/GHSA-7vw7-qx38-37vr.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "The source states Propel 1.x, 2.x and 3.",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_0e632723a1758a7b33623d5868f97b053a8bd1789edb952b85bb8b3533626808"
+          ],
+          "key": "ext_4683a459abe3073fb8990e0dbed3e2f4baa71b32643caae18c027ae38eda346e",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "not stated in source: not established in the inspected excerpts",
+          "rootCause": "The cause appears to be a lack of integer casting in Criteria::setLimit() or MysqlAdapter::applyLimit().",
+          "technology": "Propel MySQL limit()",
+          "verification": "The supplied limit-string example includes a DROP TABLE statement; it was not executed.",
+          "vulnClass": "SQL injection"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_0e632723a1758a7b33623d5868f97b053a8bd1789edb952b85bb8b3533626808",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "ad9bdcd51155be88b8bd1f6c02dee27b9b822070c466b43b8b4519cbedc231be"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-7vw7-qx38-37vr/GHSA-7vw7-qx38-37vr.json",
+      "publishedAt": "2024-05-20T17:34:33Z",
+      "redistributionAllowed": true,
+      "sha256": "653696562a16a8fa825586aaba82a9cc2ae25fab2cf3254f9a3f7d8f50c904b3",
+      "sourceId": "SRC-0020",
+      "title": "Propel2 SQL injection possible with limit() on MySQL"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-7w47-3wg8-547c/GHSA-7w47-3wg8-547c.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "Names such as .., .git, or embedded separators can escape the worktree or target Git metadata. Case variants apply on case-insensitive filesystems.",
+          "constraints": "Later platform-specific cases and remaining detail text were not inspected.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_f87f5a4589c3527b2fd11ecac9e5966be6ebb08897d4209510879c4ec91b7301"
+          ],
+          "key": "ext_d7fdd0da0977f8feec2b997a289f01aeef76f30b4b7931da00a5187a3f440554",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "A specially crafted untrusted repository is cloned; destination locations must be writable.",
+          "rootCause": "Checkout checks collisions but does not verify that tree or blob paths remain within the working tree; related path checks also fail to prevent this.",
+          "technology": "gitoxide gix-worktree-state checkout",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Arbitrary file creation through path traversal"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_f87f5a4589c3527b2fd11ecac9e5966be6ebb08897d4209510879c4ec91b7301",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "58474090a08727ec0c2c797c60052d0f56597c2dc3fdde40bb8f7e9f288a1b88"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-7w47-3wg8-547c/GHSA-7w47-3wg8-547c.json",
+      "publishedAt": "2024-05-22T14:05:58Z",
+      "redistributionAllowed": true,
+      "sha256": "137acb76a2c81a323e0e4efaf964562ae6a828bfc601be2b3cae79a43289fb75",
+      "sourceId": "SRC-0020",
+      "title": "gix traversal outside working tree enables arbitrary code execution"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-7wh8-jrq7-p27f/GHSA-7wh8-jrq7-p27f.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The source contrasts genuine ECP SOAP/PAOS operation, which involves no redirect and does not persist the credential-bearing state.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_757ecfa0d60fec5ffdb836c0a74f586d04d659c0b4115202e7ff32bb4782d75a"
+          ],
+          "key": "ext_a7ec6ecb8dd93de9700b3f97ab0893f3b7206d00eb8866ec76f4e69009882d79",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "The IdP disables ECP but has metadata for an entity supporting ECP, and receives an ECP authentication request.",
+          "rootCause": "The code assumes SOAP implies ECP and stores credentials in state; when ECP is disabled, fallback redirect bindings persist that state to the session backend.",
+          "technology": "SimpleSAMLphp SAML ECP handling",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Credential persistence in session storage"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_757ecfa0d60fec5ffdb836c0a74f586d04d659c0b4115202e7ff32bb4782d75a",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "d1f0664b09287399df77b622dc238dea7c36865f19972d74ca047b75e073fe9f"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-7wh8-jrq7-p27f/GHSA-7wh8-jrq7-p27f.json",
+      "publishedAt": "2024-05-28T18:28:53Z",
+      "redistributionAllowed": true,
+      "sha256": "5f4c193e0a1a69392806d40a5961e1893bada6fd55dd45357d69f00dfa48aa38",
+      "sourceId": "SRC-0020",
+      "title": "SimpleSAMLphp exposes credentials in session storage"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-82rv-45pc-v28w/GHSA-82rv-45pc-v28w.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "This extraction covers only the reset-hash issue, not the separately mentioned collection-email, object-name, and Matrix XSS fixes. The update logs a warning if increased randomness is unavailable.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_b9cf87627e18a47516216e7bbd8ae48d757dadeeec42775350ba2897a2a914cd"
+          ],
+          "key": "ext_14114c2ce1121bb1177d00165cf86e9fe5c00ae3d07fcd39712ecf4d14310b08",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "not stated in source: not established in the inspected excerpts",
+          "rootCause": "Pseudo-random bytes used to generate the forgot-password hash had insufficient randomness; the update increases it to resist prediction.",
+          "technology": "eZ Publish Legacy forgot-password feature",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Predictable password-reset token risk"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_b9cf87627e18a47516216e7bbd8ae48d757dadeeec42775350ba2897a2a914cd",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "32a93a2cd5d525c1ec14b26da02985ee417902f791b16119b76ed640a3d8820c"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-82rv-45pc-v28w/GHSA-82rv-45pc-v28w.json",
+      "publishedAt": "2024-05-15T21:22:03Z",
+      "redistributionAllowed": true,
+      "sha256": "1a081510c82b7cd47d834bbef40b1ba67c20ccfc6d7f1d590e9cf7c4677a4d77",
+      "sourceId": "SRC-0020",
+      "title": "eZ Publish Legacy Patch EZSA-2018-001 for Several vulnerabilities"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-82vp-jr39-4j2j/GHSA-82vp-jr39-4j2j.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The described consequence is access to the previous user session data.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_2ad9d4e6ae2752382dc926eb4ac3a2b4deac19dba19027489aa49d935695ef30"
+          ],
+          "key": "ext_91898bf3ce2c901cab17ed524ba70b770134b9d907b32906c8d315648495b2ea",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "The next user uses the same client application.",
+          "rootCause": "Authenticated frontend session data is retained and transformed into an anonymous session during logout.",
+          "technology": "not stated in source: not established in the inspected excerpts",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Session data disclosure across users"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_2ad9d4e6ae2752382dc926eb4ac3a2b4deac19dba19027489aa49d935695ef30",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "f4f502230fb8ba2c220ab2de61b37409543d4e2de3e1fbb6c798c5b3b7c91465"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-82vp-jr39-4j2j/GHSA-82vp-jr39-4j2j.json",
+      "publishedAt": "2024-05-30T18:22:41Z",
+      "redistributionAllowed": true,
+      "sha256": "07e76362f616d8e7c15b43d1f7cada2f456c74cec8f8b4eaf13c5a62796969a5",
+      "sourceId": "SRC-0020",
+      "title": "TYPO3 Security Misconfiguration in Frontend Session Handling"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-83pv-qr33-2vcf/GHSA-83pv-qr33-2vcf.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The later PoC and other detail text remain unread.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_3f993e45e750dcccdc09b19860ee591e6db0f52afe1a36b8fe230c57aaee8e9d"
+          ],
+          "key": "ext_2089b8fef5537cfe135852ae6b1e59c31aefa7a05ca3061640af1abfd941cf3e",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "Static file serving is enabled and user input determines the requested path.",
+          "rootCause": "The commonpath check on unnormalized paths containing .. incorrectly concludes that a requested file is confined to the static directory.",
+          "technology": "LiteStar static_files/base.py static serving",
+          "verification": "The source illustrates a static/../requirements.txt path being accepted by the common-path check; it was read, not executed.",
+          "vulnClass": "Local file inclusion through path traversal"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_3f993e45e750dcccdc09b19860ee591e6db0f52afe1a36b8fe230c57aaee8e9d",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "d990852fa6a8cfe7574480bf4161bc7bc3968d1797b2acf1aee37ec47c126538"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-83pv-qr33-2vcf/GHSA-83pv-qr33-2vcf.json",
+      "publishedAt": "2024-05-06T14:20:50Z",
+      "redistributionAllowed": true,
+      "sha256": "1f46a22cfdaf2ffa48fb4769585f1f4440b1841172889a053b9ad8b2b253d3d8",
+      "sourceId": "SRC-0020",
+      "title": "Litestar and Starlite vulnerable to Path Traversal"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-86xw-vmcx-9mj4/GHSA-86xw-vmcx-9mj4.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The triggering conditions and affected transitions are not specified.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_bbacd4e1d4b975d20f2ff42cc1f983faaa2e566851611c313a0dfdd738af7e70"
+          ],
+          "key": "ext_d3964bd1f16226d30a20c2366651c19ece90aa6867fb1cb3a131e264145bf5e1",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "not stated in source: not established in the inspected excerpts",
+          "rootCause": "Under some conditions user access to certain transitions is not checked.",
+          "technology": "Drupal content moderation",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Access-control bypass"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_bbacd4e1d4b975d20f2ff42cc1f983faaa2e566851611c313a0dfdd738af7e70",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "ae334a072cfdc5ba87f3bb4a3d07893eb6f3a68ae60e8453cb4d8260ab31edcb"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-86xw-vmcx-9mj4/GHSA-86xw-vmcx-9mj4.json",
+      "publishedAt": "2024-05-15T20:53:24Z",
+      "redistributionAllowed": true,
+      "sha256": "93058d3370daa04e8e3ed5482b59845841dcef9cb5244f34eb2f09bd6d541950",
+      "sourceId": "SRC-0020",
+      "title": "Drupal Content moderation Access bypass"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-87hq-q4gp-9wr4/GHSA-87hq-q4gp-9wr4.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The patch and workaround disable isEvalSupported; the underlying PDF.js parsing defect is not explained here.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_dd6a8acadc5ffb6351dea75b36075c124f192a8e6e02898386235108b7f3a205"
+          ],
+          "key": "ext_318ec92c8573f8a585b007958fa1723f5615298bc94bb2af9a65f2e3861cca1f",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "A malicious PDF is loaded and isEvalSupported is true, its default value.",
+          "rootCause": "With isEvalSupported enabled, a malicious PDF can execute unrestricted JavaScript in the hosting domain.",
+          "technology": "PDF.js used by react-pdf Document",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Attacker-controlled JavaScript execution"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_dd6a8acadc5ffb6351dea75b36075c124f192a8e6e02898386235108b7f3a205",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "ff5c265e9ea04727ee9582cc2f9c1a21f11f75913d9bb0c153a78440317238fb"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-87hq-q4gp-9wr4/GHSA-87hq-q4gp-9wr4.json",
+      "publishedAt": "2024-05-07T16:48:59Z",
+      "redistributionAllowed": true,
+      "sha256": "5717324c42d0bdb7f9f15cddb64b0c4f7f769377aca57d026e964434618aa58a",
+      "sourceId": "SRC-0020",
+      "title": "react-pdf vulnerable to arbitrary JavaScript execution upon opening a malicious PDF with PDF.js"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-87mp-xc4x-x8rh/GHSA-87mp-xc4x-x8rh.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The advisory contrasts OAEP / PKCS v2.0 as not affected by this described issue; no oracle probing or cryptographic reproduction was performed.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_2e489ae91d7e9b2ab379915731e79ffe34939c1f7f755964bfacaf1d16e610bf"
+          ],
+          "key": "ext_11f847c12a73d7562d5d34e1ddc602f05523da23cbf610f8c339222ed7ea3c30",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "not stated in source: not established in the inspected excerpts",
+          "rootCause": "The source identifies default OPENSSL_PKCS1_PADDING / PKCS v1.5 as enabling a padding oracle that can recover encrypted content.",
+          "technology": "AsymmetriCrypt OpenSSL encryption/decryption",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Bleichenbacher padding oracle"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_2e489ae91d7e9b2ab379915731e79ffe34939c1f7f755964bfacaf1d16e610bf",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "3bac596367cf457bd0e49d2e2f45dc91ec3806dd3c8faff29c52515f49ffc34f"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-87mp-xc4x-x8rh/GHSA-87mp-xc4x-x8rh.json",
+      "publishedAt": "2024-05-15T17:47:31Z",
+      "redistributionAllowed": true,
+      "sha256": "80bfc16870ff355de87f74f08c2ad92637f2e498022da8189b72d8fecb2f7324",
+      "sourceId": "SRC-0020",
+      "title": "asymmetricrypt/asymmetricrypt Padding Oracle Vulnerability in RSA Encryption"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-87pf-7x99-5xc4/GHSA-87pf-7x99-5xc4.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "Spoofed protocol, IP, and hostname values can undermine forceSSL, IP restrictions, and hostname restrictions.",
+          "constraints": "The source notes possible protection for non-proxied Apache/mod_env sites using BlockUntrustedIPs.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_b52ee595bf9ecc0186e9ef16300b84fbbcbcce85407bf3ec249ea07633b39beb"
+          ],
+          "key": "ext_6edf4c1a48cd8e77f0f0668fb5273d8ae805d05c4d618aed99d1ea2d62da4c1b",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "An attacker can provide forwarded metadata accepted by the application or passed through a trusted proxy.",
+          "rootCause": "All originating IPs are trusted by default, and multiple header variants remain trusted even with proxy IP restrictions unless the proxy strips invalid client headers.",
+          "technology": "SilverStripe proxy headers",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Request metadata spoofing"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_b52ee595bf9ecc0186e9ef16300b84fbbcbcce85407bf3ec249ea07633b39beb",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "60bbdf8c0f823ce0387eabd44c975f45e24c48639af24b0e4e6c74daa1bc0cb0"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-87pf-7x99-5xc4/GHSA-87pf-7x99-5xc4.json",
+      "publishedAt": "2024-05-23T19:27:33Z",
+      "redistributionAllowed": true,
+      "sha256": "142605b303ed94ece6c56716284beb6536d223f042c269367b5e41c99357c2a2",
+      "sourceId": "SRC-0020",
+      "title": "Silverstripe Hostname, IP and Protocol Spoofing through HTTP Headers"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-88jp-9jrv-6368/GHSA-88jp-9jrv-6368.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_f4ff061ce614a7318eff8292ee54e78962ada5731942973c5baf055de92ed942"
+          ],
+          "key": "ext_908316fdee1aab482182d885b4542df73397d88cd61abc7ebfbb95ad1076ec60",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "A user with CMS access posts malicious or unescaped HTML into a GridField object field and the print feature is used.",
+          "rootCause": "The print feature renders object-field HTML without safely escaping all fields.",
+          "technology": "GridField print view",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Cross-site scripting"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_f4ff061ce614a7318eff8292ee54e78962ada5731942973c5baf055de92ed942",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "5480ad7fb31bf064edfc515b26dba4cd1578b431859ec053299f3f5390056e37"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-88jp-9jrv-6368/GHSA-88jp-9jrv-6368.json",
+      "publishedAt": "2024-05-23T15:00:45Z",
+      "redistributionAllowed": true,
+      "sha256": "da94109d67699f9eeb8113366e345ab756cfaf5eb6edbdbc0b7c7cee7aacd20a",
+      "sourceId": "SRC-0020",
+      "title": "Silverstripe XSS In GridField print"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8c25-vj2w-p72j/GHSA-8c25-vj2w-p72j.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_d24226e4b191aedaff17124c7d0dca495c1b5b4d25f10d4931634f2086b01f52"
+          ],
+          "key": "ext_021e8138064ce6099e68ec7ababa34eeba7ff505f4ef3411a012bf659172c373",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "A backend account or a frontend account able to modify its profile is required.",
+          "rootCause": "User input in FEUSER field patterns or USERNAME substitution patterns is not properly encoded.",
+          "technology": "TYPO3 frontend login-status templates",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Cross-site scripting"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_d24226e4b191aedaff17124c7d0dca495c1b5b4d25f10d4931634f2086b01f52",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "e35809dddba7df5452e2582494d7f63a7d139ffdcc0fe91718637f13b1882853"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8c25-vj2w-p72j/GHSA-8c25-vj2w-p72j.json",
+      "publishedAt": "2024-05-30T14:59:25Z",
+      "redistributionAllowed": true,
+      "sha256": "4f7b3a197420c07cf767ebb48b3204e22e7914176ef02a86b6f49c7ef899a738",
+      "sourceId": "SRC-0020",
+      "title": "TYPO3 Cross-Site Scripting in Frontend User Login"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8c8q-2xw3-j869/GHSA-8c8q-2xw3-j869.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweId": "CWE-770",
+          "cweNote": "The details explicitly label the unlimited allocation issue CWE-770.",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_806f336ed739422c3f52a020ae6f45c8279d433112828ed8d08404bdc925fd9b"
+          ],
+          "key": "ext_d820cd5a3581f90664060e0648ceba00e4e6c31b0b2154ccb6d240c4b3f0f533",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "Rack::Profiler is enabled and the attacker can supply profiler_runs.",
+          "rootCause": "The user-controlled profiler_runs value is converted to an integer and used as a loop count without a bound, repeatedly calling the application.",
+          "technology": "Rack::Profiler in rack-contrib",
+          "verification": "The source provides a large-count request and Docker/Rack PoC; none was executed.",
+          "vulnClass": "Resource exhaustion denial of service"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_806f336ed739422c3f52a020ae6f45c8279d433112828ed8d08404bdc925fd9b",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "ab322628c218b49a102a4efc5494d6e3ad54c3fa0b4dc9307ca932bd98a95266"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8c8q-2xw3-j869/GHSA-8c8q-2xw3-j869.json",
+      "publishedAt": "2024-05-28T15:48:43Z",
+      "redistributionAllowed": true,
+      "sha256": "947a1c06d1b7995421727185943db25245e737a1d099f1a34ecc8171e9a671de",
+      "sourceId": "SRC-0020",
+      "title": "rack-contrib vulnerable to Denial of Service due to the unconstrained value of the incoming \"profiler_runs\" parameter"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8cm5-jfj2-26q7/GHSA-8cm5-jfj2-26q7.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "Patched in 2.37.0; no workaround is stated.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_eb52022ad23cd6ace3cbebcd5f77d3a7910e9569b2426dc5f93f332c8e8c880a"
+          ],
+          "key": "ext_c623fa49add31e6cc03001bc0fc7a03c6ce9fa762966b3059eb6e1880add9cf3",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "The database password contains characters such as @ or $.",
+          "rootCause": "Improper escaping of the SQLAlchemy password string makes special characters disrupt parsing; startup errors expose the suffix of the password.",
+          "technology": "Fides PostgreSQL SQLAlchemy connection string",
+          "verification": "The advisory shows a startup log exposing the password suffix as part of an invalid hostname; no local reproduction was attempted.",
+          "vulnClass": "Database credential disclosure in logs"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_eb52022ad23cd6ace3cbebcd5f77d3a7910e9569b2426dc5f93f332c8e8c880a",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "1be11e7e991fc35bbd936cc9653d2408c3b4124c375ddcadcddd40063e964e6c"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8cm5-jfj2-26q7/GHSA-8cm5-jfj2-26q7.json",
+      "publishedAt": "2024-05-29T15:25:51Z",
+      "redistributionAllowed": true,
+      "sha256": "3cf48bcecca758ed5f54786fd1a4eb776d711f7fe159233cdee51517606607f5",
+      "sourceId": "SRC-0020",
+      "title": "Fides Webserver Logs Hosted Database Password Partial Exposure Vulnerability"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8fg7-hp93-qhvr/GHSA-8fg7-hp93-qhvr.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The source identifies check update using Melange configuration URLs and update using a command-line repository URL; the later PoC is unread.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_2308b9ac01454faac2ce0c82c4e73d0f97addfceefe329f4519027b934d43af3"
+          ],
+          "key": "ext_2c018ea19fb8cf5acb8a40192733e046f0ee2f8b804b5ae755d113fe121e856f",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "A local GitHub token is available and the user invokes an affected command on a non-GitHub remote.",
+          "rootCause": "Some callers attach GITHUB_TOKEN-derived HTTP basic authentication without verifying that the remote host is github.com.",
+          "technology": "wolfictl git GetGitAuth with go-git",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Cross-host credential leakage"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_2308b9ac01454faac2ce0c82c4e73d0f97addfceefe329f4519027b934d43af3",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "83fd9dc0566c0443e074fb5e923d5f6b76c728d8e5c6981849972847b586287a"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8fg7-hp93-qhvr/GHSA-8fg7-hp93-qhvr.json",
+      "publishedAt": "2024-05-15T20:02:14Z",
+      "redistributionAllowed": true,
+      "sha256": "455dd93fa51208515fb9197af740ccfba4d548ef51d5f1ea3869256aab6694ba",
+      "sourceId": "SRC-0020",
+      "title": "wolfictl leaks GitHub tokens to remote non-GitHub git servers"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8fmj-33gw-g7pw/GHSA-8fmj-33gw-g7pw.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_488881dc424bc66a1ba90548d74399068c4aa8c66eeded96bc1bf544b800a639"
+          ],
+          "key": "ext_8fffbcd73df3acf3e26f643ccb16d1c72fb1af093639745d46f885a84187d489",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "The attacker causes Minder to request an endpoint returning a body larger than available memory.",
+          "rootCause": "The verifier reads and decodes an untrusted response into memory without a response-body limit.",
+          "technology": "Minder sigstore getAttestationReply",
+          "verification": "The source supplies isolated Go code mimicking oversized response decoding; it was not executed.",
+          "vulnClass": "Memory-exhaustion denial of service"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_488881dc424bc66a1ba90548d74399068c4aa8c66eeded96bc1bf544b800a639",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "582eb5571169c229f274aca9b277caa01897ad9379cea950c2ede86f1cff05da"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8fmj-33gw-g7pw/GHSA-8fmj-33gw-g7pw.json",
+      "publishedAt": "2024-05-28T16:55:02Z",
+      "redistributionAllowed": true,
+      "sha256": "fea38fe2eebbe90e5bf324d580c352fb4d6bc0d691a14e3a1f7c7491e0fd3bab",
+      "sourceId": "SRC-0020",
+      "title": "Denial of service of Minder Server from maliciously crafted GitHub attestations"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8fxg-mr34-jqr8/GHSA-8fxg-mr34-jqr8.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The described impact is potential leakage of sensitive database data.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_ec81a87b2edfa103e6e00637f0ed4f965749f9a9aeef2d1e9e7c4878a45632e7"
+          ],
+          "key": "ext_7c1ce7a0ae07d52b112389f190de7d1c96695293fd6876c82a54c7a053dd0601",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "The attacker is authenticated with create access and controls a table name.",
+          "rootCause": "args.tn is interpolated within quoted SQL in an information_schema.columns query without escaping.",
+          "technology": "VitessClient.ts columnList() on MySQL",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "SQL injection"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_ec81a87b2edfa103e6e00637f0ed4f965749f9a9aeef2d1e9e7c4878a45632e7",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "96827c475fba4baffc86a90fda85cbe5c7cf8cc4821d6bd2b755c1b0d6216246"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8fxg-mr34-jqr8/GHSA-8fxg-mr34-jqr8.json",
+      "publishedAt": "2024-05-13T16:46:59Z",
+      "redistributionAllowed": true,
+      "sha256": "bee14727181cb9efbaa0e4e86240d83414aa44d25762beba45331ebc5a6599b4",
+      "sourceId": "SRC-0020",
+      "title": "NocoDB SQL Injection vulnerability"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8g5h-gjwq-w5ch/GHSA-8g5h-gjwq-w5ch.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_52f1266fb0f3d4ccd340dfd9749928e3596796c4a1a9617dfa3fae37afb79999"
+          ],
+          "key": "ext_d3fb4a2109aa6f8939c9f5250a0658e77fae6d803631b3ad1c622a15d7874867",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "not stated in source: not established in the inspected excerpts",
+          "rootCause": "The logout option does not include the token necessary to prevent CSRF.",
+          "technology": "MFA logout option",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Logout cross-site request forgery"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_52f1266fb0f3d4ccd340dfd9749928e3596796c4a1a9617dfa3fae37afb79999",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "db769c2434465fe715d313d5a748453079f4b3d18c9a9625b1a09fca5ae7674e"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8g5h-gjwq-w5ch/GHSA-8g5h-gjwq-w5ch.json",
+      "publishedAt": "2024-05-31T21:30:55Z",
+      "redistributionAllowed": true,
+      "sha256": "11423c38c8e1824ba7f3482b991e840c216e4e67493dcfd3d3375f60f8059d53",
+      "sourceId": "SRC-0020",
+      "title": "Moodle Logout CSRF in admin/tool/mfa/auth.php"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8hqg-whrw-pv92/GHSA-8hqg-whrw-pv92.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "Before 0.1.34",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_ea11695265650b7ab672ca2c691dcd72ec00303a010afc837ee52e7f93ae5514"
+          ],
+          "key": "ext_65d55258b9023059d8ed8cf3a01b9a51f53052b740ab2d4f34efadaf787beb00",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "not stated in source: not established in the inspected excerpts",
+          "rootCause": "Digest input is not validated as sha256 followed by 64 hexadecimal digits when obtaining a model path.",
+          "technology": "Ollama model path derivation",
+          "verification": "The source names TestGetBlobsPath cases with too few or too many hex digits and a leading ../; tests were not run.",
+          "vulnClass": "Model-path validation failure"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_ea11695265650b7ab672ca2c691dcd72ec00303a010afc837ee52e7f93ae5514",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "6e0f4240319de090fe20031272926a82da49e804714c1ca7edb86571296d1235"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8hqg-whrw-pv92/GHSA-8hqg-whrw-pv92.json",
+      "publishedAt": "2024-05-31T06:30:27Z",
+      "redistributionAllowed": true,
+      "sha256": "1aa3c2fac7674490b7e87d872f1d732bce6fdb035894e258bdf08af866387af7",
+      "sourceId": "SRC-0020",
+      "title": "Ollama does not validate the format of the digest (sha256 with 64 hex digits)"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8jp9-mpv9-98rj/GHSA-8jp9-mpv9-98rj.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_b3b2e0183af6ea4c0459b7b0b9d4aaec6905fad8672131cb1422a38a471923f5"
+          ],
+          "key": "ext_d4962980927074c5dd8117b64b4c86dfefbbb5827318dc2e7f9db490a1d75a91",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "A request carrying sensitive headers follows a redirect to a different domain.",
+          "rootCause": "setHeaders changes only matching array keys rather than replacing all headers, leaving sensitive initial-request headers on cross-domain redirects.",
+          "technology": "amphp/http-client Message::setHeaders",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Sensitive request header leakage"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_b3b2e0183af6ea4c0459b7b0b9d4aaec6905fad8672131cb1422a38a471923f5",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "8b31c4e7307df363b0bb0539532cbec8802ad4428c406474b664235d3f8aa7be"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8jp9-mpv9-98rj/GHSA-8jp9-mpv9-98rj.json",
+      "publishedAt": "2024-05-15T17:48:10Z",
+      "redistributionAllowed": true,
+      "sha256": "57608055697cf3a546921b3ed4ebf7d0e735e9b157493d9dc7b7950e23cd1714",
+      "sourceId": "SRC-0020",
+      "title": "amphp/http-client Header leakage on cross-domain redirects"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8qwh-4vwv-7c5m/GHSA-8qwh-4vwv-7c5m.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_c5c0edb744b6dd425cfd5cc08601371246744e04ee985fb1743c8382f9e2233d"
+          ],
+          "key": "ext_504e0e163ceaa784a6dfe8a905da3855f5fc059c6c6a3e6bad6bc56bc1b694ac",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "not stated in source: not established in the inspected excerpts",
+          "rootCause": "Displayed ID numbers require additional sanitization to prevent stored XSS.",
+          "technology": "Lesson overview report",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Stored cross-site scripting"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_c5c0edb744b6dd425cfd5cc08601371246744e04ee985fb1743c8382f9e2233d",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "ffe4606a3db9a6ce9ac7570671fde083d94b3e913363459826999d3ee3b38fd3"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8qwh-4vwv-7c5m/GHSA-8qwh-4vwv-7c5m.json",
+      "publishedAt": "2024-05-31T21:30:53Z",
+      "redistributionAllowed": true,
+      "sha256": "1ff9d2812bdd9c521273ca4737c444a2f74e7f0f7b3ad491aa9b6cc3b0e3c68c",
+      "sourceId": "SRC-0020",
+      "title": "Moodle Cross-site Scripting (XSS)"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8v6m-7f5v-hhx6/GHSA-8v6m-7f5v-hhx6.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_99be7fe2c066d12f1038830163ef1c6cd59a77fc0bbe9e5bc3756ec0d16fd02b"
+          ],
+          "key": "ext_48c73c3c9f09b7c2686541c6fdf3d72aef4a7845ae511aa188516bb942d4da0d",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "The attacker targets a default administrator account.",
+          "rootCause": "Failed login counts are not logged for default administrator accounts, permitting unlimited password attempts.",
+          "technology": "Default administrator versus Member login handling",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Brute-force protection bypass"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_99be7fe2c066d12f1038830163ef1c6cd59a77fc0bbe9e5bc3756ec0d16fd02b",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "4debba513f2e3ea414fe5042bed8ce227c2b7532bc765f5259d7778c7f71d0a9"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8v6m-7f5v-hhx6/GHSA-8v6m-7f5v-hhx6.json",
+      "publishedAt": "2024-05-23T19:37:11Z",
+      "redistributionAllowed": true,
+      "sha256": "d17e70697102255d37aeefde3805ac8a3375c494667c588cfa2c51970da92847",
+      "sourceId": "SRC-0020",
+      "title": "Silverstripe Brute force bypass on default admin"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-8xfc-gm6g-vgpv/GHSA-8xfc-gm6g-vgpv.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "BC Java before 1.78, Java LTS before 2.73.6, BC-FJA before 1.0.2.5, and BC C# .NET before 2.3.1.",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "not stated in source: not established in the inspected excerpts",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_9bab7babf731b85b25c7bbc96bbe1e9a86dd5eb815ab39895f86f2265225a6aa"
+          ],
+          "key": "ext_46a597c8c2d0f8b4bc30cee7e194edc1306818324abaa45e919a578fbe3cea27",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "A crafted EC certificate is imported.",
+          "rootCause": "Importing an EC certificate with crafted F2m parameters causes excessive CPU consumption during curve-parameter evaluation.",
+          "technology": "Bouncy Castle ECCurve.java and ECCurve.cs",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "CPU-exhaustion denial of service"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_9bab7babf731b85b25c7bbc96bbe1e9a86dd5eb815ab39895f86f2265225a6aa",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "c5f953113887fd145900e706000217589a6a8d6a24d7ac8006d9b80165ce1f52"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-8xfc-gm6g-vgpv/GHSA-8xfc-gm6g-vgpv.json",
+      "publishedAt": "2024-05-14T15:32:54Z",
+      "redistributionAllowed": true,
+      "sha256": "dba9cbdfeb97dc78fb805103f13f7bf92344cc6234cbe58904850691a4482fc2",
+      "sourceId": "SRC-0020",
+      "title": "Bouncy Castle certificate parsing issues cause high CPU usage during parameter evaluation."
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-927p-xrc2-x2gj/GHSA-927p-xrc2-x2gj.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "Before 0.0.21",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The source establishes HTML injection, not a demonstrated JavaScript-execution payload; the linked report is unread.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_9f07d974cc78ff61a6d8745bec8f048fe7e1d9823c1a5df39ed897c600d64634"
+          ],
+          "key": "ext_688e05b80fa89cd45b317c29118671b3e24f0621dd73c8373336bf1d383177ab",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "not stated in source: not established in the inspected excerpts",
+          "rootCause": "HTML elements accepted by multiple forms are returned to the user after job actions and evaluated by the browser.",
+          "technology": "ansibleguy webui job-action forms",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "HTML injection"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_9f07d974cc78ff61a6d8745bec8f048fe7e1d9823c1a5df39ed897c600d64634",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "9067a499128d2c72d022ac1c0a8754c9af1bc3200c969d63cc666840ce917589"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-927p-xrc2-x2gj/GHSA-927p-xrc2-x2gj.json",
+      "publishedAt": "2024-05-28T21:23:42Z",
+      "redistributionAllowed": true,
+      "sha256": "241abec20c14057329b8d49bba86e7cad131fa7736813d1e82230b2aec4115a0",
+      "sourceId": "SRC-0020",
+      "title": "ansibleguy-webui Cross-site Scripting vulnerability"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-93x3-m7pw-ppqm/GHSA-93x3-m7pw-ppqm.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "not stated in source: not established in the inspected excerpts",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "Access gained depends on victim privileges; reducing TOKEN_EXPIRY_AUTHENTICATED is described as risk mitigation.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "The source describes calling account_update.php with increasing user IDs to locate an exploitable pending request.",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_ab48c82f3179942ede6280eb35abd66c48aed365581078a56a8e869854c998a8"
+          ],
+          "key": "ext_0bad261c1f16d649ab8f8f9a8b6c1ae222fb5fbc6c2bc2cda35d17ff0e10a8e9",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "The emailed confirmation URL was opened, password update was not completed, and the five-minute verification token remains valid.",
+          "rootCause": "An incomplete verification flow leaves the victim eligible for a password update that insufficient access control allows another actor to submit.",
+          "technology": "MantisBT registration/password-reset account_update.php",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Account takeover through insufficient access control"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_ab48c82f3179942ede6280eb35abd66c48aed365581078a56a8e869854c998a8",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "9fdda27baad20382549444204574511de0e432055f6644302bcb3b943f844e15"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-93x3-m7pw-ppqm/GHSA-93x3-m7pw-ppqm.json",
+      "publishedAt": "2024-05-13T14:57:13Z",
+      "redistributionAllowed": true,
+      "sha256": "81da0ab003f57d5c9b1cefc8d3cd561186bc2ffd5e6503fb72a466edfdb95d2a",
+      "sourceId": "SRC-0020",
+      "title": "Mantis Bug Tracker (MantisBT) allows user account takeover in the signup/reset password process"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-945h-6vcv-pc8h/GHSA-945h-6vcv-pc8h.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "1.0.0–1.0.16, 1.1.0–1.1.8, and 1.2.0–1.2.1.",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "The source describes disabling the added transition-action protection in API routing; no claim that doing so is universally safe is made.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_87f7430aa534915fb716bdf504d97470841ba49b13fae20ea4776bad9a9d556b"
+          ],
+          "key": "ext_d8511ade957867d238216191e6b76250e8cbd59a9aa21ea234072ef85032b6dd",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "not stated in source: not established in the inspected excerpts",
+          "rootCause": "Payment completion/refund and review acceptance/rejection actions do not require CSRF tokens; ResourceController state-machine transition handling also lacked a token check.",
+          "technology": "Sylius AdminBundle and ResourceBundle",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Cross-site request forgery"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_87f7430aa534915fb716bdf504d97470841ba49b13fae20ea4776bad9a9d556b",
+          "lineEnd": 8,
+          "lineStart": 8,
+          "sha256": "ee9b44ce24bc311b8e00de4fbb42ab140868e2a8fcc1e5dc24fd1d1ad8d04452"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-945h-6vcv-pc8h/GHSA-945h-6vcv-pc8h.json",
+      "publishedAt": "2024-05-29T18:50:26Z",
+      "redistributionAllowed": true,
+      "sha256": "27ab7e8c13203f20a671131740b8cac26ae2764b480780361ff294715bebfa7d",
+      "sourceId": "SRC-0020",
+      "title": "Sylius Admin Bundle Cross-Site Request Forgery vulnerability"
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2024/05/GHSA-94pr-w968-h923/GHSA-94pr-w968-h923.json",
+      "contentClass": "real_world_report",
+      "extractions": [
+        {
+          "affectedVersions": "1.4.0 and earlier",
+          "bypass": "not stated in source: not established in the inspected excerpts",
+          "constraints": "No fix was available as of the advisory publication.",
+          "cweNote": "not stated in source: not established in the inspected excerpts",
+          "discovery": "not stated in source: not established in the inspected excerpts",
+          "falsePositive": "not stated in source: not established in the inspected excerpts",
+          "fragmentIds": [
+            "fr_4ab800d7c295c2af185b7950f8e8c9f882f79da6a4db88ae96d29f4336181010"
+          ],
+          "key": "ext_3c8d80170c97715ded25a5f00c4c230e58b4fdfda2a7b777aa66661b1f3fd0f5",
+          "method": "AI-assisted-manual-curation",
+          "preconditions": "The actor can read the Jenkins controller filesystem.",
+          "rootCause": "The Telegram Bot token is stored unencrypted in TelegramBotGlobalConfiguration.xml on the controller.",
+          "technology": "Jenkins Telegram Bot Plugin global XML configuration",
+          "verification": "not stated in source: not established in the inspected excerpts",
+          "vulnClass": "Unencrypted credential storage"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_4ab800d7c295c2af185b7950f8e8c9f882f79da6a4db88ae96d29f4336181010",
+          "lineEnd": 10,
+          "lineStart": 10,
+          "sha256": "4ad4f8dca32fe94c2523c6783a6d7c3e7fa63a5b1d0d77ac1cb328d455a3e8cb"
+        }
+      ],
+      "language": "en",
+      "license": "CC-BY-4.0",
+      "localPath": "research/corpus/expansion-20261026/ghsa/source/advisories/github-reviewed/2024/05/GHSA-94pr-w968-h923/GHSA-94pr-w968-h923.json",
+      "publishedAt": "2024-05-02T15:30:35Z",
+      "redistributionAllowed": true,
+      "sha256": "bd90d7df922a3952d4e4237dc8fd6cdab3c45f42bb222fb90bbf148d8c448c79",
+      "sourceId": "SRC-0020",
+      "title": "Jenkins Telegram Bot Plugin stores the Telegram Bot token in plaintext"
+    }
+  ],
+  "metadataOnly": []
+}

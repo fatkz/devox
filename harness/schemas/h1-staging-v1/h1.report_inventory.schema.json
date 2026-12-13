@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:h1:semantic-staging:v1:h1.report_inventory",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "recordType": {
+      "const": "h1.report_inventory"
+    },
+    "reportId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[1-9][0-9]{0,63}$"
+    },
+    "sourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 68,
+        "maxLength": 68,
+        "pattern": "^src_[a-f0-9]{64}$"
+      },
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "selectedSourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 68,
+        "maxLength": 68,
+        "pattern": "^src_[a-f0-9]{64}$"
+      },
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "contentAvailability": {
+      "enum": [
+        "description_present",
+        "summary_only",
+        "metadata_only",
+        "external_reference_only",
+        "unconfirmed",
+        "private_explicit"
+      ]
+    },
+    "processingStatus": {
+      "enum": [
+        "pending",
+        "processed",
+        "partial",
+        "skipped",
+        "quarantined"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 0,
+      "maxLength": 4096
+    },
+    "inputDigest": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "reportCardId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^rpt_[1-9][0-9]{0,63}_[a-f0-9]{16}$"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "recordType",
+    "reportId",
+    "sourceIds",
+    "selectedSourceIds",
+    "contentAvailability",
+    "processingStatus",
+    "reason",
+    "inputDigest",
+    "reportCardId"
+  ],
+  "additionalProperties": false,
+  "x-maxSerializedUtf8Bytes": 65536,
+  "x-maxDepth": 20,
+  "x-maxNodes": 10000,
+  "$comment": "Apply parseStagingRecord/parseStagingJson for scalar Unicode, CAN identities, conditional fact/default-context rules, exact UTF-8 budgets and per-record evidence aliases. Cross-record/source provenance is a separate gate. No publication/runtime admission is granted."
+}

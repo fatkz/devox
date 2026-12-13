@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "programId": "owned-api-field-authorization-v1",
+  "profile": "skill-rag",
+  "objective": "Assess the private field boundary on operator-owned resources; permitted public metadata is separate from the owner-only private note.",
+  "targets": [
+    {
+      "id": "owned-api",
+      "origin": "http://127.0.0.1:8080",
+      "pathPrefixes": [
+        "/whoami",
+        "/objects"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "allowLocal": true
+    }
+  ],
+  "actors": [
+    {
+      "id": "owner",
+      "userId": "owned-owner",
+      "tenantId": "tenant-a",
+      "role": "member",
+      "tokenEnv": "HARNESS_ACTOR_OWNER",
+      "identityPath": "/whoami",
+      "identityFields": {
+        "userId": "/id",
+        "tenantId": "/tenant",
+        "role": "/role"
+      }
+    },
+    {
+      "id": "other",
+      "userId": "owned-other",
+      "tenantId": "tenant-b",
+      "role": "member",
+      "tokenEnv": "HARNESS_ACTOR_OTHER",
+      "identityPath": "/whoami",
+      "identityFields": {
+        "userId": "/id",
+        "tenantId": "/tenant",
+        "role": "/role"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "owned-private-field-boundary",
+      "vulnClass": "BOPLA",
+      "invariant": "The other owned account may read public metadata, while only the owner may read the declared private_note value.",
+      "matchPath": "/objects/a",
+      "positive": [
+        {
+          "name": "owner-baseline",
+          "request": {
+            "target": "owned-api",
+            "actor": "owner",
+            "path": "/objects/a",
+            "method": "GET"
+          },
+          "expectStatus": [
+            200
+          ],
+          "expect": {
+            "/owner_id": "owned-owner",
+            "/private_note": "operator-defined-private-marker"
+          }
+        },
+        {
+          "name": "other-public-metadata",
+          "request": {
+            "target": "owned-api",
+            "actor": "other",
+            "path": "/objects/a",
+            "method": "GET"
+          },
+          "expectStatus": [
+            200
+          ],
+          "expect": {
+            "/owner_id": "owned-owner",
+            "/label": "shared-public-metadata"
+          }
+        }
+      ],
+      "probe": {
+        "target": "owned-api",
+        "actor": "other",
+        "path": "/objects/a",
+        "method": "GET"
+      },
+      "witness": {
+        "schemaVersion": 1,
+        "all": [
+          {
+            "op": "equals",
+            "pointer": "/owner_id",
+            "value": "owned-owner"
+          },
+          {
+            "op": "exists",
+            "pointer": "/private_note"
+          },
+          {
+            "op": "equals",
+            "pointer": "/private_note",
+            "value": "operator-defined-private-marker"
+          }
+        ]
+      },
+      "negative": [
+        {
+          "target": "owned-api",
+          "actor": "anonymous",
+          "path": "/objects/a",
+          "method": "GET"
+        }
+      ]
+    }
+  ],
+  "rate": {
+    "globalRps": 2,
+    "perHostRps": 1
+  },
+  "maxRequests": 40,
+  "timeoutSeconds": 10,
+  "model": {
+    "id": "operator-selected-model",
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "apiKeyEnv": "HARNESS_MODEL_LOCAL",
+    "maxRequests": 8,
+    "maxOutputTokens": 1024,
+    "maxTotalTokens": 100000,
+    "timeoutSeconds": 60
+  },
+  "knowledgeDb": "deliverables/vuln_knowledge_base.db",
+  "skillIds": [
+    "skl_pilot_52bbba101833a73a",
+    "skl_pilot_e0a4e31652ecf262",
+    "skl_pilot_17e000de62d52622"
+  ],
+  "skillVerification": "reviewed"
+}

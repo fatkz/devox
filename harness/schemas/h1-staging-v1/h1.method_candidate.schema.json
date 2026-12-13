@@ -1,0 +1,482 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:h1:semantic-staging:v1:h1.method_candidate",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "recordType": {
+      "const": "h1.method_candidate"
+    },
+    "methodId": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 20,
+      "pattern": "^mth_[a-f0-9]{16}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "sourceReportIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[1-9][0-9]{0,63}$"
+      },
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "supportLevel": {
+      "enum": [
+        "single-report",
+        "multiple-reports"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "reportId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[1-9][0-9]{0,63}$"
+          },
+          "fragmentId": {
+            "type": "string",
+            "minLength": 68,
+            "maxLength": 68,
+            "pattern": "^frg_[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "key",
+          "reportId",
+          "fragmentId"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 256
+    },
+    "applicability": {
+      "type": "object",
+      "properties": {
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2048
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2048
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "requiredActors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2048
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "unsupportedConditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2048
+          },
+          "minItems": 0,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "features",
+        "preconditions",
+        "requiredActors",
+        "unsupportedConditions"
+      ],
+      "additionalProperties": false
+    },
+    "invariant": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "sourceMechanism": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 0,
+          "maxLength": 4096
+        },
+        "basis": {
+          "enum": [
+            "direct",
+            "supported-inference",
+            "not-stated"
+          ]
+        },
+        "evidenceKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 0,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "value",
+        "basis",
+        "evidenceKeys",
+        "note"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "not-stated"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              },
+              "evidenceKeys": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "enum": [
+                  "direct",
+                  "supported-inference"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidenceKeys": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "supported-inference"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "controlledChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "kind": {
+            "enum": [
+              "observation",
+              "control"
+            ]
+          },
+          "basis": {
+            "enum": [
+              "source-stated",
+              "analyst-proposed"
+            ]
+          },
+          "evidenceKeys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 0,
+            "maxItems": 256,
+            "uniqueItems": true
+          },
+          "expectedEvidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2048
+            },
+            "minItems": 0,
+            "maxItems": 64
+          }
+        },
+        "required": [
+          "order",
+          "purpose",
+          "kind",
+          "basis",
+          "evidenceKeys",
+          "expectedEvidence"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "basis": {
+                  "const": "source-stated"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidenceKeys": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "falsePositiveConditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "basis": {
+            "enum": [
+              "source-stated",
+              "analyst-proposed"
+            ]
+          },
+          "evidenceKeys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "minItems": 0,
+            "maxItems": 256,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "text",
+          "basis",
+          "evidenceKeys"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "basis": {
+                  "const": "source-stated"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidenceKeys": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "stopConditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2048
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "capabilityNeeds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2048
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2048
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "unreviewed"
+        },
+        "verifiedByHuman": {
+          "const": false
+        }
+      },
+      "required": [
+        "status",
+        "verifiedByHuman"
+      ],
+      "additionalProperties": false
+    },
+    "admission": {
+      "const": "staging_only"
+    },
+    "sharedPublicationAllowed": {
+      "const": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "recordType",
+    "methodId",
+    "title",
+    "sourceReportIds",
+    "supportLevel",
+    "evidence",
+    "applicability",
+    "invariant",
+    "sourceMechanism",
+    "controlledChecks",
+    "falsePositiveConditions",
+    "stopConditions",
+    "capabilityNeeds",
+    "limitations",
+    "review",
+    "admission",
+    "sharedPublicationAllowed"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "supportLevel": {
+            "const": "single-report"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sourceReportIds": {
+            "minItems": 1,
+            "maxItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "sourceReportIds": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ],
+  "x-maxSerializedUtf8Bytes": 65536,
+  "x-maxDepth": 20,
+  "x-maxNodes": 10000,
+  "$comment": "Apply parseStagingRecord/parseStagingJson for scalar Unicode, CAN identities, conditional fact/default-context rules, exact UTF-8 budgets and per-record evidence aliases. Cross-record/source provenance is a separate gate. No publication/runtime admission is granted."
+}

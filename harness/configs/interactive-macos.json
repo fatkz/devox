@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "interactive-workbench",
+  "workspace": "harness/workspaces/default",
+  "profileId": "codex",
+  "provider": "openai-codex",
+  "budget": {
+    "maxRequests": 400,
+    "maxOutputTokens": 32768,
+    "maxTotalTokens": 12000000
+  },
+  "worker": {
+    "kind": "ssh-linux",
+    "destination": "devo@192.168.1.109",
+    "port": 22,
+    "projectRoot": "/home/devo/bitirme-harness",
+    "workspace": "/home/devo/bitirme-harness/harness/workspaces/default",
+    "bun": "/home/devo/.bun/bin/bun",
+    "knownHosts": ".state/harness/interactive/ssh/known_hosts"
+  }
+}

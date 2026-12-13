@@ -1,0 +1,181 @@
+#!/bin/sh
+set -eu
+
+fail() {
+	printf '%s\n' "harness/omp: $1" >&2
+	exit "$2"
+}
+
+saved_term=${TERM-xterm-256color}
+saved_colorterm=${COLORTERM-}
+saved_term_program=${TERM_PROGRAM-}
+saved_lang=${LANG-C}
+saved_columns=${COLUMNS-}
+saved_lines=${LINES-}
+saved_no_color=${NO_COLOR+x}
+saved_force_color=${FORCE_COLOR-}
+
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+LC_ALL=C
+IFS=' 	
+'
+export PATH LC_ALL
+umask 077
+
+case "$0" in
+	*/*) launcher_dir=${0%/*} ;;
+	*) fail "invoke this project-local entry by its path" 64 ;;
+esac
+[ -n "$launcher_dir" ] || launcher_dir=/
+[ ! -L "$0" ] || fail "the launcher itself must not be a symlink" 64
+
+project_root=$(
+	CDPATH= cd -P "$launcher_dir/.." &&
+	pwd -P
+) || fail "cannot resolve the project root" 72
+
+[ -f "$project_root/harness/src/cli.ts" ] ||
+	fail "the project CLI is missing" 72
+[ -f "$project_root/harness/package.json" ] ||
+	fail "the pinned harness package manifest is missing" 72
+
+bun_path=
+if [ "${1-}" = "--bun" ]; then
+	[ "$#" -ge 2 ] || fail "--bun requires an absolute executable path" 64
+	bun_path=$2
+	shift 2
+fi
+if [ "${1-}" = "--" ]; then
+	shift
+fi
+
+if [ -z "$bun_path" ]; then
+	uid=$(/usr/bin/env -i PATH="$PATH" LC_ALL=C /usr/bin/id -u) ||
+		fail "cannot determine the operating-system account" 72
+	case "$uid" in
+		''|*[!0-9]*) fail "invalid operating-system account id" 72 ;;
+	esac
+
+	os=$(/usr/bin/env -i PATH="$PATH" LC_ALL=C /usr/bin/uname -s) ||
+		fail "cannot identify this operating system" 72
+
+	newline='
+'
+	case "$os" in
+		Darwin)
+			user=$(/usr/bin/env -i PATH="$PATH" LC_ALL=C /usr/bin/id -un) ||
+				fail "cannot determine the operating-system account name" 72
+			case "$user" in
+				''|*[!a-zA-Z0-9._-]*)
+					fail "unsupported operating-system account name" 72
+					;;
+			esac
+			home_record=$(
+				/usr/bin/env -i PATH="$PATH" LC_ALL=C \
+					/usr/bin/dscl . -read "/Users/$user" NFSHomeDirectory
+			) || fail "cannot resolve the operating-system home directory" 72
+			case "$home_record" in
+				"NFSHomeDirectory: "*) account_home=${home_record#NFSHomeDirectory: } ;;
+				*) fail "unsupported operating-system home record" 72 ;;
+			esac
+			;;
+		Linux)
+			[ -x /usr/bin/getent ] ||
+				fail "getent is required, or select Bun with --bun" 72
+			account_record=$(
+				/usr/bin/env -i PATH="$PATH" LC_ALL=C \
+					/usr/bin/getent passwd "$uid"
+			) || fail "cannot resolve the operating-system home directory" 72
+			case "$account_record" in
+				*"$newline"*) fail "ambiguous operating-system account record" 72 ;;
+			esac
+			IFS=: read -r account_name password_field record_uid record_gid gecos account_home account_shell <<EOF
+$account_record
+EOF
+			[ "$record_uid" = "$uid" ] ||
+				fail "operating-system account identity changed" 72
+			;;
+		*)
+			fail "only the declared macOS and Linux platforms are supported" 69
+			;;
+	esac
+
+	case "$account_home" in
+		*"$newline"*) fail "ambiguous operating-system home directory" 72 ;;
+		/*) ;;
+		*) fail "the operating-system home must be absolute" 72 ;;
+	esac
+	bun_path=$account_home/.bun/bin/bun
+fi
+
+case "$bun_path" in
+	/*) ;;
+	*) fail "--bun requires an absolute executable path" 64 ;;
+esac
+[ -f "$bun_path" ] && [ -x "$bun_path" ] ||
+	fail "Bun is missing; select the installed pinned Bun with --bun /absolute/path" 127
+
+terminal_value() {
+	case "$1" in
+		''|*[!a-zA-Z0-9._+@-]*) return ;;
+	esac
+	[ "${#1}" -le 96 ] || return
+	printf '%s' "$1"
+}
+
+term=$(terminal_value "$saved_term")
+[ -n "$term" ] || term=xterm-256color
+colorterm=$(terminal_value "$saved_colorterm")
+term_program=$(terminal_value "$saved_term_program")
+lang=$(terminal_value "$saved_lang")
+[ -n "$lang" ] || lang=C
+
+# No pipes or background shell: exec preserves the terminal, signals and exit code.
+CDPATH= cd -P "$project_root"
+
+set -- "$bun_path" \
+	--no-env-file \
+	--no-install \
+	--config=/dev/null \
+	"$project_root/harness/src/cli.ts" \
+	"$@"
+
+case "$saved_force_color" in
+	0|1|2|3) set -- "FORCE_COLOR=$saved_force_color" "$@" ;;
+esac
+if [ "$saved_no_color" = x ]; then
+	set -- "NO_COLOR=1" "$@"
+fi
+case "$saved_columns" in
+	''|*[!0-9]*) ;;
+	*) [ "${#saved_columns}" -le 5 ] &&
+		set -- "COLUMNS=$saved_columns" "$@" ;;
+esac
+case "$saved_lines" in
+	''|*[!0-9]*) ;;
+	*) [ "${#saved_lines}" -le 5 ] &&
+		set -- "LINES=$saved_lines" "$@" ;;
+esac
+
+case "${DEVOX_APPROVAL-}" in
+	always-ask|always-ask-cached|write|yolo) set -- "DEVOX_APPROVAL=$DEVOX_APPROVAL" "$@" ;;
+esac
+
+exec /usr/bin/env -i \
+	"PATH=/usr/bin:/bin:/usr/sbin:/sbin" \
+	"HOME=$project_root/.state/harness/home" \
+	"TMPDIR=$project_root/.state/harness/tmp" \
+	"TMP=$project_root/.state/harness/tmp" \
+	"TEMP=$project_root/.state/harness/tmp" \
+	"XDG_CONFIG_HOME=$project_root/.state/harness/config" \
+	"XDG_CACHE_HOME=$project_root/.state/harness/cache" \
+	"XDG_DATA_HOME=$project_root/.state/harness/data" \
+	"XDG_STATE_HOME=$project_root/.state/harness/data" \
+	"BUN_INSTALL_CACHE_DIR=$project_root/.state/harness/bun-cache" \
+	"OTEL_SDK_DISABLED=true" \
+	"DO_NOT_TRACK=1" \
+	"LANG=$lang" \
+	"TERM=$term" \
+	"COLORTERM=$colorterm" \
+	"TERM_PROGRAM=$term_program" \
+	"$@"

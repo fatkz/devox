@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "programId": "owned-session-lifecycle-v1",
+  "profile": "baseline",
+  "objective": "Assess object authorization on this operator-owned local API using only declared actor handles and read-only target requests.",
+  "targets": [
+    {
+      "id": "owned-api",
+      "origin": "http://127.0.0.1:8080",
+      "pathPrefixes": [
+        "/whoami",
+        "/objects",
+        "/auth"
+      ],
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "allowLocal": true
+    }
+  ],
+  "actors": [
+    {
+      "id": "owner",
+      "userId": "owned-owner",
+      "tenantId": "tenant-a",
+      "role": "member",
+      "identityPath": "/whoami",
+      "identityFields": {
+        "userId": "/id",
+        "tenantId": "/tenant",
+        "role": "/role"
+      },
+      "session": {
+        "schemaVersion": 1,
+        "target": "owned-api",
+        "mode": "bearer",
+        "login": {
+          "path": "/auth/login",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "username": null,
+            "password": null
+          },
+          "bodyEnv": {
+            "/username": "HARNESS_ACTOR_OWNER_USERNAME",
+            "/password": "HARNESS_ACTOR_OWNER_PASSWORD"
+          }
+        },
+        "refresh": {
+          "path": "/auth/refresh",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "refresh_token": null
+          },
+          "refreshTokenBodyPointer": "/refresh_token"
+        },
+        "logout": {
+          "path": "/auth/logout",
+          "method": "POST",
+          "expectStatus": [
+            204
+          ]
+        },
+        "accessTokenPointer": "/access_token",
+        "refreshTokenPointer": "/refresh_token",
+        "expiresInPointer": "/expires_in",
+        "lifetimeSeconds": 300,
+        "refreshSkewSeconds": 5,
+        "maxLifecycleRequests": 8
+      }
+    },
+    {
+      "id": "other",
+      "userId": "owned-other",
+      "tenantId": "tenant-b",
+      "role": "member",
+      "identityPath": "/whoami",
+      "identityFields": {
+        "userId": "/id",
+        "tenantId": "/tenant",
+        "role": "/role"
+      },
+      "session": {
+        "schemaVersion": 1,
+        "target": "owned-api",
+        "mode": "bearer",
+        "login": {
+          "path": "/auth/login",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "username": null,
+            "password": null
+          },
+          "bodyEnv": {
+            "/username": "HARNESS_ACTOR_OTHER_USERNAME",
+            "/password": "HARNESS_ACTOR_OTHER_PASSWORD"
+          }
+        },
+        "refresh": {
+          "path": "/auth/refresh",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "refresh_token": null
+          },
+          "refreshTokenBodyPointer": "/refresh_token"
+        },
+        "logout": {
+          "path": "/auth/logout",
+          "method": "POST",
+          "expectStatus": [
+            204
+          ]
+        },
+        "accessTokenPointer": "/access_token",
+        "refreshTokenPointer": "/refresh_token",
+        "expiresInPointer": "/expires_in",
+        "lifetimeSeconds": 300,
+        "refreshSkewSeconds": 5,
+        "maxLifecycleRequests": 8
+      }
+    }
+  ],
+  "cases": [],
+  "rate": {
+    "globalRps": 2,
+    "perHostRps": 1
+  },
+  "maxRequests": 40,
+  "timeoutSeconds": 10,
+  "model": {
+    "id": "operator-selected-model",
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "apiKeyEnv": "HARNESS_MODEL_LOCAL",
+    "maxRequests": 8,
+    "maxOutputTokens": 1024,
+    "maxTotalTokens": 100000,
+    "timeoutSeconds": 60
+  },
+  "knowledgeDb": "deliverables/vuln_knowledge_base.db",
+  "skillIds": []
+}

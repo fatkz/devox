@@ -1,0 +1,124 @@
+diff --git a/dist/types/autocomplete.d.ts b/dist/types/autocomplete.d.ts
+--- a/dist/types/autocomplete.d.ts
++++ b/dist/types/autocomplete.d.ts
+@@ -124,6 +124,7 @@
+ export interface CombinedAutocompleteOptions {
+     /** Usage count per command name; higher counts rank earlier among equal text-match scores. */
+     commandUsage?: (name: string) => number;
++    pathSuggestions?: (prefix: string, request: { fuzzy: boolean; signal?: AbortSignal }) => Promise<AutocompleteItem[]>;
+ }
+ export declare function scoreCommandTextMatch(lowerPrefix: string, lowerTarget: string): number;
+ export declare const SKILL_NAMESPACE = "skill:";
+diff --git a/dist/types/prompt/prompt-action-autocomplete.d.ts b/dist/types/prompt/prompt-action-autocomplete.d.ts
+--- a/dist/types/prompt/prompt-action-autocomplete.d.ts
++++ b/dist/types/prompt/prompt-action-autocomplete.d.ts
+@@ -1,4 +1,5 @@
+ import { type AutocompleteItem, type AutocompleteProvider, type SlashCommand } from "../index.js";
++import type { CombinedAutocompleteOptions } from "../autocomplete.js";
+ import { type KeybindingsManager } from "../app-keybindings.js";
+ import { type InternalUrlCallerContext } from "./internal-url-autocomplete.js";
+ import { type ModelMentionCandidateSource } from "./model-mention-autocomplete.js";
+@@ -16,6 +17,7 @@
+     basePath: string;
+     /** Usage count per command name for frequency-ranked slash completions. */
+     commandUsage?: (name: string) => number;
++    pathSuggestions?: CombinedAutocompleteOptions["pathSuggestions"];
+     /** Read the receiving session at lookup time, following focus and session replacement. */
+     internalUrlCaller?: () => InternalUrlCallerContext;
+     /** Session-scoped models available for `^` mentions. */
+@@ -31,7 +33,7 @@
+ }
+ export declare class PromptActionAutocompleteProvider implements AutocompleteProvider {
+     #private;
+-    constructor(commands: SlashCommand[], basePath: string, actions: PromptActionDefinition[], commandUsage?: (name: string) => number, internalUrlCaller?: () => InternalUrlCallerContext, modelMentions?: ModelMentionCandidateSource);
++    constructor(commands: SlashCommand[], basePath: string, actions: PromptActionDefinition[], commandUsage?: (name: string) => number, internalUrlCaller?: () => InternalUrlCallerContext, modelMentions?: ModelMentionCandidateSource, pathSuggestions?: CombinedAutocompleteOptions["pathSuggestions"]);
+     getSuggestions(lines: string[], cursorLine: number, cursorCol: number, signal?: AbortSignal, onPartial?: (suggestions: {
+         items: AutocompleteItem[];
+         prefix: string;
+diff --git a/src/autocomplete.ts b/src/autocomplete.ts
+--- a/src/autocomplete.ts
++++ b/src/autocomplete.ts
+@@ -326,6 +326,7 @@
+ export interface CombinedAutocompleteOptions {
+ 	/** Usage count per command name; higher counts rank earlier among equal text-match scores. */
+ 	commandUsage?: (name: string) => number;
++	pathSuggestions?: (prefix: string, request: { fuzzy: boolean; signal?: AbortSignal }) => Promise<AutocompleteItem[]>;
+ }
+ 
+ function getCommandName(cmd: CommandEntry): string | undefined {
+@@ -643,6 +644,7 @@
+ 	#commands: CommandEntry[];
+ 	#basePath: string;
+ 	#commandUsage?: (name: string) => number;
++	readonly #pathSuggestions: CombinedAutocompleteOptions["pathSuggestions"];
+ 	// Intentionally separate from pi-natives cache: this cache is a local,
+ 	// per-directory readdir fast-path for prefix completions. Global fuzzy
+ 	// discovery continues to use native fuzzyFind + shared scan cache.
+@@ -660,6 +662,7 @@
+ 		this.#commands = commands;
+ 		this.#basePath = basePath;
+ 		this.#commandUsage = options?.commandUsage;
++		this.#pathSuggestions = options?.pathSuggestions;
+ 	}
+ 
+ 	async getSuggestions(
+@@ -1067,6 +1070,7 @@
+ 
+ 	// Get file/directory suggestions for a given path prefix
+ 	async #getFileSuggestions(prefix: string): Promise<AutocompleteItem[]> {
++		if (this.#pathSuggestions) return this.#pathSuggestions(prefix, { fuzzy: false });
+ 		try {
+ 			let searchDir: string;
+ 			let searchPrefix: string;
+@@ -1225,6 +1229,12 @@
+ 		query: string,
+ 		options: { isQuotedPrefix: boolean; signal?: AbortSignal },
+ 	): Promise<AutocompleteItem[]> {
++		if (this.#pathSuggestions) {
++			return this.#pathSuggestions(
++				formatPathCompletionValue(query, { isAtPrefix: true, isQuotedPrefix: options.isQuotedPrefix, isDirectory: false }),
++				{ fuzzy: true, signal: options.signal },
++			);
++		}
+ 		try {
+ 			const scopedQuery = await this.#resolveScopedFuzzyQuery(query);
+ 			if (options.signal?.aborted) return [];
+diff --git a/src/prompt/prompt-action-autocomplete.ts b/src/prompt/prompt-action-autocomplete.ts
+--- a/src/prompt/prompt-action-autocomplete.ts
++++ b/src/prompt/prompt-action-autocomplete.ts
+@@ -21,7 +21,7 @@
+ 	isModelMentionPrefix,
+ 	type ModelMentionCandidateSource,
+ } from "./model-mention-autocomplete";
+-import { subsequenceMatch, subsequenceScore } from "../autocomplete";
++import { type CombinedAutocompleteOptions, subsequenceMatch, subsequenceScore } from "../autocomplete";
+ 
+ let emojiAutocompleteEnabled = true;
+ 
+@@ -48,6 +48,7 @@
+ 	basePath: string;
+ 	/** Usage count per command name for frequency-ranked slash completions. */
+ 	commandUsage?: (name: string) => number;
++	pathSuggestions?: CombinedAutocompleteOptions["pathSuggestions"];
+ 	/** Read the receiving session at lookup time, following focus and session replacement. */
+ 	internalUrlCaller?: () => InternalUrlCallerContext;
+ 	/** Session-scoped models available for `^` mentions. */
+@@ -122,9 +123,10 @@
+ 		commandUsage?: (name: string) => number,
+ 		internalUrlCaller?: () => InternalUrlCallerContext,
+ 		modelMentions?: ModelMentionCandidateSource,
++		pathSuggestions?: CombinedAutocompleteOptions["pathSuggestions"],
+ 	) {
+ 		this.#commands = commands;
+-		this.#baseProvider = new CombinedAutocompleteProvider(commands, basePath, { commandUsage });
++		this.#baseProvider = new CombinedAutocompleteProvider(commands, basePath, { commandUsage, pathSuggestions });
+ 		this.#internalUrlCaller = internalUrlCaller ?? (() => ({ cwd: basePath }));
+ 		this.#modelMentions = modelMentions;
+ 		this.#actions = actions;
+@@ -340,5 +342,6 @@
+ 		options.commandUsage,
+ 		options.internalUrlCaller,
+ 		options.modelMentions,
++		options.pathSuggestions,
+ 	);
+ }

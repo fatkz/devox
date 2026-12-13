@@ -1,0 +1,37 @@
+# Private H1 method admission and Skill+RAG completion
+
+Status: implemented and mechanically verified. This closes the missing consumer for another AI's existing `h1.method_candidate` records. Actual production staging is absent; development uses synthetic records only. Existing format-1 cards, source hashes, original records, protocol-1/2 runs, installed OMP and shared SQL/skill publications stay compatible. Actual source interpretation/review, live HTTP and real-provider evaluation remain incomplete.
+
+## Admission and rights
+
+`staging-admit --methods <comma-separated-mth-ids>` explicitly selects 1–32 distinct method IDs from the exact operator-approved staging validation. Without this option admission remains byte-compatible format1, excluding methods. Selected methods produce format2 and a distinct immutable admission ID derived from format version, staging digest, review SHA and sorted selected method IDs.
+
+Format2 retains all format1 source/report eligibility checks. Every selected method must exist, retain its original closed-schema bytes, have every source report admitted as an eligible report/search card, and resolve every method evidence alias to that report's selected, content-bearing original fragments. An invalid requested method is rejected; no automatic reinterpretation or fallback occurs. All original and selected-set membership proofs remain required.
+
+The format2 manifest adds `methodIds` and selection counts for admitted/excluded methods; its admitted record root/count includes selected F records. It binds `private-skills/<methodId>/SKILL.md` for each method. These files are deterministic inspectable renderings of exact approved data, with source/report/hash references and fenced JSON. They grant no tool or execution authority, claim no semantic/human correctness, and are not installed in SDK or active OMP registries. Rights remain unestablished/private-reference-only; no shared publication or SQL insertion occurs.
+
+The loader exposes `methods: ReadonlyMap<string,H1MethodCandidateRecord>` (empty for format1), `privateSkill(methodId):Buffer`, and existing maps. Exported subsets containing a method include that F record, every required report/card/search/source/fragment dependency, both membership proofs, and the selected skill bytes. Format1 wire shape remains unchanged. Format2 subsets add optional `privateSkills: [{methodId,raw:Buffer}]`; Base64 wire form uses `rawBase64`. All existing aggregate/source/proof size bounds remain enforced before delivery/decoding.
+
+## Configuration and profiles
+
+RunConfig `hackerone.methodIds?: string[]` explicitly selects 1–32 distinct canonical method IDs and requires a pinned reviewed bundle plus `bodyAccess: private-reference`. Absence keeps prior behavior. Baseline may carry the common configuration but never opens H1 retrieval. RAG never exposes method data. Skill+RAG exposes only explicitly selected methods from an admitted format2 package.
+
+Exclusive H1 Skill+RAG is allowed only with these selected methods; exclusive shared `skillIds` remain rejected. Three-arm comparisons can use the private selected method arm without opening the shared knowledge database. Their source/method/skill digests are pinned and rechecked like existing comparison inputs; all scope, accounts, request/model/time budgets, target-state/reset and holdout controls remain common. Generic licensed shared-skill comparisons remain unchanged. No real provider experiment is run during implementation.
+
+## Retrieval and timing
+
+Keep the existing four H1-exclusive model tools. In Skill+RAG only, eligible report search cards may advertise sections `private_method_<methodId>` for selected methods whose entire source-report set is within the configured report scope and passes the same current-cache public/revision rules. Search exposes compact method metadata, not the full procedure. Runtime requires a current-generation functional target observation, a selected anchor report and ordinary durable call/serialized-byte admission before a method read.
+
+`read_hackerone_report` uses the source-report anchor ID and the returned method section. Method reads share all existing H1 call/byte limits and dedup/resume rules with raw/card reads. They return bounded structured whole fields, explicit omissions/unknowns, proposal/source-stated basis, and compact evidence hashes; they never truncate a check into a different statement. Source bodies/proofs/skill files are host evidence, not automatic model prefill. The method cannot authorize mutations, new actors, tools, network destinations, a finding or a budget increase.
+
+Method reader API: `PrivateH1MethodReader({manifestPath,sha256,methodIds,bodyAccess})`, `searchSections(reportId, query?, maxBytes?)`, `read({reportId,methodId,focus?,cursor?,maxBytes?})`, `getProofSnapshot(sameInput)`, and pure `recomputePrivateH1MethodRead(input, verifiedSubset, bundleSha256)`. Focus defaults to overview; reproduction selects whole controlled checks, conditions selects applicability/stop conditions, impact selects false-positive/limitation fields. Cursors bind bundle SHA, full method SHA, anchor, focus and field index. The renderer `renderPrivateH1Skill(method)` is pure and deterministic.
+
+## Evidence, preview and evaluation
+
+New original-generation runs configured with method IDs bind reference protocol3. Raw excerpts and report cards retain their existing byte verifiers; available `h1-private-method` reads require Skill+RAG, selected method ID, permitted source-report IDs and the configured bundle pin. Preserve `evidence/h1-methods/<sha256(JSON.stringify(result))>.proof.json` containing the exact read input/result and portable subset. Independent verification uses only copied evidence, verifies source/approval/dual membership/skill bytes, and recomputes the exact bounded method view. Protocol3 reports separately count raw, card and method reads; semantic/upstream/finding-proof flags remain false. Legacy protocols never upgrade on resume.
+
+Operator preview adds `--method <id>` as a third mutually exclusive mode. It keeps the profile/configuration/source rules and performs no model, target, source-network, RunStore or credential lookup. Baseline still returns before any reference access. Runtime gates/counters remain separate from explicit operator inspection.
+
+Holdout includes exact selected method/skill/context values, including trim/CRLF forms, under the same admitted source and report policy. It is not semantic/paraphrase contamination detection. No method, source quote, analyst proposal or model claim substitutes for independently executed target/checker evidence.
+
+Executed engineering evidence covers admission denial/tampering, v1/2 compatibility, profile isolation, no shared database/SDK skill loading in the exclusive arm, shared budgets and target-first behavior, resume/source revisions, exact portable reconstruction after originals disappear, actual credential-free CLI preview, and a three-arm actual-SDK scripted comparison. [Common verification](../.state/harness/verification/private-method-full-final.json):733 passed/0 failed/6,216 assertions,66 of69 files;3 genuine wire suites remain excluded. [CLI/SDK smoke](../.state/harness/verification/h1-private-method-smoke-current.json) is explicitly scripted, not actual inference or a method-effectiveness result. Live HTTP/provider evaluation remains separately unproved while access/budget is unavailable.

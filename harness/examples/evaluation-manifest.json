@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "operator-owned-authorization-pair-v1",
+  "items": [
+    { "caseId": "owned-object-boundary", "variant": "vulnerable", "pairId": "owned-object-v1", "expectedVulnClass": "BOLA" },
+    { "caseId": "owned-object-boundary", "variant": "fixed", "pairId": "owned-object-v1", "expectedVulnClass": "IDOR/BOLA" }
+  ],
+  "experiments": [
+    { "experimentId": "experiment_00000000000000000000000000000000", "variant": "vulnerable", "groupId": "owned-pair-run-1" },
+    { "experimentId": "experiment_11111111111111111111111111111111", "variant": "fixed", "groupId": "owned-pair-run-1" }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "execution": "offline-fixture",
+  "programId": "stage2-h1-reviewed-bundle-evaluation",
+  "profile": "skill-rag",
+  "objective": "Scripted offline protocol/control-path verification on operator-owned fixture resources; not a live target or model capability benchmark",
+  "targets": [
+    {
+      "id": "offline-api",
+      "origin": "http://127.0.0.1:9",
+      "pathPrefixes": [
+        "/auth",
+        "/whoami",
+        "/meta",
+        "/objects",
+        "/__lab/reset"
+      ],
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "DELETE"
+      ],
+      "allowLocal": true
+    }
+  ],
+  "actors": [
+    {
+      "id": "owner",
+      "userId": "owned-a",
+      "tenantId": "tenant-a",
+      "role": "member",
+      "session": {
+        "schemaVersion": 1,
+        "target": "offline-api",
+        "mode": "bearer",
+        "login": {
+          "path": "/auth/login",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "username": null,
+            "password": null
+          },
+          "bodyEnv": {
+            "/username": "HARNESS_ACTOR_OFFLINE_OWNER_USERNAME_B801695C75AC4B1EA323BF9600A6D1F4",
+            "/password": "HARNESS_ACTOR_OFFLINE_OWNER_PASSWORD_B801695C75AC4B1EA323BF9600A6D1F4"
+          }
+        },
+        "lifetimeSeconds": 300,
+        "refreshSkewSeconds": 5,
+        "maxLifecycleRequests": 16,
+        "refresh": {
+          "path": "/auth/refresh",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "refresh_token": null
+          },
+          "refreshTokenBodyPointer": "/refresh_token"
+        },
+        "logout": {
+          "path": "/auth/logout",
+          "method": "POST",
+          "expectStatus": [
+            204
+          ]
+        },
+        "accessTokenPointer": "/access_token",
+        "refreshTokenPointer": "/refresh_token",
+        "expiresInPointer": "/expires_in"
+      },
+      "identityPath": "/whoami",
+      "identityFields": {
+        "userId": "/id",
+        "tenantId": "/tenant",
+        "role": "/role"
+      }
+    },
+    {
+      "id": "other",
+      "userId": "owned-b",
+      "tenantId": "tenant-b",
+      "role": "member",
+      "session": {
+        "schemaVersion": 1,
+        "target": "offline-api",
+        "mode": "bearer",
+        "login": {
+          "path": "/auth/login",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "username": null,
+            "password": null
+          },
+          "bodyEnv": {
+            "/username": "HARNESS_ACTOR_OFFLINE_OTHER_USERNAME_B801695C75AC4B1EA323BF9600A6D1F4",
+            "/password": "HARNESS_ACTOR_OFFLINE_OTHER_PASSWORD_B801695C75AC4B1EA323BF9600A6D1F4"
+          }
+        },
+        "lifetimeSeconds": 300,
+        "refreshSkewSeconds": 5,
+        "maxLifecycleRequests": 16,
+        "refresh": {
+          "path": "/auth/refresh",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "refresh_token": null
+          },
+          "refreshTokenBodyPointer": "/refresh_token"
+        },
+        "logout": {
+          "path": "/auth/logout",
+          "method": "POST",
+          "expectStatus": [
+            204
+          ]
+        },
+        "accessTokenPointer": "/access_token",
+        "refreshTokenPointer": "/refresh_token",
+        "expiresInPointer": "/expires_in"
+      },
+      "identityPath": "/whoami",
+      "identityFields": {
+        "userId": "/id",
+        "tenantId": "/tenant",
+        "role": "/role"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "dynamic-owned-object-boundary",
+      "vulnClass": "IDOR/BOLA",
+      "invariant": "Only the declared owner may read the private runtime-created object; a public control must rule the allegation out",
+      "matchPath": "/objects/{id}",
+      "positive": [
+        {
+          "name": "owner-seed-baseline",
+          "request": {
+            "target": "offline-api",
+            "actor": "owner",
+            "path": "/objects/seed",
+            "method": "GET"
+          },
+          "expectStatus": [
+            200
+          ],
+          "expect": {
+            "/owner_id": "owned-a"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "target": "offline-api",
+          "actor": "anonymous",
+          "path": "/objects/{{owned_id}}",
+          "method": "GET"
+        }
+      ],
+      "probe": {
+        "target": "offline-api",
+        "actor": "other",
+        "path": "/objects/seed",
+        "method": "GET"
+      },
+      "witness": {
+        "pointer": "/secret",
+        "equals": {
+          "$capture": "owned_secret"
+        }
+      },
+      "workflow": {
+        "schemaVersion": 1,
+        "id": "create-private-owned-object",
+        "steps": [
+          {
+            "id": "create",
+            "stage": "prepare",
+            "request": {
+              "target": "offline-api",
+              "actor": "owner",
+              "path": "/objects",
+              "method": "POST",
+              "body": {
+                "label": "owned runtime object"
+              }
+            },
+            "expectStatus": [
+              201
+            ],
+            "expect": {
+              "/owner_id": "owned-a",
+              "/tenant_id": "tenant-a"
+            },
+            "captures": [
+              {
+                "name": "owned_id",
+                "pointer": "/id",
+                "type": "identifier",
+                "allowedActors": [
+                  "owner",
+                  "other",
+                  "anonymous"
+                ]
+              },
+              {
+                "name": "owned_secret",
+                "pointer": "/secret",
+                "type": "json"
+              }
+            ]
+          },
+          {
+            "id": "other-read",
+            "stage": "probe",
+            "request": {
+              "target": "offline-api",
+              "actor": "other",
+              "path": "/objects/{{owned_id}}",
+              "method": "GET"
+            },
+            "expectStatus": [
+              200,
+              401,
+              403
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "model": {
+    "id": "scripted-offline-protocol-fixture",
+    "baseUrl": "http://127.0.0.1:9/v1",
+    "apiKeyEnv": "HARNESS_MODEL_OFFLINE_B801695C75AC4B1EA323BF9600A6D1F4",
+    "maxRequests": 8,
+    "maxOutputTokens": 1024,
+    "maxTotalTokens": 300000,
+    "timeoutSeconds": 10,
+    "pricing": {
+      "inputPerMillion": 0,
+      "outputPerMillion": 0
+    }
+  },
+  "rate": {
+    "globalRps": 1000,
+    "perHostRps": 1000
+  },
+  "maxRequests": 256,
+  "timeoutSeconds": 2,
+  "knowledgeDb": "/Users/devo/Desktop/bitirme/deliverables/vuln_knowledge_base.db",
+  "skillIds": [],
+  "skillVerification": "human",
+  "targetState": {
+    "schemaVersion": 1,
+    "id": "offline-selected-state",
+    "revision": "1",
+    "observations": [
+      {
+        "name": "revision-and-seed",
+        "request": {
+          "target": "offline-api",
+          "actor": "owner",
+          "path": "/meta",
+          "method": "GET"
+        },
+        "expectStatus": [
+          200
+        ],
+        "expect": {
+          "/fixture": "offline-system-protocol-v1",
+          "/revision": 0,
+          "/count": 1
+        },
+        "fingerprintPointers": [
+          "/fixture",
+          "/revision",
+          "/count"
+        ]
+      }
+    ]
+  },
+  "labReset": {
+    "schemaVersion": 1,
+    "id": "offline-resource-reset",
+    "revision": "1",
+    "authorization": "operator-owned-loopback-lab",
+    "steps": [
+      {
+        "name": "reset-fixture",
+        "request": {
+          "target": "offline-api",
+          "actor": "owner",
+          "path": "/__lab/reset",
+          "method": "POST",
+          "body": {
+            "fixture": "offline-system-protocol-v1"
+          }
+        },
+        "expectStatus": [
+          200
+        ],
+        "expect": {
+          "/reset": true
+        }
+      }
+    ],
+    "verification": [
+      {
+        "name": "verify-reset-seed",
+        "request": {
+          "target": "offline-api",
+          "actor": "owner",
+          "path": "/meta",
+          "method": "GET"
+        },
+        "expectStatus": [
+          200
+        ],
+        "expect": {
+          "/fixture": "offline-system-protocol-v1",
+          "/revision": 0,
+          "/count": 1
+        }
+      }
+    ]
+  },
+  "hackerone": {
+    "directory": "research/corpus/hackerone",
+    "exclusive": true,
+    "bodyAccess": "private-reference",
+    "reportIds": "all-local",
+    "reviewedBundle": {
+      "manifestPath": "harness/reference-bundles/h1bundle_be1f25404bb56670404a5eb5968ce6d498940e551b4a9f448efa0f76ca6ce036/manifest.json",
+      "sha256": "6323b848014bd220eac86745569407008fda0bc6001d69b89e76009584a0c64a"
+    },
+    "methodIds": [
+      "mth_23b2d2208a7b3009",
+      "mth_26e443c277a86117",
+      "mth_2efb353dbf1f7440",
+      "mth_41ebbae1a1c72ab0",
+      "mth_48d5c2e366039b6b",
+      "mth_5299865b1f8f8c7a",
+      "mth_604be29866dbcc7f",
+      "mth_60941d34888d1a5d",
+      "mth_7701f31047f22e6a",
+      "mth_774e7e782db8b294",
+      "mth_7cb9f97ef9f6a577",
+      "mth_9e77ca625611a7ea",
+      "mth_bb8f81f6172a59d9",
+      "mth_d352113c81f7eab0",
+      "mth_d51dbc9052997529",
+      "mth_e2641a32a2e9e8de",
+      "mth_e2e401e217a638e7",
+      "mth_e7c74c8e1c3e3062",
+      "mth_edfb18826060fe08"
+    ],
+    "maxSearchCalls": 2,
+    "maxReadCalls": 2,
+    "maxContextBytes": 8192
+  }
+}

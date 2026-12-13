@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "kind": "corpus-import-intent",
+  "status": "imported",
+  "manifestId": "import_04fec14c062f2db15d248dc4badffdccdf0c1ef37e35549f2c0e3fdbd1a69271",
+  "manifestDigest": "8ecdcece71202deca2c573a0b2c894c558f997a69f3f85d3247f4c7f91bffd4b",
+  "database": "/Users/devo/Desktop/bitirme/harness/knowledge-stage2/vuln_knowledge_base_stage2.db",
+  "dryRun": false,
+  "modelOrNetworkCalls": 0,
+  "skillsPublished": 0,
+  "humanVerificationAsserted": false,
+  "counts": {
+    "itemsInserted": 7,
+    "itemsReused": 0,
+    "documentsInserted": 7,
+    "documentsReused": 0,
+    "extractionsInserted": 7,
+    "extractionsReused": 0,
+    "metadataOnly": 0
+  },
+  "documents": [
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/05-Testing_for_Vulnerable_Remember_Password.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_5753309e7a0b2b641a23e8d9",
+      "documentId": "doc_corpus_ad2128c876cff98fbab724dc",
+      "sha256": "de2b2dc84b0f53e06f6be4b16075cc0d10455d2558a487591418bd3e7fbae00f",
+      "extractions": [
+        {
+          "key": "ext_eddcd8577c6d6180989a436a7b39187bb33da776875d2aef7e58155bfaaf30be",
+          "extractionId": "ext_corpus_aaf652b34b6b42dd21682d33",
+          "fragmentIds": [
+            "fr_654f013f3b6f13829abecca322e3e8393a46abb3c6d9b9571672d6498adfafaa",
+            "fr_71abe7ed1801507c76882afd45c5e38289dc5ff6f279e2a66e7573b49432f27d"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_71abe7ed1801507c76882afd45c5e38289dc5ff6f279e2a66e7573b49432f27d",
+          "lineStart": 20,
+          "lineEnd": 29,
+          "sha256": "7506306f76b5d3e0652b5a0deb5e9e8d12a0aa87b473841dc896083516966a72"
+        },
+        {
+          "id": "fr_654f013f3b6f13829abecca322e3e8393a46abb3c6d9b9571672d6498adfafaa",
+          "lineStart": 30,
+          "lineEnd": 33,
+          "sha256": "2aa1f982429be6f47726cb7176cbedd27aba8a2f260182f0bccb330995a788c6"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/06-Testing_for_Browser_Cache_Weaknesses.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_e56850f676e972a2b3201a61",
+      "documentId": "doc_corpus_24558885523c31eedee96c3a",
+      "sha256": "5a6731e0de0de4cce346e0cf77536544bd86d17bf00f3f287934cb9be7738f68",
+      "extractions": [
+        {
+          "key": "ext_b46d9d448154b0e90abc5c9792e09302bff3f250d92a71b091b1fc1357260a15",
+          "extractionId": "ext_corpus_58bef6d2d2f455813d2b44db",
+          "fragmentIds": [
+            "fr_7f7d0847aa806fe1f1b3b4526eb84902deae672d4bf340d462bd19752a6e8115",
+            "fr_8db85891920c9db07a1d4258691fbc69800c565fb299803d5aac7d5e3ae453b2",
+            "fr_dddbd6c0ef5d57cde9fb623d9c39b444d2ddf4c6d2202c3fbede2c9d2a939bf3"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_8db85891920c9db07a1d4258691fbc69800c565fb299803d5aac7d5e3ae453b2",
+          "lineStart": 7,
+          "lineEnd": 12,
+          "sha256": "bae329cef549986912575d6c062da0ec1697f2cba821bfe3bcb5eb5e3bdf56c0"
+        },
+        {
+          "id": "fr_7f7d0847aa806fe1f1b3b4526eb84902deae672d4bf340d462bd19752a6e8115",
+          "lineStart": 20,
+          "lineEnd": 34,
+          "sha256": "ec1f31951b1c822dad8a71219171f791523f2940b42658dd40c2047c1069f11e"
+        },
+        {
+          "id": "fr_dddbd6c0ef5d57cde9fb623d9c39b444d2ddf4c6d2202c3fbede2c9d2a939bf3",
+          "lineStart": 35,
+          "lineEnd": 45,
+          "sha256": "8f8380bbcbfe32d53c284f5c5c05817a54ba06051108c90593d98b895063663d"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/07-Testing_for_Weak_Password_Policy.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_2f1462a856e0121229b2a17c",
+      "documentId": "doc_corpus_89f763fc93315ebe1ecf6983",
+      "sha256": "c137b8bc64476766911c9f50a37fe546c66cb7ff7fefa51a84c6e880923b573c",
+      "extractions": [
+        {
+          "key": "ext_31c8a30e6276db7437084ecff50086ec6e678e918202513f753e23765f69cdbb",
+          "extractionId": "ext_corpus_2486f6d23f8b4340a07eeaa1",
+          "fragmentIds": [
+            "fr_3af78cbf835be8ddff5abca511d93c50048e53a8daed56d65b9de6552f47820d",
+            "fr_3c26a92fdc09a4cb6d738a0165b95d02a042b27361f31833b23101d4d73ec82e",
+            "fr_842045d9302accbb74165d720c3f29717ea36ba550aa313999447ae0c8884d18"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_3c26a92fdc09a4cb6d738a0165b95d02a042b27361f31833b23101d4d73ec82e",
+          "lineStart": 11,
+          "lineEnd": 14,
+          "sha256": "05b4d80e9dfd83e383b19b038840292dac8d65dda7a2c2f29ac9c290413f3405"
+        },
+        {
+          "id": "fr_842045d9302accbb74165d720c3f29717ea36ba550aa313999447ae0c8884d18",
+          "lineStart": 15,
+          "lineEnd": 26,
+          "sha256": "7652e781fb06285b9ba06e2b479e87a5a5c762eea4dc1cafcc381c57c736798a"
+        },
+        {
+          "id": "fr_3af78cbf835be8ddff5abca511d93c50048e53a8daed56d65b9de6552f47820d",
+          "lineStart": 27,
+          "lineEnd": 30,
+          "sha256": "038f869d4a2a9228831a6ee5bc31632bdd687934a46d074a1fd2636b8e7b847f"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/08-Testing_for_Weak_Security_Question_Answer.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_19c124b745e6a37d09e09b80",
+      "documentId": "doc_corpus_2e80e7d9bb703290c832d27d",
+      "sha256": "3ef1758713fb8ec6d009d9468ff6d89a739633856238e50ad5672d553a481ed3",
+      "extractions": [
+        {
+          "key": "ext_d42e0a16b0d18b46487969fff2d5ccd82a34e6207231e425fe5a678711fc444b",
+          "extractionId": "ext_corpus_ba69d4a774a02d78b919fc4c",
+          "fragmentIds": [
+            "fr_211d69a5b218ebf30f087dedb2049644670c1e69f6d3f545796cbcd9e67661bd",
+            "fr_33624225bfc370ac42e023d4bb7ce8ee759da1bad9aa7a8c5ff0db9bfa306c2a",
+            "fr_bc11ed512a740ae3f6dd2339d106b15377b09200b22f6a1df27456cfb1d7b361"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_211d69a5b218ebf30f087dedb2049644670c1e69f6d3f545796cbcd9e67661bd",
+          "lineStart": 7,
+          "lineEnd": 13,
+          "sha256": "3ac0de339067ba599194b8a39698cb68d9f6e4c4699568815361c25efee6994e"
+        },
+        {
+          "id": "fr_33624225bfc370ac42e023d4bb7ce8ee759da1bad9aa7a8c5ff0db9bfa306c2a",
+          "lineStart": 14,
+          "lineEnd": 22,
+          "sha256": "73940ca9692eb049b1813c07182187160a262dde8a03629be6f2d1176f432f3c"
+        },
+        {
+          "id": "fr_bc11ed512a740ae3f6dd2339d106b15377b09200b22f6a1df27456cfb1d7b361",
+          "lineStart": 38,
+          "lineEnd": 41,
+          "sha256": "a44612a225dc372b7492984faf3343665491eb5c9e27762764958d99fd527288"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/09-Testing_for_Weak_Password_Change_or_Reset_Functionalities.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_bc3ca94e61e2d41f0146f73e",
+      "documentId": "doc_corpus_2aa01432577b3b623af426e5",
+      "sha256": "39bf233c6c0bd95e750babcdae5fa58e2065ae962674c2bfe2822c3bad7f1acf",
+      "extractions": [
+        {
+          "key": "ext_63b95b444663a8f2badcd6ca051068989d39f57c21e2b670f06569f6fe7f9923",
+          "extractionId": "ext_corpus_6de0d394ad35455c5780e44c",
+          "fragmentIds": [
+            "fr_6b30ac3881daf3e6631e43e528ab299fc042b0cf3938be5750ccbd3cf926e8b5",
+            "fr_7cb9ba76c4481ec1a5d46dbbf8a177cbf5af8ec0f18de19b099b893778459855",
+            "fr_ab6f084590a70c28a1bae1c2e2862a59046fa59a58ffb86e277cdbb700e06e35",
+            "fr_cea35956b29e0d269e3e0c440b016f1a8515b26c723926635313653e899782a4"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_6b30ac3881daf3e6631e43e528ab299fc042b0cf3938be5750ccbd3cf926e8b5",
+          "lineStart": 7,
+          "lineEnd": 10,
+          "sha256": "25df254cd89b028fd48ee9facd13f697caddbfae6d2876ce6d67c54fea17369c"
+        },
+        {
+          "id": "fr_7cb9ba76c4481ec1a5d46dbbf8a177cbf5af8ec0f18de19b099b893778459855",
+          "lineStart": 11,
+          "lineEnd": 15,
+          "sha256": "820566341451315c47bbd95eaa3cdeb214122602ab26fccb5c94857a49b5467d"
+        },
+        {
+          "id": "fr_cea35956b29e0d269e3e0c440b016f1a8515b26c723926635313653e899782a4",
+          "lineStart": 16,
+          "lineEnd": 23,
+          "sha256": "8f947727f267b57a15c3bf4665b7bc973d7698c38f770ee350e6bdac3c6ceaff"
+        },
+        {
+          "id": "fr_ab6f084590a70c28a1bae1c2e2862a59046fa59a58ffb86e277cdbb700e06e35",
+          "lineStart": 24,
+          "lineEnd": 40,
+          "sha256": "1bddaee833a3f7556bc0ef0860d8384a410707255425ee271da3100a5d2a236b"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/10-Testing_for_Weaker_Authentication_in_Alternative_Channel.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_0be2e51c5883743b622c08de",
+      "documentId": "doc_corpus_0510ac1695a5e0aa336a1759",
+      "sha256": "2b72252e07156b3758a9acf8c94c8703c4a6b97620026a0d59bd45e448d26a32",
+      "extractions": [
+        {
+          "key": "ext_098adbb51900f422d0fcc88768043cbf90d50a606aa3b78ec7e84783d3c62f3a",
+          "extractionId": "ext_corpus_7fdf54d17437049603e5488d",
+          "fragmentIds": [
+            "fr_0215c19bff9e629d0de1da322ad451f207c6a53923326de7c829ddd4cce5640a",
+            "fr_0a1b24553d40c2f0697bbc11d7a48d81a96df4bbe33e03ab392530ea08da78ef",
+            "fr_0ef1ec4be1f7a8489443692c171f62615eb30f3c7ac2c084480de72516352360",
+            "fr_96f0bca58d6abb7195e3ad683e37f630754850af53ee7b1bd0d6174ebba63dee",
+            "fr_ecc771f745b94db0636181246c83b72703154b69e04da8820a5e3fc9b50ff3c9"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_0ef1ec4be1f7a8489443692c171f62615eb30f3c7ac2c084480de72516352360",
+          "lineStart": 7,
+          "lineEnd": 35,
+          "sha256": "936e5ae665bba0762b0bbaffad6960c0abc10e58ed8cbd83e107249280c0c8c3"
+        },
+        {
+          "id": "fr_ecc771f745b94db0636181246c83b72703154b69e04da8820a5e3fc9b50ff3c9",
+          "lineStart": 36,
+          "lineEnd": 41,
+          "sha256": "cf00ee46bc67030eecc257f2dad20d4dff921458d674bc7323eb5d2ddc154f22"
+        },
+        {
+          "id": "fr_0215c19bff9e629d0de1da322ad451f207c6a53923326de7c829ddd4cce5640a",
+          "lineStart": 49,
+          "lineEnd": 52,
+          "sha256": "9815a2f41490160bf9d0feda36d045d9b54cc717d10808f48ac99e6391c10746"
+        },
+        {
+          "id": "fr_96f0bca58d6abb7195e3ad683e37f630754850af53ee7b1bd0d6174ebba63dee",
+          "lineStart": 53,
+          "lineEnd": 62,
+          "sha256": "39f3b564b821d1e612ad365a85e2f1094a37f6f26bf37ce2b66a51b503c494aa"
+        },
+        {
+          "id": "fr_0a1b24553d40c2f0697bbc11d7a48d81a96df4bbe33e03ab392530ea08da78ef",
+          "lineStart": 63,
+          "lineEnd": 78,
+          "sha256": "9f3762adc298ef9c355a9aa307183426304c3a5432cb121e11b7da368c4f02be"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/05-Authorization_Testing/01-Testing_Directory_Traversal_File_Include.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_546750b1ed7f7d4001cf68c5",
+      "documentId": "doc_corpus_7656c9c9c5ec7fd6d54c98e5",
+      "sha256": "cb42d248a9fc823cc5c752a16130748cee5047e0b5263c6b6bd7119657dbdbbc",
+      "extractions": [
+        {
+          "key": "ext_c01cd5bf027b26425ad740acb7003cb32a3e758b11d8b933f3dbd3767b75bcc4",
+          "extractionId": "ext_corpus_be248a0f33ca153b51472ddb",
+          "fragmentIds": [
+            "fr_20b0997e4110fa12a94a32afb4b7e36b3a9ae9cf133fc57deafe85dad1fcf956",
+            "fr_c37b916ad8efdb1e07862831a292ab296b1f8157762fdd51e8eb4d25f0539783",
+            "fr_f2471ab526cb90d781acf0ef8fab5f737ba7614648e5e39a09efc4744061bb2b"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_c37b916ad8efdb1e07862831a292ab296b1f8157762fdd51e8eb4d25f0539783",
+          "lineStart": 7,
+          "lineEnd": 27,
+          "sha256": "1f849b48e66be3dcb8a9457b8b7e8116c3d390f093c148d7ff036daf2e8791fa"
+        },
+        {
+          "id": "fr_20b0997e4110fa12a94a32afb4b7e36b3a9ae9cf133fc57deafe85dad1fcf956",
+          "lineStart": 39,
+          "lineEnd": 52,
+          "sha256": "7f64ebcbd74f040b288302533b52361e07c31245a03f681a953c50e4b39736e6"
+        },
+        {
+          "id": "fr_f2471ab526cb90d781acf0ef8fab5f737ba7614648e5e39a09efc4744061bb2b",
+          "lineStart": 53,
+          "lineEnd": 121,
+          "sha256": "a40c466405a42efb3ca574589d59c89ad8f437297d4b1583dc1b731e60f8d0df"
+        }
+      ]
+    }
+  ],
+  "metadataOnly": [],
+  "backup": {
+    "path": "/Users/devo/Desktop/bitirme/.state/harness/stage2-import-backups/knowledge.pre-corpus.8ecdcece7120.1793135907456.c70b2e77.db",
+    "sha256": "64693f783db2fc8ac2237ba869a3ee88debc0cf6936c556c495d75b98a14c169",
+    "bytes": 3706880
+  },
+  "auditPath": "/Users/devo/Desktop/bitirme/harness/knowledge-stage2/audit-wstg/corpus-import.8ecdcece7120.1793135907456.c70b2e77.json",
+  "contentPolicy": "untrusted-reference-data",
+  "limitations": [
+    "Only bounded project-local UTF-8 report bytes and declared licenses/provenance are imported; this function fetches nothing.",
+    "Every fulltext document requires a source-bound curated extraction and the reader's exact admission gate. No raw-only or automatic skill publication occurs.",
+    "Source and document licenses must both be explicitly reusable; a document license/redistribution flag cannot launder a proprietary source.",
+    "Blocked/proprietary metadata records archive only title/link/access status; no fulltext, extraction, inferred facts or skills are created.",
+    "Existing catalogue titles/access fields are preserved on URL reuse; latest metadata-only access observations live in this audit.",
+    "The existing fetched_at field records local import/read time, not an independently verified upstream HTTP retrieval time.",
+    "Hashes and exact namespace/holdout policy are not semantic plagiarism/dataset-solution detection or resistance to a privileged local writer.",
+    "Audit is prepared before SQLite COMMIT; committed DB rows and the returned imported result are authoritative; orphan intent is not completion."
+  ],
+  "preparedAt": "2026-10-27T21:18:27.707Z",
+  "manifestPath": "/Users/devo/Desktop/bitirme/research/corpus/expansion-20261026/semantic/state/wstg-v2/commits/commit_055537ac8031105a715c18671ff9183139923bd423ccb00baec3eb1425a5e80c/corpus-import-001.json",
+  "extractionMethod": "AI-assisted-manual-curation",
+  "verifiedByHuman": false,
+  "rawTextServedToModel": false
+}

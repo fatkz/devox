@@ -1,0 +1,15 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Operator-owned API inventory example", "version": "1" },
+  "servers": [{ "url": "http://127.0.0.1:8080" }],
+  "paths": {
+    "/whoami": { "get": { "operationId": "observeOwnedIdentity", "responses": { "200": { "description": "Owned identity observation" } } } },
+    "/objects/{objectId}": {
+      "parameters": [{ "$ref": "#/components/parameters/ObjectId" }],
+      "get": { "operationId": "readOwnedObject", "responses": { "200": { "description": "Declared object representation" }, "403": { "description": "Denied" } } },
+      "head": { "operationId": "observeObjectHeaders", "responses": { "200": { "description": "Declared header observation" } } }
+    },
+    "/objects/me": { "get": { "operationId": "readCurrentOwnedObject", "responses": { "200": { "description": "Exact route takes precedence over template" } } } }
+  },
+  "components": { "parameters": { "ObjectId": { "name": "objectId", "in": "path", "required": true, "schema": { "type": "string" } } } }
+}

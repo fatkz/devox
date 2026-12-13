@@ -1,0 +1,35 @@
+{
+  "name": "controlled-research-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cli": "bun src/cli.ts",
+    "test": "bun test ./test",
+    "check": "tsc --noEmit --skipLibCheck --module esnext --moduleResolution bundler --target esnext --allowImportingTsExtensions --types bun src/cli.ts src/interactive-host.ts src/workbench-runtime.ts src/conversational-research.ts",
+    "doctor": "bun src/cli.ts doctor",
+    "verify:offline": "bun src/cli.ts verify --mode offline",
+    "verify:full": "bun src/cli.ts verify --mode full",
+    "smoke:offline": "bun src/cli.ts smoke-offline --profiles baseline,rag,skill-rag --skills skl_pilot_52bbba101833a73a,skl_pilot_e0a4e31652ecf262,skl_pilot_17e000de62d52622 --skill-verification reviewed"
+  },
+  "patchedDependencies": {
+    "@oh-my-pi/pi-ai@18.12.6": "patches/pi-ai-18.12.6-host-boundaries.patch",
+    "@oh-my-pi/pi-agent-core@18.12.6": "patches/pi-agent-core-18.12.6-host-boundaries.patch",
+    "@oh-my-pi/pi-coding-agent@18.12.6": "patches/pi-coding-agent-18.12.6-host-boundaries.patch",
+    "@oh-my-pi/pi-tui@18.12.6": "patches/pi-tui-18.12.6-host-completion.patch"
+  },
+  "dependencies": {
+    "@oh-my-pi/pi-coding-agent": "18.12.6",
+    "@oh-my-pi/pi-agent-core": "18.12.6",
+    "@oh-my-pi/pi-ai": "18.12.6",
+    "@oh-my-pi/omptype": "18.12.6",
+    "@oh-my-pi/pi-natives-darwin-arm64": "18.12.6",
+    "@opentelemetry/api": "1.9.1",
+    "typescript-language-server": "6.0.2",
+    "typescript": "6.0.3",
+    "@modelcontextprotocol/server-filesystem": "2.0.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.2"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "kind": "interactive-workbench",
+  "workspace": "harness/workspaces/default",
+  "profileId": "claude",
+  "provider": "anthropic",
+  "budget": {
+    "maxRequests": 400,
+    "maxOutputTokens": 32768,
+    "maxTotalTokens": 12000000
+  },
+  "worker": { "kind": "local" }
+}

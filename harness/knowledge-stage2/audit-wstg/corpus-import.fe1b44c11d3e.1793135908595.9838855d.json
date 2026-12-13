@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "kind": "corpus-import-intent",
+  "status": "imported",
+  "manifestId": "import_cb204eb98885dc040ab236d1470b39223954475499662ab79c37b70609a8a261",
+  "manifestDigest": "fe1b44c11d3ed96c9cacfe43c2d5e18db7ec45c200966cefe532392548ae4ee7",
+  "database": "/Users/devo/Desktop/bitirme/harness/knowledge-stage2/vuln_knowledge_base_stage2.db",
+  "dryRun": false,
+  "modelOrNetworkCalls": 0,
+  "skillsPublished": 0,
+  "humanVerificationAsserted": false,
+  "counts": {
+    "itemsInserted": 2,
+    "itemsReused": 0,
+    "documentsInserted": 2,
+    "documentsReused": 0,
+    "extractionsInserted": 2,
+    "extractionsReused": 0,
+    "metadataOnly": 0
+  },
+  "documents": [
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/6-Appendix/D-Encoded_Injection.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_7f476d80737bddaa926c070a",
+      "documentId": "doc_corpus_5eef4ea5ccbcd156f0b13df9",
+      "sha256": "a9ce8cd1db6cb4e9350e1ed54d935aeeb67c39a7e1fbe0432d58bc5ea485f441",
+      "extractions": [
+        {
+          "key": "ext_24a52fb3fb786a87674098a7be2aa298f5a493bfb80a25630c8a21ddbb68b5f6",
+          "extractionId": "ext_corpus_461ea4224e84c398fcfd6e99",
+          "fragmentIds": [
+            "fr_5d206bb9a3b385e1f4dc6827534dd5455f03e356a39474aa64f930f5d8f9b41d",
+            "fr_7524747ca0b5d54e3c998ceae575dc9618884d15b262443bbcf40a7925b32670",
+            "fr_b904c949dc8b8d181ce507f6d346511bd99bfad3a9d6357c80e2c1e7b5d92b31",
+            "fr_f47474b586800a8a4021a545c5ebe21cd55508662a62f57a486ba604f4339469"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_f47474b586800a8a4021a545c5ebe21cd55508662a62f57a486ba604f4339469",
+          "lineStart": 3,
+          "lineEnd": 8,
+          "sha256": "3172a9d75ece62337c08de7f16d5791529ea07d296296cbc09a25403aa6cc147"
+        },
+        {
+          "id": "fr_5d206bb9a3b385e1f4dc6827534dd5455f03e356a39474aa64f930f5d8f9b41d",
+          "lineStart": 9,
+          "lineEnd": 12,
+          "sha256": "d17a6920cdaa43c2a2c305d051adae7b87d64cc4b1f1233e6af6f69ed206af6b"
+        },
+        {
+          "id": "fr_b904c949dc8b8d181ce507f6d346511bd99bfad3a9d6357c80e2c1e7b5d92b31",
+          "lineStart": 41,
+          "lineEnd": 62,
+          "sha256": "251d4cdb98f63c7234135bd09f4bde54474ba903316626fee6babee2ae6ef7f6"
+        },
+        {
+          "id": "fr_7524747ca0b5d54e3c998ceae575dc9618884d15b262443bbcf40a7925b32670",
+          "lineStart": 63,
+          "lineEnd": 78,
+          "sha256": "260da10d65401701a734c524ee1884954286e93e9ffeb455c1f966d3e17ee14d"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/6-Appendix/F-Leveraging_Dev_Tools.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_dad3989f38d4a9e274605083",
+      "documentId": "doc_corpus_dfa1eda06f51bca4ba38be1a",
+      "sha256": "e9bacf00c4e5d6337cbeb583ae73f2b2b514b88a6ddf973e35786be57ebbc45f",
+      "extractions": [
+        {
+          "key": "ext_c9249dda0ea2e416fc4707a40a9c07ff48e6b3fb7d8742b7ec8c412680ad16b7",
+          "extractionId": "ext_corpus_1a0f320aa319655b4bdcd25b",
+          "fragmentIds": [
+            "fr_21924b43707c34949ba2f5425d7433380c3bff154ba2791a888501ef3bd638c0",
+            "fr_6451eac3aeb1e7815f55b04743118bb5f35a06dde53bd425a08feca489ebf193",
+            "fr_a0bb2b09033de81b0fd04ee7d3767803e4adaa87bcb098c16225ed80aec97e88"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_21924b43707c34949ba2f5425d7433380c3bff154ba2791a888501ef3bd638c0",
+          "lineStart": 1,
+          "lineEnd": 6,
+          "sha256": "771cc1f096c0f8607098409a0e87c6789834f8572bf4d25263e95305f60a1f51"
+        },
+        {
+          "id": "fr_a0bb2b09033de81b0fd04ee7d3767803e4adaa87bcb098c16225ed80aec97e88",
+          "lineStart": 22,
+          "lineEnd": 39,
+          "sha256": "4ab420e81a751ad6113d6f85e296b93f4c06f917768fc68325c819014ce216c4"
+        },
+        {
+          "id": "fr_6451eac3aeb1e7815f55b04743118bb5f35a06dde53bd425a08feca489ebf193",
+          "lineStart": 77,
+          "lineEnd": 84,
+          "sha256": "029aa3631502e59d00954221eee0f3b37cee0fee271fca22e223985319cc5498"
+        }
+      ]
+    }
+  ],
+  "metadataOnly": [],
+  "backup": {
+    "path": "/Users/devo/Desktop/bitirme/.state/harness/stage2-import-backups/knowledge.pre-corpus.fe1b44c11d3e.1793135908595.9838855d.db",
+    "sha256": "1989f060dbebeeb5cc79adf775a4b8e46d6d56a9de4cf64a425cdae0b9c717e0",
+    "bytes": 4165632
+  },
+  "auditPath": "/Users/devo/Desktop/bitirme/harness/knowledge-stage2/audit-wstg/corpus-import.fe1b44c11d3e.1793135908595.9838855d.json",
+  "contentPolicy": "untrusted-reference-data",
+  "limitations": [
+    "Only bounded project-local UTF-8 report bytes and declared licenses/provenance are imported; this function fetches nothing.",
+    "Every fulltext document requires a source-bound curated extraction and the reader's exact admission gate. No raw-only or automatic skill publication occurs.",
+    "Source and document licenses must both be explicitly reusable; a document license/redistribution flag cannot launder a proprietary source.",
+    "Blocked/proprietary metadata records archive only title/link/access status; no fulltext, extraction, inferred facts or skills are created.",
+    "Existing catalogue titles/access fields are preserved on URL reuse; latest metadata-only access observations live in this audit.",
+    "The existing fetched_at field records local import/read time, not an independently verified upstream HTTP retrieval time.",
+    "Hashes and exact namespace/holdout policy are not semantic plagiarism/dataset-solution detection or resistance to a privileged local writer.",
+    "Audit is prepared before SQLite COMMIT; committed DB rows and the returned imported result are authoritative; orphan intent is not completion."
+  ],
+  "preparedAt": "2026-10-27T21:18:28.702Z",
+  "manifestPath": "/Users/devo/Desktop/bitirme/research/corpus/expansion-20261026/semantic/state/wstg-v2/commits/commit_351c1a3729340b08ee7c267d5c268bbfbce9beebe7e1ec44ea6f1d096f4da050/corpus-import-001.json",
+  "extractionMethod": "AI-assisted-manual-curation",
+  "verifiedByHuman": false,
+  "rawTextServedToModel": false
+}

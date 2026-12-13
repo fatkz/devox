@@ -1,0 +1,399 @@
+diff --git a/dist/types/auth-storage.d.ts b/dist/types/auth-storage.d.ts
+--- a/dist/types/auth-storage.d.ts
++++ b/dist/types/auth-storage.d.ts
+@@ -58,6 +58,10 @@
+     static create(dbPath: string, options?: AuthStorageOptions): Promise<AuthStorage>;
+     /** Close the underlying credential store; the instance must not be reused. */
+     close(): void;
++    /** Wait for native OAuth exchanges and durable persistence without starting a refresh. */
++    waitForPendingOAuthRefreshes(): Promise<void>;
++    /** Terminal awaited shutdown; stop request producers first. Shutdown and pool-close failures are aggregated. */
++    dispose(): Promise<void>;
+     /**
+      * Legacy redirect for callers of the pre-namespace flat API (e.g. repo scripts).
+      * @deprecated Use {@link AuthStorage.keys}`.get`.
+diff --git a/dist/types/auth/refresh.d.ts b/dist/types/auth/refresh.d.ts
+--- a/dist/types/auth/refresh.d.ts
++++ b/dist/types/auth/refresh.d.ts
+@@ -36,6 +36,10 @@
+ export declare class OAuthRefresher {
+     #private;
+     constructor(deps: OAuthRefresherDeps);
++    /** Wait for native exchanges and their persistence continuations. */
++    drain(): Promise<void>;
++    /** Stop new refreshes, then preserve already-started token rotations. */
++    shutdown(): Promise<void>;
+     /**
+      * Refresh one stored OAuth credential under durable row ownership.
+      */
+diff --git a/dist/types/utils/inference-context.d.ts b/dist/types/utils/inference-context.d.ts
+new file mode 100644
+--- /dev/null
++++ b/dist/types/utils/inference-context.d.ts
+@@ -0,0 +1,16 @@
++export type NativeInferencePurpose =
++    | "turn" | "title" | "advisor" | "memory" | "compaction" | "helper" | "prewarm" | "unknown";
++export interface NativeInferenceIdentity {
++    readonly sessionId: string;
++    readonly agentId: string;
++    readonly generation: object;
++}
++export type BindInferenceOwner = (identity: NativeInferenceIdentity) => object;
++export interface NativeInferenceContext {
++    readonly owner: object;
++    readonly purpose: NativeInferencePurpose;
++    readonly invocationId: string;
++}
++export declare function getNativeInferenceContext(): NativeInferenceContext | undefined;
++export declare function runNativeInference<T>(owner: object | undefined, purpose: NativeInferencePurpose, operation: () => T): T;
++export declare function runWithNativeInferencePurpose<T>(purpose: NativeInferencePurpose, operation: () => T): T;
+diff --git a/dist/types/utils/transport-fetch.d.ts b/dist/types/utils/transport-fetch.d.ts
+--- a/dist/types/utils/transport-fetch.d.ts
++++ b/dist/types/utils/transport-fetch.d.ts
+@@ -1,4 +1,11 @@
+ import type { Api, FetchImpl, Model } from "../types.js";
++export interface InferenceTransportPolicy {
++    dispatch(model: Model<Api>, input: string | URL | Request, init: RequestInit | undefined, next: FetchImpl): Promise<Response>;
++    allowWebSockets?(model: Model<Api>): boolean;
++}
++export declare function installInferenceTransportPolicy(policy: InferenceTransportPolicy): () => void;
++export declare function inferenceWebSocketsAllowed(model: Model<Api>): boolean;
++export declare function inferenceTransportPolicyInstalled(): boolean;
+ /**
+  * The one fetch every inference request goes through. Per call it applies, in
+  * order: the inference User-Agent default, `NODE_EXTRA_CA_CERTS`, the
+diff --git a/src/auth-storage.ts b/src/auth-storage.ts
+--- a/src/auth-storage.ts
++++ b/src/auth-storage.ts
+@@ -66,6 +66,7 @@
+ /** Store-bound credential modules; rebuilt as a unit by {@link AuthStorage.replaceStore}. */
+ interface AuthStorageModules {
+ 	pool: CredentialPool;
++	refresher: OAuthRefresher;
+ 	keys: KeyCascade;
+ 	oauth: OAuthAccounts;
+ 	sessions: SessionAffinity;
+@@ -90,6 +91,7 @@
+ 	readonly #policies: AccountPolicies;
+ 	readonly #restrictions: SessionRestrictions = new Map();
+ 	#modules: AuthStorageModules;
++	#disposePromise?: Promise<void>;
+ 
+ 	constructor(store: AuthCredentialStore, options: AuthStorageOptions = {}) {
+ 		this.#options = options;
+@@ -242,6 +244,7 @@
+ 
+ 		return {
+ 			pool,
++			refresher,
+ 			keys,
+ 			oauth,
+ 			sessions: affinity,
+@@ -276,6 +279,39 @@
+ 	}
+ 
+ 	/**
++	 * Wait for native OAuth exchanges and their persistence continuations.
++	 * Does not start a refresh, reject new work, or close storage.
++	 */
++	waitForPendingOAuthRefreshes(): Promise<void> {
++		return this.#modules.refresher.drain();
++	}
++
++	/**
++	 * Terminal awaited shutdown; callers must first stop request producers.
++	 * Attempts pool close even when shutdown fails and reports every failure.
++	 */
++	dispose(): Promise<void> {
++		if (!this.#disposePromise) {
++			const modules = this.#modules;
++			this.#disposePromise = (async () => {
++				let errors: unknown[] | undefined;
++				try {
++					await modules.refresher.shutdown();
++				} catch (error) {
++					errors = [error];
++				}
++				try {
++					modules.pool.close();
++				} catch (error) {
++					(errors ??= []).push(error);
++				}
++				if (errors) throw new AggregateError(errors, "Auth storage disposal failed");
++			})();
++		}
++		return this.#disposePromise;
++	}
++
++	/**
+ 	 * Legacy redirect for callers of the pre-namespace flat API (e.g. repo scripts).
+ 	 * @deprecated Use {@link AuthStorage.keys}`.get`.
+ 	 */
+diff --git a/src/auth/refresh.ts b/src/auth/refresh.ts
+--- a/src/auth/refresh.ts
++++ b/src/auth/refresh.ts
+@@ -173,8 +173,42 @@
+ 	}
+ 
+ 	async #drainRefreshes(): Promise<void> {
++		await this.shutdown();
++	}
++
++	/**
++	 * Wait for native exchanges and their persistence continuations.
++	 * Rejected operations remain the responsibility of their original callers.
++	 */
++	async drain(): Promise<void> {
++		for (;;) {
++			const pending = new Set<Promise<unknown>>([
++				...this.#pendingRefreshes,
++				...this.#oauthRefreshInFlight.values(),
++				...this.#oauthCredentialRefreshInFlight.values(),
++			]);
++			if (pending.size === 0) return;
++			await Promise.allSettled(pending);
++		}
++	}
++
++	/** Stop new refreshes, then preserve already-started token rotations. */
++	async shutdown(): Promise<void> {
+ 		this.#shuttingDown = true;
+-		await Promise.allSettled(this.#pendingRefreshes);
++		const cancelCleanup = this.#cancelRefreshCleanup;
++		this.#cancelRefreshCleanup = undefined;
++		let errors: unknown[] | undefined;
++		try {
++			cancelCleanup?.();
++		} catch (error) {
++			errors = [error];
++		}
++		try {
++			await this.drain();
++		} catch (error) {
++			(errors ??= []).push(error);
++		}
++		if (errors) throw new AggregateError(errors, "OAuth refresher shutdown failed");
+ 	}
+ 
+ 	async #refreshStored<T extends OAuthCredential = OAuthCredential>(
+@@ -283,7 +317,13 @@
+ 				leasedCredentialId !== undefined && leaseStore
+ 					? (async () => {
+ 							while (!stopLeaseRenewal) {
+-								await Promise.race([Bun.sleep(OAUTH_REFRESH_LEASE_RENEW_MS), leaseRenewalStopped.promise]);
++								const tick = Promise.withResolvers<void>();
++								const timer = setTimeout(tick.resolve, OAUTH_REFRESH_LEASE_RENEW_MS);
++								try {
++									await Promise.race([tick.promise, leaseRenewalStopped.promise]);
++								} finally {
++									clearTimeout(timer);
++								}
+ 								if (stopLeaseRenewal) return;
+ 								const renewed = leaseStore.renewCredentialRefreshLease(
+ 									leasedCredentialId,
+@@ -471,6 +511,9 @@
+ 		signal?: AbortSignal,
+ 		reason?: OAuthRefreshReason,
+ 	): Promise<OAuthCredentials> {
++		if (this.#shuttingDown) {
++			throw new AIError.AbortError("OAuth refresh stopped during shutdown");
++		}
+ 		const authRecovery = reason === "auth-recovery";
+ 		if (authRecovery && credentialId !== undefined && !this.#oauthCredentialRefreshInFlight.has(credentialId)) {
+ 			const recent = this.#recentMint(credentialId);
+@@ -494,7 +537,13 @@
+ 		}
+ 		if (Date.now() + OAUTH_REFRESH_SKEW_MS < credential.expires) return credential;
+ 		if (credentialId === undefined) {
+-			return this.#refreshOAuthCredentialUnshared(provider, credential, undefined, signal, reason);
++			const pending = this.#refreshOAuthCredentialUnshared(provider, credential, undefined, signal, reason);
++			this.#pendingRefreshes.add(pending);
++			const settled = () => {
++				this.#pendingRefreshes.delete(pending);
++			};
++			void pending.then(settled, settled);
++			return pending;
+ 		}
+ 		const promise = this.#refreshOAuthCredentialUnshared(provider, credential, credentialId, signal, reason)
+ 			.then(refreshed => {
+@@ -633,6 +682,9 @@
+ 		signal?: AbortSignal,
+ 		options?: OAuthRefreshByIdOptions,
+ 	): Promise<AuthCredentialSnapshotEntry> {
++		if (this.#shuttingDown) {
++			throw new AIError.AbortError("OAuth refresh stopped during shutdown");
++		}
+ 		const existing = this.#oauthRefreshInFlight.get(id);
+ 		if (existing) return raceSignal(existing, signal, "credential refresh aborted");
+ 		const recent = options?.reuseRecentMint ? this.#recentMint(id) : undefined;
+diff --git a/src/providers/connection-prewarm.ts b/src/providers/connection-prewarm.ts
+--- a/src/providers/connection-prewarm.ts
++++ b/src/providers/connection-prewarm.ts
+@@ -1,7 +1,7 @@
+ import { isCatalogEndpointUrl } from "@oh-my-pi/pi-catalog/compat/catalog-endpoint";
+ import { logger } from "@oh-my-pi/pi-utils";
+ import type { Api, FetchImpl, Model } from "../types";
+-import { lastDispatchOrigin, transportFetch } from "../utils/transport-fetch";
++import { inferenceTransportPolicyInstalled, lastDispatchOrigin, transportFetch } from "../utils/transport-fetch";
+ import { resolveAnthropicPrewarmTarget } from "./anthropic";
+ 
+ /**
+@@ -46,6 +46,7 @@
+  * Throttled per origin; best effort, never throws.
+  */
+ export async function prewarmModelConnection(model: Model<Api>, options?: { fetch?: FetchImpl }): Promise<void> {
++	if (inferenceTransportPolicyInstalled()) return;
+ 	let origin: string | undefined;
+ 	try {
+ 		// Inside the boundary: resolving Anthropic's TLS options throws on an
+diff --git a/src/providers/openai-codex-responses.ts b/src/providers/openai-codex-responses.ts
+--- a/src/providers/openai-codex-responses.ts
++++ b/src/providers/openai-codex-responses.ts
+@@ -155,6 +155,7 @@
+ 	type SequentialCutoffSummaryState,
+ } from "./openai-shared";
+ import { normalizeToolCallId, redactSensitiveInObject, transformMessages } from "./transform-messages";
++import { inferenceWebSocketsAllowed, transportFetch } from "../utils/transport-fetch";
+ 
+ export interface OpenAICodexResponsesOptions extends StreamOptions {
+ 	reasoning?: "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+@@ -2060,7 +2061,7 @@
+ 				requestSetup.firstEventTimeoutMs,
+ 				options?.codexSseMaxAttempts,
+ 				event => options?.onSseEvent?.(event, model),
+-				wrapFetchForRequestCompression(options?.fetch ?? fetch, model),
++				wrapFetchForRequestCompression(transportFetch(model, options?.fetch), model),
+ 			),
+ 		);
+ 	};
+@@ -3538,6 +3539,7 @@
+ 	state: CodexWebSocketSessionState | undefined,
+ 	preferWebsockets?: boolean,
+ ): boolean {
++	if (!inferenceWebSocketsAllowed(model)) return false;
+ 	// Explicitly disabled by the model or session state.
+ 	if (model.preferWebsockets === false) return false;
+ 	// Explicitly disabled by the session state.
+diff --git a/src/utils/inference-context.ts b/src/utils/inference-context.ts
+new file mode 100644
+--- /dev/null
++++ b/src/utils/inference-context.ts
+@@ -0,0 +1,37 @@
++import { AsyncLocalStorage } from "node:async_hooks";
++import { randomUUID } from "node:crypto";
++
++export type NativeInferencePurpose =
++	| "turn" | "title" | "advisor" | "memory" | "compaction" | "helper" | "prewarm" | "unknown";
++
++export interface NativeInferenceIdentity {
++	readonly sessionId: string;
++	readonly agentId: string;
++	readonly generation: object;
++}
++export type BindInferenceOwner = (identity: NativeInferenceIdentity) => object;
++
++export interface NativeInferenceContext {
++	readonly owner: object;
++	readonly purpose: NativeInferencePurpose;
++	readonly invocationId: string;
++}
++
++const purposes = new Set<NativeInferencePurpose>(["turn", "title", "advisor", "memory", "compaction", "helper", "prewarm", "unknown"]);
++const inferenceContext = new AsyncLocalStorage<NativeInferenceContext | undefined>();
++
++export function getNativeInferenceContext(): NativeInferenceContext | undefined {
++	return inferenceContext.getStore();
++}
++
++/** Missing ownership clears inherited authority; context is never serialized. */
++export function runNativeInference<T>(owner: object | undefined, purpose: NativeInferencePurpose, operation: () => T): T {
++	if (!purposes.has(purpose)) throw new Error("Invalid native inference purpose");
++	if (owner === undefined) return inferenceContext.run(undefined, operation);
++	const context: NativeInferenceContext = Object.freeze({ owner, purpose, invocationId: randomUUID() });
++	return inferenceContext.run(context, operation);
++}
++
++export function runWithNativeInferencePurpose<T>(purpose: NativeInferencePurpose, operation: () => T): T {
++	return runNativeInference(inferenceContext.getStore()?.owner, purpose, operation);
++}
+diff --git a/src/utils/transport-fetch.ts b/src/utils/transport-fetch.ts
+--- a/src/utils/transport-fetch.ts
++++ b/src/utils/transport-fetch.ts
+@@ -8,7 +8,45 @@
+ /** Stamped on a fetch already built by {@link transportFetch}. */
+ const TRANSPORT_FETCH = Symbol("omp.transportFetch");
+ 
+-type TransportFetch = FetchImpl & { [TRANSPORT_FETCH]?: true };
++interface TransportStamp {
++	readonly provider: Model<Api>["provider"];
++	readonly api: Api;
++	readonly modelId: string;
++	readonly requestModelId: string;
++	readonly baseUrl: Model<Api>["baseUrl"];
++	readonly base: FetchImpl;
++}
++type TransportFetch = FetchImpl & { [TRANSPORT_FETCH]?: TransportStamp };
++
++export interface InferenceTransportPolicy {
++	/** Admit one physical HTTP attempt; next retains the SDK's native wire/auth setup. */
++	dispatch(model: Model<Api>, input: string | URL | Request, init: RequestInit | undefined, next: FetchImpl): Promise<Response>;
++	/** Managed transports deny WebSockets unless the host explicitly accounts for them. */
++	allowWebSockets?(model: Model<Api>): boolean;
++}
++
++let inferencePolicy: InferenceTransportPolicy | undefined;
++
++/** Install once in an isolated embedding process, before creating any sessions. */
++export function installInferenceTransportPolicy(policy: InferenceTransportPolicy): () => void {
++	if (inferencePolicy) throw new Error("An inference transport policy is already installed");
++	inferencePolicy = policy;
++	let disposed = false;
++	return () => {
++		if (disposed) return;
++		disposed = true;
++		if (inferencePolicy !== policy) throw new Error("Inference transport policy ownership changed");
++		inferencePolicy = undefined;
++	};
++}
++
++export function inferenceTransportPolicyInstalled(): boolean {
++	return inferencePolicy !== undefined;
++}
++
++export function inferenceWebSocketsAllowed(model: Model<Api>): boolean {
++	return inferencePolicy === undefined || inferencePolicy.allowWebSockets?.(model) === true;
++}
+ 
+ /**
+  * The one fetch every inference request goes through. Per call it applies, in
+@@ -24,9 +62,10 @@
+  */
+ export function transportFetch(model: Model<Api>, fetchImpl: FetchImpl | undefined): FetchImpl {
+ 	const given = fetchImpl as TransportFetch | undefined;
+-	if (given?.[TRANSPORT_FETCH]) return given;
+-	const base =
+-		given ?? (model.provider === "anthropic" && model.api === "anthropic-messages" ? coworkFetch : globalThis.fetch);
++	const requestModelId = model.requestModelId ?? model.id;
++	const stamp = given?.[TRANSPORT_FETCH];
++	if (stamp && stamp.provider === model.provider && stamp.api === model.api && stamp.modelId === model.id && stamp.requestModelId === requestModelId && stamp.baseUrl === model.baseUrl) return given!;
++	const base = stamp?.base ?? given ?? (model.provider === "anthropic" && model.api === "anthropic-messages" ? coworkFetch : globalThis.fetch);
+ 	const proxyUrl = getProxyForProvider(model.provider);
+ 
+ 	const fetch: TransportFetch = async (input, init) => {
+@@ -37,12 +76,12 @@
+ 		const extraCa = resolveExtraCa();
+ 		if (extraCa) init = withExtraCaInit(init, extraCa);
+ 		if (proxyUrl) init = withProxyInit(input, init, proxyUrl);
+-		if (!isRequestDebugEnabled()) return base(input, init);
+-		const session = await createFetchRequestDebugSession(input, init);
+-		return session.wrapResponse(await base(input, init));
++		const debug = isRequestDebugEnabled() ? await createFetchRequestDebugSession(input, init) : undefined;
++		const response = inferencePolicy ? await inferencePolicy.dispatch(model, input, init, base) : await base(input, init);
++		return debug ? debug.wrapResponse(response) : response;
+ 	};
+ 	if (base.preconnect) fetch.preconnect = base.preconnect;
+-	fetch[TRANSPORT_FETCH] = true;
++	fetch[TRANSPORT_FETCH] = Object.freeze({ provider: model.provider, api: model.api, modelId: model.id, requestModelId, baseUrl: model.baseUrl, base });
+ 	return fetch;
+ }
+ 

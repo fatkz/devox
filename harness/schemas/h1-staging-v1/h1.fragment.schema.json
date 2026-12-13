@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:h1:semantic-staging:v1:h1.fragment",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "recordType": {
+      "const": "h1.fragment"
+    },
+    "fragmentId": {
+      "type": "string",
+      "minLength": 68,
+      "maxLength": 68,
+      "pattern": "^frg_[a-f0-9]{64}$"
+    },
+    "reportId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[1-9][0-9]{0,63}$"
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 68,
+      "maxLength": 68,
+      "pattern": "^src_[a-f0-9]{64}$"
+    },
+    "sourceSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sectionKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "sectionKind": {
+      "enum": [
+        "description",
+        "team_summary",
+        "researcher_summary",
+        "unknown_summary",
+        "converted_details",
+        "converted_program_summary",
+        "historical_summary",
+        "metadata"
+      ]
+    },
+    "sectionPointer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "coordinateSpace": {
+      "enum": [
+        "json-string-utf8",
+        "raw-source-utf8"
+      ]
+    },
+    "sectionSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "startByte": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "endByte": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "lineStart": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "lineEnd": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 0,
+      "maxLength": 2048,
+      "x-maxUtf8Bytes": 2048
+    },
+    "excerptSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "excerptBytes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "inDefaultContext": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "recordType",
+    "fragmentId",
+    "reportId",
+    "sourceId",
+    "sourceSha256",
+    "sectionKey",
+    "sectionKind",
+    "sectionPointer",
+    "coordinateSpace",
+    "sectionSha256",
+    "startByte",
+    "endByte",
+    "lineStart",
+    "lineEnd",
+    "text",
+    "excerptSha256",
+    "excerptBytes",
+    "inDefaultContext"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "text": {
+            "const": null
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "inDefaultContext": {
+            "const": false
+          }
+        }
+      }
+    }
+  ],
+  "x-maxSerializedUtf8Bytes": 65536,
+  "x-maxDepth": 20,
+  "x-maxNodes": 10000,
+  "$comment": "Apply parseStagingRecord/parseStagingJson for scalar Unicode, CAN identities, conditional fact/default-context rules, exact UTF-8 budgets and per-record evidence aliases. Cross-record/source provenance is a separate gate. No publication/runtime admission is granted."
+}

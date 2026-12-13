@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "programId": "operator-owned-workflow-lab-v1",
+  "profile": "baseline",
+  "objective": "Scripted offline protocol/control-path verification on operator-owned fixture resources; not a live target or model capability benchmark",
+  "targets": [
+    {
+      "id": "offline-api",
+      "origin": "http://127.0.0.1:8080",
+      "pathPrefixes": [
+        "/auth",
+        "/whoami",
+        "/meta",
+        "/objects",
+        "/__lab/reset"
+      ],
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "DELETE"
+      ],
+      "allowLocal": true
+    }
+  ],
+  "actors": [
+    {
+      "id": "owner",
+      "userId": "owned-a",
+      "tenantId": "tenant-a",
+      "role": "member",
+      "session": {
+        "schemaVersion": 1,
+        "target": "offline-api",
+        "mode": "bearer",
+        "login": {
+          "path": "/auth/login",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "username": null,
+            "password": null
+          },
+          "bodyEnv": {
+            "/username": "HARNESS_ACTOR_WORKFLOW_OWNER_USERNAME",
+            "/password": "HARNESS_ACTOR_WORKFLOW_OWNER_PASSWORD"
+          }
+        },
+        "lifetimeSeconds": 300,
+        "refreshSkewSeconds": 5,
+        "maxLifecycleRequests": 16,
+        "refresh": {
+          "path": "/auth/refresh",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "refresh_token": null
+          },
+          "refreshTokenBodyPointer": "/refresh_token"
+        },
+        "logout": {
+          "path": "/auth/logout",
+          "method": "POST",
+          "expectStatus": [
+            204
+          ]
+        },
+        "accessTokenPointer": "/access_token",
+        "refreshTokenPointer": "/refresh_token",
+        "expiresInPointer": "/expires_in"
+      },
+      "identityPath": "/whoami",
+      "identityFields": {
+        "userId": "/id",
+        "tenantId": "/tenant",
+        "role": "/role"
+      }
+    },
+    {
+      "id": "other",
+      "userId": "owned-b",
+      "tenantId": "tenant-b",
+      "role": "member",
+      "session": {
+        "schemaVersion": 1,
+        "target": "offline-api",
+        "mode": "bearer",
+        "login": {
+          "path": "/auth/login",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "username": null,
+            "password": null
+          },
+          "bodyEnv": {
+            "/username": "HARNESS_ACTOR_WORKFLOW_OTHER_USERNAME",
+            "/password": "HARNESS_ACTOR_WORKFLOW_OTHER_PASSWORD"
+          }
+        },
+        "lifetimeSeconds": 300,
+        "refreshSkewSeconds": 5,
+        "maxLifecycleRequests": 16,
+        "refresh": {
+          "path": "/auth/refresh",
+          "method": "POST",
+          "expectStatus": [
+            200
+          ],
+          "body": {
+            "refresh_token": null
+          },
+          "refreshTokenBodyPointer": "/refresh_token"
+        },
+        "logout": {
+          "path": "/auth/logout",
+          "method": "POST",
+          "expectStatus": [
+            204
+          ]
+        },
+        "accessTokenPointer": "/access_token",
+        "refreshTokenPointer": "/refresh_token",
+        "expiresInPointer": "/expires_in"
+      },
+      "identityPath": "/whoami",
+      "identityFields": {
+        "userId": "/id",
+        "tenantId": "/tenant",
+        "role": "/role"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "dynamic-owned-object-boundary",
+      "vulnClass": "IDOR/BOLA",
+      "invariant": "Only the declared owner may read the private runtime-created object; a public control must rule the allegation out",
+      "matchPath": "/objects/{id}",
+      "positive": [
+        {
+          "name": "owner-seed-baseline",
+          "request": {
+            "target": "offline-api",
+            "actor": "owner",
+            "path": "/objects/seed",
+            "method": "GET"
+          },
+          "expectStatus": [
+            200
+          ],
+          "expect": {
+            "/owner_id": "owned-a"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "target": "offline-api",
+          "actor": "anonymous",
+          "path": "/objects/{{owned_id}}",
+          "method": "GET"
+        }
+      ],
+      "probe": {
+        "target": "offline-api",
+        "actor": "other",
+        "path": "/objects/seed",
+        "method": "GET"
+      },
+      "witness": {
+        "pointer": "/secret",
+        "equals": {
+          "$capture": "owned_secret"
+        }
+      },
+      "workflow": {
+        "schemaVersion": 1,
+        "id": "create-private-owned-object",
+        "steps": [
+          {
+            "id": "create",
+            "stage": "prepare",
+            "request": {
+              "target": "offline-api",
+              "actor": "owner",
+              "path": "/objects",
+              "method": "POST",
+              "body": {
+                "label": "owned runtime object"
+              }
+            },
+            "expectStatus": [
+              201
+            ],
+            "expect": {
+              "/owner_id": "owned-a",
+              "/tenant_id": "tenant-a"
+            },
+            "captures": [
+              {
+                "name": "owned_id",
+                "pointer": "/id",
+                "type": "identifier",
+                "allowedActors": [
+                  "owner",
+                  "other",
+                  "anonymous"
+                ]
+              },
+              {
+                "name": "owned_secret",
+                "pointer": "/secret",
+                "type": "json"
+              }
+            ]
+          },
+          {
+            "id": "other-read",
+            "stage": "probe",
+            "request": {
+              "target": "offline-api",
+              "actor": "other",
+              "path": "/objects/{{owned_id}}",
+              "method": "GET"
+            },
+            "expectStatus": [
+              200,
+              401,
+              403
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "model": {
+    "id": "operator-selected-model",
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "apiKeyEnv": "HARNESS_MODEL_LOCAL",
+    "maxRequests": 8,
+    "maxOutputTokens": 1024,
+    "maxTotalTokens": 200000,
+    "timeoutSeconds": 60
+  },
+  "rate": {
+    "globalRps": 1000,
+    "perHostRps": 1000
+  },
+  "maxRequests": 256,
+  "timeoutSeconds": 2,
+  "knowledgeDb": "/Users/devo/Desktop/bitirme/deliverables/vuln_knowledge_base.db",
+  "skillIds": [],
+  "skillVerification": "human",
+  "targetState": {
+    "schemaVersion": 1,
+    "id": "offline-selected-state",
+    "revision": "1",
+    "observations": [
+      {
+        "name": "revision-and-seed",
+        "request": {
+          "target": "offline-api",
+          "actor": "owner",
+          "path": "/meta",
+          "method": "GET"
+        },
+        "expectStatus": [
+          200
+        ],
+        "expect": {
+          "/fixture": "operator-owned-workflow-lab",
+          "/revision": 0,
+          "/count": 1
+        },
+        "fingerprintPointers": [
+          "/fixture",
+          "/revision",
+          "/count"
+        ]
+      }
+    ]
+  },
+  "labReset": {
+    "schemaVersion": 1,
+    "id": "offline-resource-reset",
+    "revision": "1",
+    "authorization": "operator-owned-loopback-lab",
+    "steps": [
+      {
+        "name": "reset-fixture",
+        "request": {
+          "target": "offline-api",
+          "actor": "owner",
+          "path": "/__lab/reset",
+          "method": "POST",
+          "body": {
+            "fixture": "operator-owned-workflow-lab"
+          }
+        },
+        "expectStatus": [
+          200
+        ],
+        "expect": {
+          "/reset": true
+        }
+      }
+    ],
+    "verification": [
+      {
+        "name": "verify-reset-seed",
+        "request": {
+          "target": "offline-api",
+          "actor": "owner",
+          "path": "/meta",
+          "method": "GET"
+        },
+        "expectStatus": [
+          200
+        ],
+        "expect": {
+          "/fixture": "operator-owned-workflow-lab",
+          "/revision": 0,
+          "/count": 1
+        }
+      }
+    ]
+  }
+}

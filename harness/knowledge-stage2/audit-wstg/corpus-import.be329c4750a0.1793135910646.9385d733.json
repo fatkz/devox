@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "kind": "corpus-import-intent",
+  "status": "imported",
+  "manifestId": "import_098eb13c4c00b1b3c979259cbd66fbe645097a59efd26db784b3b8412e6f3282",
+  "manifestDigest": "be329c4750a0918efab212e4412c5372398bed96636e21127686c97262954710",
+  "database": "/Users/devo/Desktop/bitirme/harness/knowledge-stage2/vuln_knowledge_base_stage2.db",
+  "dryRun": false,
+  "modelOrNetworkCalls": 0,
+  "skillsPublished": 0,
+  "humanVerificationAsserted": false,
+  "counts": {
+    "itemsInserted": 7,
+    "itemsReused": 0,
+    "documentsInserted": 7,
+    "documentsReused": 0,
+    "extractionsInserted": 7,
+    "extractionsReused": 0,
+    "metadataOnly": 0
+  },
+  "documents": [
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/05-Authorization_Testing/02-Testing_for_Bypassing_Authorization_Schema.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_375049fbde9d41b61f2d2be1",
+      "documentId": "doc_corpus_304123bf5399b68546b88768",
+      "sha256": "c7c729479c73a269591883a524be448e782f9c215b2ee775451704925df0fd08",
+      "extractions": [
+        {
+          "key": "ext_39397f81d3264827cd3237551209e2aea2df58659dcf30e6eefba1c39d94a8af",
+          "extractionId": "ext_corpus_bd459fa5d42fa42316070b78",
+          "fragmentIds": [
+            "fr_3dc67169e4f4b90f4ea85cbfcc7267ff7ceef824af25a9d0ba4ac835168f8e44",
+            "fr_cf89de1c7d3e422367f72af5fdfd516acc7b2bfa7805054f1de46f9ee4ba937d",
+            "fr_f2667a2159a6c04afc9d3f47a1408c25413fd63de910bcf4ae373e5f47019a43"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_cf89de1c7d3e422367f72af5fdfd516acc7b2bfa7805054f1de46f9ee4ba937d",
+          "lineStart": 7,
+          "lineEnd": 21,
+          "sha256": "f297cd2dd7e04b0071c070a195420dbdeace81adc401f773995ae32a6231e999"
+        },
+        {
+          "id": "fr_f2667a2159a6c04afc9d3f47a1408c25413fd63de910bcf4ae373e5f47019a43",
+          "lineStart": 22,
+          "lineEnd": 25,
+          "sha256": "881a0fafb874a5a14fb9cfd26fbd9d4645cd4c7c6a4e1122e2556ce3ce52d27e"
+        },
+        {
+          "id": "fr_3dc67169e4f4b90f4ea85cbfcc7267ff7ceef824af25a9d0ba4ac835168f8e44",
+          "lineStart": 31,
+          "lineEnd": 80,
+          "sha256": "7e1a062fbb2935f247cacaf2452d5ea9db4089b31ba694ceba0c06df673cffa7"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/05-Authorization_Testing/03-Testing_for_Privilege_Escalation.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_604b2deb6f4bf57e28de4138",
+      "documentId": "doc_corpus_c1a08afccb52407a8b6e9138",
+      "sha256": "6204bc854c991ac494ef40dc6dda5ee619f9af4f86d0f2febefda7d307554c5f",
+      "extractions": [
+        {
+          "key": "ext_3a1b66519a96b006e1546f998e86f56426429bffd2a439dfa2d2f9bc224129dd",
+          "extractionId": "ext_corpus_815601c30469ab5581a8f938",
+          "fragmentIds": [
+            "fr_1a7503ff0f91c31b7844bce9d70712f1445f0ee477813dcb8fa7096c9184f15e",
+            "fr_47b081845c13b5a72c1dcc9368366ce61ecc245e5190eea31afd79a2b878c67d",
+            "fr_6df786a4e3037512264e5edf9c35cc7c41bc01fe83b69190259a6a81a19c6774"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_1a7503ff0f91c31b7844bce9d70712f1445f0ee477813dcb8fa7096c9184f15e",
+          "lineStart": 7,
+          "lineEnd": 16,
+          "sha256": "349bd8cfc28d273dd242693decc6187a3e6c781edc3ebcf49b53eb1482119d8d"
+        },
+        {
+          "id": "fr_6df786a4e3037512264e5edf9c35cc7c41bc01fe83b69190259a6a81a19c6774",
+          "lineStart": 24,
+          "lineEnd": 27,
+          "sha256": "49b4ea79e3b02d8edb8c269f317b43398fc72c1c4e4ac9cc267e35f92100d8a0"
+        },
+        {
+          "id": "fr_47b081845c13b5a72c1dcc9368366ce61ecc245e5190eea31afd79a2b878c67d",
+          "lineStart": 28,
+          "lineEnd": 42,
+          "sha256": "405b9f7c6b988a6d82494bfe6af89d81b11c96338b3c3cba2cc9b89298ec08b5"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/05-Authorization_Testing/04-Testing_for_Insecure_Direct_Object_References.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_d862cdff499dd7741fd4a410",
+      "documentId": "doc_corpus_2e7e736528c51a9ddf88c9b3",
+      "sha256": "c57ae867049144eebdbd1381f561158c2c131f5e0c2aa3877b5c41591e082f49",
+      "extractions": [
+        {
+          "key": "ext_099c5e938a27835c5146f8a4d26330b4b4805eb77aa817f78deb74c91c8bb246",
+          "extractionId": "ext_corpus_b5a5efdc214d93bd780e45af",
+          "fragmentIds": [
+            "fr_306d38cffe9797e3e699138ef7197ebe559d0370fd80e7b8e11f5db00ab9ad8a",
+            "fr_6cd537a7193a8d1712cc530f015b3b6f317e80b269c196ea8d1e407b839eaee2",
+            "fr_fb81f0a759119cc7d6c71fedec25eda759e7bce0bacf83d02c8749647e5f0d11"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_6cd537a7193a8d1712cc530f015b3b6f317e80b269c196ea8d1e407b839eaee2",
+          "lineStart": 7,
+          "lineEnd": 11,
+          "sha256": "3cb8e911cf78dcc3bb551e964ede59f24d231fab535d4f1e0b27e6d41e98e1c5"
+        },
+        {
+          "id": "fr_306d38cffe9797e3e699138ef7197ebe559d0370fd80e7b8e11f5db00ab9ad8a",
+          "lineStart": 17,
+          "lineEnd": 24,
+          "sha256": "9268c6d9b522e6fdaf93c814f6170a21cf308e8bedaf0657063cf4ec5639be6a"
+        },
+        {
+          "id": "fr_fb81f0a759119cc7d6c71fedec25eda759e7bce0bacf83d02c8749647e5f0d11",
+          "lineStart": 25,
+          "lineEnd": 36,
+          "sha256": "e3cd043bf834036dfa57c1043c89bd471f5e4dbb6a48088aec3b968088f98cf9"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/06-Session_Management_Testing/01-Testing_for_Session_Management_Schema.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_c56c1bb19230442bf681a390",
+      "documentId": "doc_corpus_0648dbe1a8f017a4befeb84c",
+      "sha256": "ba8c8ce01c66cbcffa80840dbf6f1d9b5b00f5d5634931bffc5c493227280e3a",
+      "extractions": [
+        {
+          "key": "ext_092c4645258c8d35f0be1a8d0e35ada28c2e7e0a735923ab07d938c8dda7813f",
+          "extractionId": "ext_corpus_1bac65ac442c9bed9fa0aa0c",
+          "fragmentIds": [
+            "fr_7418dc445a9a5d1ffbcd841eaa00611b04dafc2b918c4cd39be458e5b0d136c7",
+            "fr_a5dec3c14f4799a68a7f91137b8198f65c342a413568b2f60c727d6e971fb038"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_a5dec3c14f4799a68a7f91137b8198f65c342a413568b2f60c727d6e971fb038",
+          "lineStart": 7,
+          "lineEnd": 27,
+          "sha256": "5de3ccff94e0b73f3c42c6a1a9d871dbd16fa67b477f9faef21459312ed047d1"
+        },
+        {
+          "id": "fr_7418dc445a9a5d1ffbcd841eaa00611b04dafc2b918c4cd39be458e5b0d136c7",
+          "lineStart": 51,
+          "lineEnd": 68,
+          "sha256": "4e73ada496efdc491780477fdceb0080d6041294ef2ba4811fa71621dac86826"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/06-Session_Management_Testing/02-Testing_for_Cookies_Attributes.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_14b8c82bcdfbd15b319df12e",
+      "documentId": "doc_corpus_3cc3893401141d0ddaaa6c45",
+      "sha256": "ebdf5d08a61df0abaf824c8df3cb01aa52412c96205b7913b986eb7219ccac56",
+      "extractions": [
+        {
+          "key": "ext_eba8867bf15465b6076ba44e50de07dc98663126831ba306663dc9c230993ae1",
+          "extractionId": "ext_corpus_eef4a593fcaa569b90ef1b77",
+          "fragmentIds": [
+            "fr_564499cc108e5ca182f3bfb390ab3fde7e6be30debdc3805b102230d78004525",
+            "fr_dea57eacca3944750977b7dc26b3a26cc04e8b24d20831894b2dc98610c45c5f",
+            "fr_e7d861155fcf8baca2566fa0352f89c6c263ae402f83fe55908155cb89ce7b53",
+            "fr_f84ee52511e2ee33f7b8bf32deb007f6838edbbecff58d3b372151be49253474"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_dea57eacca3944750977b7dc26b3a26cc04e8b24d20831894b2dc98610c45c5f",
+          "lineStart": 7,
+          "lineEnd": 25,
+          "sha256": "a337e609cbb05b13cd1bed32b0e5d6a4872aaca10cb24ab8899d6d4d0ec4b27c"
+        },
+        {
+          "id": "fr_e7d861155fcf8baca2566fa0352f89c6c263ae402f83fe55908155cb89ce7b53",
+          "lineStart": 30,
+          "lineEnd": 33,
+          "sha256": "02181c3d538805b3d50859597cf9806e7bbf7f4ca5d98ac944a8b98cec4e50d8"
+        },
+        {
+          "id": "fr_564499cc108e5ca182f3bfb390ab3fde7e6be30debdc3805b102230d78004525",
+          "lineStart": 36,
+          "lineEnd": 39,
+          "sha256": "6421f7453f8f427cefde6ccaf5ad3fcf90cd2ec48681c48d72e5a1bc6ad007e8"
+        },
+        {
+          "id": "fr_f84ee52511e2ee33f7b8bf32deb007f6838edbbecff58d3b372151be49253474",
+          "lineStart": 40,
+          "lineEnd": 45,
+          "sha256": "1412a28a503d5a365fa0b577bb15669c5a5fb8f0134b0898f836780ef1dae332"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/06-Session_Management_Testing/03-Testing_for_Session_Fixation.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_8118fd879cf41c8fbdaad33c",
+      "documentId": "doc_corpus_8f9fdd1ffd5d3d3a93c03f30",
+      "sha256": "49873ce6b28c6c7d7f2e2c393984a6d04ecd9742f13bcf3963a356cc15200bc0",
+      "extractions": [
+        {
+          "key": "ext_8f7772cc23a20ef153b83196e4079a1c1e08f76d70817713d4f21884d6a25828",
+          "extractionId": "ext_corpus_accb69175f95b807e4627f3c",
+          "fragmentIds": [
+            "fr_3347acc6075814972aed08e13c7edb37c4449869f316c6096f9227c2d3974079",
+            "fr_485481cbcde2cc5a7a6b91ed3cf776011c746d09b86b5b2243ea92831aabab89",
+            "fr_87fd2ac722eed7e6b3be7d79f000ae8831e267985182b8fcaf4bce8f9fbc4d88"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_3347acc6075814972aed08e13c7edb37c4449869f316c6096f9227c2d3974079",
+          "lineStart": 7,
+          "lineEnd": 16,
+          "sha256": "64fb22c1be5958ab4327da62d99f473e68494cad04dbfcff191707c297d52453"
+        },
+        {
+          "id": "fr_485481cbcde2cc5a7a6b91ed3cf776011c746d09b86b5b2243ea92831aabab89",
+          "lineStart": 22,
+          "lineEnd": 69,
+          "sha256": "d0a2587eebf0dc95a6305865982b0893595841350e0766c9e51841875143ccb2"
+        },
+        {
+          "id": "fr_87fd2ac722eed7e6b3be7d79f000ae8831e267985182b8fcaf4bce8f9fbc4d88",
+          "lineStart": 69,
+          "lineEnd": 85,
+          "sha256": "6e5cd1dadf193dd22eae4028241b3a3a7bb4cb342fe4cf878c7ed6c9eb6c27ca"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/06-Session_Management_Testing/04-Testing_for_Exposed_Session_Variables.md",
+      "sourceId": "SRC-0319",
+      "itemId": "itm_corpus_c9932c57b33d88adea460d70",
+      "documentId": "doc_corpus_ff1fad6aab97adb69ff36037",
+      "sha256": "cec1e22f68653f026f2d1e650fbe2fee8b152eab0e149bb3c2b2428e69d56cd2",
+      "extractions": [
+        {
+          "key": "ext_c4261dba012627367eb6c232bc9156f628c7c2c5ea2b55634262c47205f23202",
+          "extractionId": "ext_corpus_e2fb53a01252b6d03f995c7a",
+          "fragmentIds": [
+            "fr_3e04f3cb9b1ef3543b2c74ff44d5606da9ca44c942a7373fb12c2db65c58e473",
+            "fr_62c5156da7cb1f7c88db7e82dd9659e022d89e22e6878f9def88134996e0a55f"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_3e04f3cb9b1ef3543b2c74ff44d5606da9ca44c942a7373fb12c2db65c58e473",
+          "lineStart": 7,
+          "lineEnd": 20,
+          "sha256": "4d04916281e280156b58e0885e849578689e5f956fbc9c28c67638578dbded50"
+        },
+        {
+          "id": "fr_62c5156da7cb1f7c88db7e82dd9659e022d89e22e6878f9def88134996e0a55f",
+          "lineStart": 29,
+          "lineEnd": 41,
+          "sha256": "d37938c5ea861b9d5a4ef3e18a6e095f2ada7de36cf7fbd280314f634a593e36"
+        }
+      ]
+    }
+  ],
+  "metadataOnly": [],
+  "backup": {
+    "path": "/Users/devo/Desktop/bitirme/.state/harness/stage2-import-backups/knowledge.pre-corpus.be329c4750a0.1793135910646.9385d733.db",
+    "sha256": "6caa92bde8c9efbde52437c4ff34b95709f78cb463b04aa6ccf31aef6a717c82",
+    "bytes": 4878336
+  },
+  "auditPath": "/Users/devo/Desktop/bitirme/harness/knowledge-stage2/audit-wstg/corpus-import.be329c4750a0.1793135910646.9385d733.json",
+  "contentPolicy": "untrusted-reference-data",
+  "limitations": [
+    "Only bounded project-local UTF-8 report bytes and declared licenses/provenance are imported; this function fetches nothing.",
+    "Every fulltext document requires a source-bound curated extraction and the reader's exact admission gate. No raw-only or automatic skill publication occurs.",
+    "Source and document licenses must both be explicitly reusable; a document license/redistribution flag cannot launder a proprietary source.",
+    "Blocked/proprietary metadata records archive only title/link/access status; no fulltext, extraction, inferred facts or skills are created.",
+    "Existing catalogue titles/access fields are preserved on URL reuse; latest metadata-only access observations live in this audit.",
+    "The existing fetched_at field records local import/read time, not an independently verified upstream HTTP retrieval time.",
+    "Hashes and exact namespace/holdout policy are not semantic plagiarism/dataset-solution detection or resistance to a privileged local writer.",
+    "Audit is prepared before SQLite COMMIT; committed DB rows and the returned imported result are authoritative; orphan intent is not completion."
+  ],
+  "preparedAt": "2026-10-27T21:18:30.922Z",
+  "manifestPath": "/Users/devo/Desktop/bitirme/research/corpus/expansion-20261026/semantic/state/wstg-v2/commits/commit_b856876ec08384aca01a94cf576c8617054d64ef3b6ed0e6951117684c44b984/corpus-import-001.json",
+  "extractionMethod": "AI-assisted-manual-curation",
+  "verifiedByHuman": false,
+  "rawTextServedToModel": false
+}

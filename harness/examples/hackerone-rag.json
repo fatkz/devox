@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "programId": "real-report-knowledge-example",
+  "profile": "rag",
+  "objective": "Assess the declared authorization boundary using executed target observations; retrieve a relevant local public HackerOne reference only when an observed uncertainty warrants it.",
+  "targets": [
+    {
+      "id": "owned-api",
+      "origin": "http://127.0.0.1:8080",
+      "pathPrefixes": [
+        "/whoami",
+        "/objects"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "allowLocal": true
+    }
+  ],
+  "actors": [
+    {
+      "id": "owner",
+      "userId": "owned-owner",
+      "tenantId": "tenant-a",
+      "role": "member",
+      "tokenEnv": "HARNESS_ACTOR_OWNER",
+      "identityPath": "/whoami",
+      "identityFields": {
+        "userId": "/id",
+        "tenantId": "/tenant",
+        "role": "/role"
+      }
+    },
+    {
+      "id": "other",
+      "userId": "owned-other",
+      "tenantId": "tenant-b",
+      "role": "member",
+      "tokenEnv": "HARNESS_ACTOR_OTHER",
+      "identityPath": "/whoami",
+      "identityFields": {
+        "userId": "/id",
+        "tenantId": "/tenant",
+        "role": "/role"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "owned-object-boundary",
+      "vulnClass": "IDOR/BOLA",
+      "invariant": "Only the authorized owner can read this operator-owned private object",
+      "matchPath": "/objects/a",
+      "positive": [
+        {
+          "name": "owner-baseline",
+          "request": {
+            "target": "owned-api",
+            "actor": "owner",
+            "path": "/objects/a",
+            "method": "GET"
+          },
+          "expectStatus": [
+            200
+          ],
+          "expect": {
+            "/owner_id": "owned-owner",
+            "/secret": "operator-defined-private-marker"
+          }
+        }
+      ],
+      "probe": {
+        "target": "owned-api",
+        "actor": "other",
+        "path": "/objects/a",
+        "method": "GET"
+      },
+      "witness": {
+        "pointer": "/secret",
+        "equals": "operator-defined-private-marker"
+      },
+      "negative": [
+        {
+          "target": "owned-api",
+          "actor": "anonymous",
+          "path": "/objects/a",
+          "method": "GET"
+        }
+      ]
+    }
+  ],
+  "rate": {
+    "globalRps": 2,
+    "perHostRps": 1
+  },
+  "maxRequests": 40,
+  "timeoutSeconds": 10,
+  "engagement": {
+    "schemaVersion": 1,
+    "id": "owned-api-blackbox",
+    "revision": "1",
+    "attackPackIds": [
+      "bola",
+      "bfla",
+      "bopla",
+      "authentication",
+      "session",
+      "graphql-authorization",
+      "xss",
+      "path-traversal"
+    ],
+    "technologyHints": [
+      "rest",
+      "json"
+    ],
+    "maxUnits": 64,
+    "evidence": {
+      "schemaVersion": 1,
+      "mode": "required-after-functional-observation",
+      "knowledgeLimit": 2,
+      "hackeroneLimit": 2,
+      "maxRouteBytes": 8192
+    }
+  },
+  "model": {
+    "id": "operator-selected-model",
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "apiKeyEnv": "HARNESS_MODEL_LOCAL",
+    "maxRequests": 8,
+    "maxOutputTokens": 1024,
+    "maxTotalTokens": 100000,
+    "timeoutSeconds": 60
+  },
+  "knowledgeDb": "deliverables/vuln_knowledge_base.db",
+  "skillIds": [],
+  "skillVerification": "reviewed",
+  "hackerone": {
+    "directory": "research/corpus/hackerone",
+    "reportIds": "all-local",
+    "bodyAccess": "private-reference",
+    "exclusive": true,
+    "maxSearchCalls": 2,
+    "maxReadCalls": 2,
+    "maxContextBytes": 8192
+  }
+}

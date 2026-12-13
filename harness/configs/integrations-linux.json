@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "workspace": "harness/workspaces/default",
+  "node": "/usr/local/bin/node",
+  "typescript": true,
+  "mcp": [
+    {
+      "name": "files",
+      "package": {
+        "name": "@modelcontextprotocol/server-filesystem",
+        "version": "2.0.1",
+        "bin": "mcp-server-filesystem"
+      },
+      "args": ["$WORKSPACE"],
+      "timeoutMs": 30000
+    }
+  ]
+}

@@ -1,0 +1,1143 @@
+{
+  "schemaVersion": 1,
+  "kind": "corpus-import-intent",
+  "status": "imported",
+  "manifestId": "ghsa_stage2_batch_0243",
+  "manifestDigest": "847d302272fb51f1e76e2f1adbcccfec5d4ade67edf89555d60fec4327685ee1",
+  "database": "/Users/devo/Desktop/bitirme/harness/knowledge-stage2/vuln_knowledge_base_stage2.db",
+  "dryRun": false,
+  "modelOrNetworkCalls": 0,
+  "skillsPublished": 0,
+  "humanVerificationAsserted": false,
+  "counts": {
+    "itemsInserted": 32,
+    "itemsReused": 0,
+    "documentsInserted": 32,
+    "documentsReused": 0,
+    "extractionsInserted": 32,
+    "extractionsReused": 0,
+    "metadataOnly": 0
+  },
+  "documents": [
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/01/GHSA-jcxc-rh6w-wf49/GHSA-jcxc-rh6w-wf49.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_debd7395e5bf51ff5a220a6a",
+      "documentId": "doc_corpus_1460192cdc149c7dbbd58f6e",
+      "sha256": "b8d0b785d9ebbfd98003a77101fda2388453b1d2e52e15a22bf615feaf616c64",
+      "extractions": [
+        {
+          "key": "ext_bf615cc396df649dcac82ba038eaa9f617f893c2f54b863117024d6751f43def",
+          "extractionId": "ext_corpus_9142e0fdcc3e404f2c77c022",
+          "fragmentIds": [
+            "fr_1574697bc85877b3509c5715e74b6e7630d3b5cfa0417635cc8b3c546414ba7c",
+            "fr_aff8b8a6fe86510e39e9702f4a44028be110b60272aa4d9ecfaabd1b14318fc4",
+            "fr_eff51f82d1b43798934d219540129193c7c4b63e8294fc75537c1a79609ccc22"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_1574697bc85877b3509c5715e74b6e7630d3b5cfa0417635cc8b3c546414ba7c",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "2d0ddb61e2bd5bed8102deaefc1c2f1794b77ca19b6059e9cd248c21b19d1484"
+        },
+        {
+          "id": "fr_eff51f82d1b43798934d219540129193c7c4b63e8294fc75537c1a79609ccc22",
+          "lineStart": 17,
+          "lineEnd": 50,
+          "sha256": "e3fac1d7fe3d179a9b593cfec48226a8e035761f90e7ce4a187f9b79bf7f8e51"
+        },
+        {
+          "id": "fr_aff8b8a6fe86510e39e9702f4a44028be110b60272aa4d9ecfaabd1b14318fc4",
+          "lineStart": 83,
+          "lineEnd": 89,
+          "sha256": "28a2c4e6113f99d1051e66ae9d640b80ff8737cba4b778b9b3944cf10c9c3afc"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/01/GHSA-jgm9-xpfj-4fq6/GHSA-jgm9-xpfj-4fq6.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_3b0baf967d6f21a39d4bd427",
+      "documentId": "doc_corpus_5609444a34816bbd1085a861",
+      "sha256": "a708ddb2500a5ce19a5675c83b7516869df33c457943299f6e9e4a8d896deb4f",
+      "extractions": [
+        {
+          "key": "ext_db647caa7fad3381ed07149264b42a0da6535026dd633d828573b7506ab5ec1f",
+          "extractionId": "ext_corpus_a9b916bef5d17d84d7582ada",
+          "fragmentIds": [
+            "fr_044db71568bb88654a56f64edc488b21b8c1a5ceafffa792cd43f09edca7eb0f",
+            "fr_793d155be19e77f30bc342fcd0f1adbb55d7b2a07c4971521172f76cdb6ceeb0",
+            "fr_d421abf016dde249a89fbe976d3425019a21bd8bc96c86c27ad75addd2dfbe67"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_044db71568bb88654a56f64edc488b21b8c1a5ceafffa792cd43f09edca7eb0f",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "3eaac273f93b43398c5d109170cdce8e42cfdf0fbc0ca6547a0c9d1f0cd8c8eb"
+        },
+        {
+          "id": "fr_793d155be19e77f30bc342fcd0f1adbb55d7b2a07c4971521172f76cdb6ceeb0",
+          "lineStart": 21,
+          "lineEnd": 41,
+          "sha256": "a474b5885c2e8dae89484a104d687190f66b416959cf5bc198ba604a57f4f11b"
+        },
+        {
+          "id": "fr_d421abf016dde249a89fbe976d3425019a21bd8bc96c86c27ad75addd2dfbe67",
+          "lineStart": 64,
+          "lineEnd": 70,
+          "sha256": "682b66b2903febf4d386d7c54a646ee9fed0882742730af3a37589ec4bc7ab59"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/01/GHSA-jh5g-9m4v-9vv9/GHSA-jh5g-9m4v-9vv9.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_6d43fbe3f0d72743e7a7daa2",
+      "documentId": "doc_corpus_0e551614d018dcc29a187891",
+      "sha256": "283dd6f52b284d8ca930cfa80e61c9306dea6562a3d54e73000beb3ba03543a5",
+      "extractions": [
+        {
+          "key": "ext_da6059649bdd9cc189ae68ed6ac152e5cd74d67016478cbbda54e7229ec15d3f",
+          "extractionId": "ext_corpus_26fa507979c928359f46d252",
+          "fragmentIds": [
+            "fr_0f39aeca93b30ae09af1e6a617979cba943ef145833b229b10a8e338ec9194ea",
+            "fr_11815368a4e16c1896bcd8eedb305c6dc96ee197e952cd9420d0502af997b7a4",
+            "fr_132463ef5b019cc0d051473e537679f03533caba8dd667c1cc6cb57c82307b79"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_132463ef5b019cc0d051473e537679f03533caba8dd667c1cc6cb57c82307b79",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "1553f46d50e96e9839adb8e04cc5294c49387d657217271f9c0a6c6e1198acd3"
+        },
+        {
+          "id": "fr_11815368a4e16c1896bcd8eedb305c6dc96ee197e952cd9420d0502af997b7a4",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "50f93fd0122f1824fc46ce6ebbd41c2e555fe48c32ba1c1c711f7f3e78f3bd0e"
+        },
+        {
+          "id": "fr_0f39aeca93b30ae09af1e6a617979cba943ef145833b229b10a8e338ec9194ea",
+          "lineStart": 72,
+          "lineEnd": 78,
+          "sha256": "881337eaec9e8194dc5056f914ba4ef0c58f898f3d4cbc27ebd3aca9ac400ae9"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/01/GHSA-jh82-c5jw-pxpc/GHSA-jh82-c5jw-pxpc.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_fd59e4f2af7205b6936ca1cc",
+      "documentId": "doc_corpus_7b9839e72caaf13c62fbb2d4",
+      "sha256": "e5b8b602059875ba8d594a59f53588003440c5d62fdbacd93b2f20c91389b2f6",
+      "extractions": [
+        {
+          "key": "ext_40d5c9aa2a576681fb6681131c6d7c52e256f4422a5916ea44cba0fc81b663d6",
+          "extractionId": "ext_corpus_c9b6956fa0b7c67b7e588f2e",
+          "fragmentIds": [
+            "fr_1c18f6dce6f941da0816bda4819e8c80a400659dd5ddab27760879cb3889c0aa",
+            "fr_402b717463e28d2dce5ee1281b10d56be9717c98c79d3f080f43cf958527afb3",
+            "fr_dbb71061d9fd47e26df38a0ff825399f30c24ae979affa16a7ebd8fb16da0618"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_402b717463e28d2dce5ee1281b10d56be9717c98c79d3f080f43cf958527afb3",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "a9b2759907f8f11fd55e286c707806c8f81447556eefe58bbb01a00214cc84dc"
+        },
+        {
+          "id": "fr_1c18f6dce6f941da0816bda4819e8c80a400659dd5ddab27760879cb3889c0aa",
+          "lineStart": 21,
+          "lineEnd": 41,
+          "sha256": "b45273c7643d6973fc946c2ba4958efa084360ce5036c021fe927da386575a41"
+        },
+        {
+          "id": "fr_dbb71061d9fd47e26df38a0ff825399f30c24ae979affa16a7ebd8fb16da0618",
+          "lineStart": 64,
+          "lineEnd": 70,
+          "sha256": "d7ec7caef86a9c2ccee21871ad38ac0aa7a9914ee5a197a9634c3f8264d7564d"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/01/GHSA-jpxj-vgq5-prjc/GHSA-jpxj-vgq5-prjc.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_dd053e2d1c31069fe37f8544",
+      "documentId": "doc_corpus_cb76ae22f137bf38aca26da2",
+      "sha256": "2a6f0a02c460174c69eef4960e2451293c20b020ad68c78751ac52e02e3c7bb1",
+      "extractions": [
+        {
+          "key": "ext_36d53618e9734fc2a75215b46eb887e72c67465f645ba1639dc1a2683ed2c5c9",
+          "extractionId": "ext_corpus_09a5da038f94f4c018b07e9a",
+          "fragmentIds": [
+            "fr_4957af6a9fbebfbc28de15d6374445f0ab629a09c8e2e126cb63a833c66e9274",
+            "fr_a7bc16122dbe94479bf6603bce71886d68e2ecd642622c5d30bb47e760d094e3"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_a7bc16122dbe94479bf6603bce71886d68e2ecd642622c5d30bb47e760d094e3",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "17f5c18467bb2ba65c216bb22b4dc65c1d343f0db228077e2d3e383d6a9f0cff"
+        },
+        {
+          "id": "fr_4957af6a9fbebfbc28de15d6374445f0ab629a09c8e2e126cb63a833c66e9274",
+          "lineStart": 64,
+          "lineEnd": 70,
+          "sha256": "9390865a2f69684230df93331faf6898685d92d803849a845703e96d2587e07f"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/01/GHSA-jq4p-mq33-w375/GHSA-jq4p-mq33-w375.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_2fe6139499d1adc2a866ebd3",
+      "documentId": "doc_corpus_c97bc2d6e59be040b9e3abd2",
+      "sha256": "f6c0effcbbc546ab4ea7c839e177874799c23c86f2975fdea164ac5eb25a38f1",
+      "extractions": [
+        {
+          "key": "ext_06d40fb29711202f9cbb527833f4a845d7481aeaefd470298b36bba1c525e2cd",
+          "extractionId": "ext_corpus_c6a8521b5fee1c9f3f382bc6",
+          "fragmentIds": [
+            "fr_a4ebe7908603c7f55bac841e1f78fc9b3ec625e835c88627f76083f30dc07b4b",
+            "fr_cb1626842fd872ef167acb0b52a4b263a39a7df8062ab70979defbe9a212c8ae"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_cb1626842fd872ef167acb0b52a4b263a39a7df8062ab70979defbe9a212c8ae",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "df24a3a310165ca25303e4bf39fbdfebc01d04c89442a4873d0194cf8dbccab0"
+        },
+        {
+          "id": "fr_a4ebe7908603c7f55bac841e1f78fc9b3ec625e835c88627f76083f30dc07b4b",
+          "lineStart": 110,
+          "lineEnd": 116,
+          "sha256": "750c3edb2f980ef8b39588c6ffee5dee4e4b3a15b29f7a56715597d77b50dfb3"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2018/07/GHSA-5j2h-h5hg-3wf8/GHSA-5j2h-h5hg-3wf8.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_7064518ff3aea8fd72b49c8b",
+      "documentId": "doc_corpus_4729fcc7b654c1a640756673",
+      "sha256": "29e42db6cf4dae74070d54c64378bd89d987c292c27b511bfc31df5fb54730e4",
+      "extractions": [
+        {
+          "key": "ext_6ef8ec4c044bde7426fbc4ccd7b52ef3b899d9fa767bcd68e0d3f17a67f81083",
+          "extractionId": "ext_corpus_836625f81768f0737bd9f452",
+          "fragmentIds": [
+            "fr_93b4b59771105bee1b454f5a26d8cbcb40123743fd3b3a36c00585b243375932",
+            "fr_ebfcf39359104b6f8f83fd5420dc1e7aa33fb01362ceb9d1413b50a00c4e5743"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_93b4b59771105bee1b454f5a26d8cbcb40123743fd3b3a36c00585b243375932",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "359bbd3be48c7a10a0d0cf4cbc48462abdb0089cdff67186b865172ff796e40f"
+        },
+        {
+          "id": "fr_ebfcf39359104b6f8f83fd5420dc1e7aa33fb01362ceb9d1413b50a00c4e5743",
+          "lineStart": 163,
+          "lineEnd": 169,
+          "sha256": "26d9a206b3a3e0a0545589469d6e3f30a446a27488795fd8e1a0a43ec6831f26"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2018/07/GHSA-5jg5-w395-9684/GHSA-5jg5-w395-9684.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_d633737e891418de28a8abff",
+      "documentId": "doc_corpus_8f3633c15d2dc576296b1bfa",
+      "sha256": "a1096ab6f8b4b32f5696b921d6fe005a66c9222021a4d488d4bff6952448c141",
+      "extractions": [
+        {
+          "key": "ext_0d39259c1300c656bbfbfaafcf6abd86ae79498325fc81bae2d8008f8020efe3",
+          "extractionId": "ext_corpus_1b0d916e5a49340fb156c9ce",
+          "fragmentIds": [
+            "fr_1ec7bd27b509d8f8f4cac70c3a469f397bd2dafe1aec448965957ffde67efc3d",
+            "fr_5f74c12a9e5ece64c19e6297bcf50e5aec7002639f0f63b6f2072ed6319a1bf3",
+            "fr_c04a12cf0e7136c9327308c99bf08f043e7191095d22c62441b87423e34293bf"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_5f74c12a9e5ece64c19e6297bcf50e5aec7002639f0f63b6f2072ed6319a1bf3",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "b42981ba23787e9e10a0cf38269fef2859b2806459cadb643193734e7060d44e"
+        },
+        {
+          "id": "fr_c04a12cf0e7136c9327308c99bf08f043e7191095d22c62441b87423e34293bf",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "da88b7f0f83a6e2af37e6f0d903b6bcdd7ec2beeb95fc5daef6f9dbeead67950"
+        },
+        {
+          "id": "fr_1ec7bd27b509d8f8f4cac70c3a469f397bd2dafe1aec448965957ffde67efc3d",
+          "lineStart": 56,
+          "lineEnd": 62,
+          "sha256": "c8fab014a5f1ab0a356b2d0b1784855bd8773e8ef7fcafc7ca2bb477767606d3"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2018/07/GHSA-5w8q-x7hc-jhp6/GHSA-5w8q-x7hc-jhp6.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_8ace36c9ddb2739c56fd67ee",
+      "documentId": "doc_corpus_7f0c15d92a6c4c9dd40f2d5c",
+      "sha256": "a5a2c3285ca4cdf65e8a8f784ad91c02fa7bc624aa4badcd996b89081cf72bb7",
+      "extractions": [
+        {
+          "key": "ext_57f6f67b75185d6e063ea22d154d81dca556f0cc244bb84eeb969bea54338a97",
+          "extractionId": "ext_corpus_5a9a3c622bc6320f06008243",
+          "fragmentIds": [
+            "fr_af74f718794d8972e0a7f002885c0bbc4856878ac3fb413be3416f1da2be3e0e",
+            "fr_d1b5e48199827c8bbf1f98b2d0d14413a3a0310e2be164b24ca0d220725ba3ed",
+            "fr_f366b751ba71242b8920cc31ee3d38f07395b927f10e82f5414b5aab94c76c7e"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_af74f718794d8972e0a7f002885c0bbc4856878ac3fb413be3416f1da2be3e0e",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "e735dae9328f1467e67e7a40e2e297865f9de9442cda93b6469aa89df58cafe9"
+        },
+        {
+          "id": "fr_f366b751ba71242b8920cc31ee3d38f07395b927f10e82f5414b5aab94c76c7e",
+          "lineStart": 17,
+          "lineEnd": 40,
+          "sha256": "af66194f81de6d3faa56e40de643952a7b9541e3188c915ac43e8db7a0327e9e"
+        },
+        {
+          "id": "fr_d1b5e48199827c8bbf1f98b2d0d14413a3a0310e2be164b24ca0d220725ba3ed",
+          "lineStart": 63,
+          "lineEnd": 69,
+          "sha256": "7a4f25876ffdf62e3c02fb1cd30b3450720d2a8d244874b1a84c33c696dd766c"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2018/07/GHSA-5x5w-v4xq-p64r/GHSA-5x5w-v4xq-p64r.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_9aabc28e814f8425e2b46903",
+      "documentId": "doc_corpus_f2b65f4011401b2693a7e350",
+      "sha256": "96bdf72834e22230c99554a62e09c4871686d3f21ece1e75048f01900205bdc0",
+      "extractions": [
+        {
+          "key": "ext_33d6bbe0ffdd82f10b06904ef9965d3a2bac4eeae68aef5c56ab7502e56fc0f2",
+          "extractionId": "ext_corpus_d515da5e824a65a59be2d0c9",
+          "fragmentIds": [
+            "fr_3a4e414b2250c13537f4e2f17094be40f9ef997f98da9576e61c6246eec7ebca",
+            "fr_3eba7bf84b79cd6577b95be169a38986178545921f04578aeaca75432a421a25",
+            "fr_b8667101ae30162d949df7843c39b2bc4404d5c21700954fd3172af7d1fa1a1b"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_b8667101ae30162d949df7843c39b2bc4404d5c21700954fd3172af7d1fa1a1b",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "72787457f3f5303d68b2d155068a9180416892fe0ead2c1be33282f699640079"
+        },
+        {
+          "id": "fr_3eba7bf84b79cd6577b95be169a38986178545921f04578aeaca75432a421a25",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "2225b55f36d5e6f94a496827bd498c81e2045e4b311b373266878ba379063207"
+        },
+        {
+          "id": "fr_3a4e414b2250c13537f4e2f17094be40f9ef997f98da9576e61c6246eec7ebca",
+          "lineStart": 56,
+          "lineEnd": 62,
+          "sha256": "51aa7a6d8226f263d4e2e394f447bd624de5994ec1fa73803febac28ed8d1f5b"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2018/07/GHSA-62g9-6hw5-rwfp/GHSA-62g9-6hw5-rwfp.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_f935393ca9bbf08273740a2f",
+      "documentId": "doc_corpus_0a7840a55aea61b588d0be0c",
+      "sha256": "c26ff1afcfa656ec6594f4d579e5d681d1399d47aa779835d3209a14cc322fcb",
+      "extractions": [
+        {
+          "key": "ext_433423e76d0304a2e1d2db21776f076667271152934cf77ff83e96e1404bff86",
+          "extractionId": "ext_corpus_df22c125e1aea6247ebae902",
+          "fragmentIds": [
+            "fr_2710acfe52ba917bf4ef76f8f9522f9901558492dcf8b3de5ed7559c2e7b9406",
+            "fr_b1060d9f4ac12e471708b8c940db8801d16fc1da2d553b519c67c7ed37677133"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_b1060d9f4ac12e471708b8c940db8801d16fc1da2d553b519c67c7ed37677133",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "fb27399bb43630e03deec34ba7a87f5d78e970533d7be235324aff7fcb8c5b0c"
+        },
+        {
+          "id": "fr_2710acfe52ba917bf4ef76f8f9522f9901558492dcf8b3de5ed7559c2e7b9406",
+          "lineStart": 60,
+          "lineEnd": 66,
+          "sha256": "8f7412ab669be9b7b4d085bafa6156c189a52f094c0a9d0392d06cc4b0815e89"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/08/GHSA-cc99-whm5-mmq3/GHSA-cc99-whm5-mmq3.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_f9910d48bcb8f286353ba8ea",
+      "documentId": "doc_corpus_dfd8fb6c7c92843e1a7ef25a",
+      "sha256": "91360eb9f5baf6ac230352f74a910073f4027ea410e2d41c4efeeeae3452ff40",
+      "extractions": [
+        {
+          "key": "ext_def1f3d3a184e7f33904ae4e696d40631e03cec4fd8140873b656667bc7966e7",
+          "extractionId": "ext_corpus_8c8707d8bba75d0e9477db69",
+          "fragmentIds": [
+            "fr_40b8970ed8369b7565e3b1241fed53dbf6383960900ddab72877621bba7a4acc",
+            "fr_5ed62467b0bd9a6c9a4fd29a3fa877e2033a5e689216f231af6fbbdddf6b5d10",
+            "fr_884092a4605edbf2efb875af1f4ed7fdb23005f7dfca99833f3501cee4ba9dff"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_5ed62467b0bd9a6c9a4fd29a3fa877e2033a5e689216f231af6fbbdddf6b5d10",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "fc011223b80a7fff663a4c359c2c9005567e26e532351d94191e944392416c90"
+        },
+        {
+          "id": "fr_40b8970ed8369b7565e3b1241fed53dbf6383960900ddab72877621bba7a4acc",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "21138dd59d957c1ada45dd5db2f3920bf93078c26365daef194092b247246d2d"
+        },
+        {
+          "id": "fr_884092a4605edbf2efb875af1f4ed7fdb23005f7dfca99833f3501cee4ba9dff",
+          "lineStart": 84,
+          "lineEnd": 90,
+          "sha256": "02bb52811cbe1bd2a83521d6bba55e25abe0f2280bb51af25bc24aa7faa2d1ff"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/08/GHSA-cgfm-xwp7-2cvr/GHSA-cgfm-xwp7-2cvr.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_26e761a17985ab31cc82ac6e",
+      "documentId": "doc_corpus_97d4f3e5a420a73bf458427f",
+      "sha256": "f4a1e20c60572a605a0adda12c2957a1cb87b12529cbf4747071a5cde10bf2ea",
+      "extractions": [
+        {
+          "key": "ext_a6c05ce68e579b78fcac4966f22f0507e7bb5f372f009842154870833bd04f32",
+          "extractionId": "ext_corpus_a7c94b23d25879f697973d06",
+          "fragmentIds": [
+            "fr_a0c1a87aa3fc37c5c6ddf1203ba7e1b35747800bf0f9a0e24df6fa33b5fd3f33",
+            "fr_cfd9c2e29d7b1b8a6455e3c45439e00d02b1367258fbe460f5e2cc00026313ab"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_cfd9c2e29d7b1b8a6455e3c45439e00d02b1367258fbe460f5e2cc00026313ab",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "0aa80d643fdc2cde40e03090799c9c6f0dafbadf507f76bb083c5fa123763f8c"
+        },
+        {
+          "id": "fr_a0c1a87aa3fc37c5c6ddf1203ba7e1b35747800bf0f9a0e24df6fa33b5fd3f33",
+          "lineStart": 60,
+          "lineEnd": 66,
+          "sha256": "3140dc7a00861a68bfae89db211677c3c80a8628b7f57b90334e7628b7dd5569"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/08/GHSA-cm6r-892j-jv2g/GHSA-cm6r-892j-jv2g.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_7ea1a17425f53053e2fbd7cb",
+      "documentId": "doc_corpus_c7641a7d18d1167d840c1db6",
+      "sha256": "8a2573fc77c797d339740cf8dc964b175480040d4f16b9493b9e8b5472e35a4b",
+      "extractions": [
+        {
+          "key": "ext_d65b9a53af4894d0cd856c36d21f3d974854481a523b2c8716084f97c09b48a4",
+          "extractionId": "ext_corpus_ca22236b18992975f2739951",
+          "fragmentIds": [
+            "fr_279ef484873a614227ed256c2f8656a27b236ef86745f672a8daf935a134d220",
+            "fr_4d1e471b5b3de162e83ae3adfc85fc561e6f22211b0c3251b6ab25dcde1afd61"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_279ef484873a614227ed256c2f8656a27b236ef86745f672a8daf935a134d220",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "eedae79a4ab8511023b64649dd00ff064f2902e8da8ad40dae8b846fefb7af68"
+        },
+        {
+          "id": "fr_4d1e471b5b3de162e83ae3adfc85fc561e6f22211b0c3251b6ab25dcde1afd61",
+          "lineStart": 52,
+          "lineEnd": 58,
+          "sha256": "adeb71c9f134581c594b15683408c140b56eb4a5388060935585f4de86b4ee17"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/08/GHSA-cmxc-9ghj-jp87/GHSA-cmxc-9ghj-jp87.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_93ab06558ab4f0860906b25d",
+      "documentId": "doc_corpus_7d8dc9327240bb9319729034",
+      "sha256": "773c9f5094a21e02ffb930d4dcbb25811204245ab354d94bfc4a2e627370d2f8",
+      "extractions": [
+        {
+          "key": "ext_a88f82f0a0e70e053969e284eff2ac7cbeda11126c26b98eaa415f1f2e8cafb2",
+          "extractionId": "ext_corpus_2521330109a381be3e8e1dad",
+          "fragmentIds": [
+            "fr_9de1a24eb1b7d8db60c3a722d37737687799ac022e59d4f7774ff99f15b89c95",
+            "fr_cc5eccf5665870dd9b7f2858a4521d56c2cee26a044327535641ccb01f276e2c"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_9de1a24eb1b7d8db60c3a722d37737687799ac022e59d4f7774ff99f15b89c95",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "e3aa8987b803760cd0be058a99ce85dcd4d620e6a8e22e7babad7c124b63da8b"
+        },
+        {
+          "id": "fr_cc5eccf5665870dd9b7f2858a4521d56c2cee26a044327535641ccb01f276e2c",
+          "lineStart": 56,
+          "lineEnd": 62,
+          "sha256": "93b76a452f7c0c97753d955cca9a5d7a92e7945ef1c58ff7cf430c5e5903556a"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/05/GHSA-x55p-6526-xmmp/GHSA-x55p-6526-xmmp.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_5004f0f4c7b030768da243ce",
+      "documentId": "doc_corpus_404751544c079dcc4d95d5e6",
+      "sha256": "6e640de199c93bb2b57110fae1a2ba1b3ded0bae223c391b56ac7e0c02512346",
+      "extractions": [
+        {
+          "key": "ext_9f7d7939ebea855a843a1bfde7e687b0e3fb619161d1cf4b62e9be4e32651aed",
+          "extractionId": "ext_corpus_3e5300155cb82d7458dabe69",
+          "fragmentIds": [
+            "fr_2ebfc2bb9b0e65cd286ac30e623ff9b3a402c2d6252ef5d8a0f2c81b7d22fa1b",
+            "fr_4e8a1ffda919a4ce870dab769b195045ffa75705a2aa54e20df8445ccd9f3425"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_4e8a1ffda919a4ce870dab769b195045ffa75705a2aa54e20df8445ccd9f3425",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "b809aaf3dc737d65111d93e4c9edd656dc7d00c7fb8c2dc08f5380290eea1d91"
+        },
+        {
+          "id": "fr_2ebfc2bb9b0e65cd286ac30e623ff9b3a402c2d6252ef5d8a0f2c81b7d22fa1b",
+          "lineStart": 85,
+          "lineEnd": 91,
+          "sha256": "f7a0b414fa018fca17ac3d301087db274be69f28e903bc9c5419bb60b344dacc"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/05/GHSA-x58r-wxc3-7pqr/GHSA-x58r-wxc3-7pqr.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_5b5521311803f60b3775f733",
+      "documentId": "doc_corpus_1e17107ea4371c41babc03e2",
+      "sha256": "7aaf83a8b57eaf085ff36cc27535e046e1d6c328797b0b10180c90e4583681eb",
+      "extractions": [
+        {
+          "key": "ext_8f9add2693d081d06b4141240f3cf8eda9dbb7ef3cb9549498284e154cb02316",
+          "extractionId": "ext_corpus_3197934ccdcb06a28224af22",
+          "fragmentIds": [
+            "fr_8f8ebdf7a496efe6c83a34eb2f54720fdd67093e9c4c3c2255c8771a247d1743",
+            "fr_d304894e912bd0a9152b1d96ac48106dc9d090ae3a4b292551dead75ff954abf"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_8f8ebdf7a496efe6c83a34eb2f54720fdd67093e9c4c3c2255c8771a247d1743",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "fb0167362ac520ba82062f065c7d4cf1db7ded17f97465ee519a0f14e408bbcc"
+        },
+        {
+          "id": "fr_d304894e912bd0a9152b1d96ac48106dc9d090ae3a4b292551dead75ff954abf",
+          "lineStart": 126,
+          "lineEnd": 132,
+          "sha256": "53333db9bf255e82e251110c45f6a4fda62951d3830529f259e2ade055ec723c"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/05/GHSA-x5fc-pgpx-59j5/GHSA-x5fc-pgpx-59j5.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_9856a7ba0b84094db6b303ae",
+      "documentId": "doc_corpus_9bd064ea0a8d6da7e6b02f49",
+      "sha256": "5e68a9432c7ffd328c743d86b54137a458bc6fa788cfa126303acb296887f318",
+      "extractions": [
+        {
+          "key": "ext_6198b0cbe6d49c44b1f871c20427fedb637680737e6cb31f8a36b6c8390938a5",
+          "extractionId": "ext_corpus_5bc4f21ffbead2e7b3990e62",
+          "fragmentIds": [
+            "fr_992d83eb51aa4afab2d6721179ed7e914922cdc308d6a3ffb4165056f9fe1ea6",
+            "fr_e9d638e763a9578954704207e7b3da587f9de7dec13b6c93d687af14b93ae56d"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_992d83eb51aa4afab2d6721179ed7e914922cdc308d6a3ffb4165056f9fe1ea6",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "d4dd8209f508273487e9432a9696fb17a158688dd87f66ac88fc7a764904042c"
+        },
+        {
+          "id": "fr_e9d638e763a9578954704207e7b3da587f9de7dec13b6c93d687af14b93ae56d",
+          "lineStart": 12,
+          "lineEnd": 32,
+          "sha256": "78beb510a653478c65513920674502ae50199021933b472f0770a017e705f176"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/05/GHSA-x5fh-fvvr-892f/GHSA-x5fh-fvvr-892f.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_a885394ebe8f32b3cd643826",
+      "documentId": "doc_corpus_ef003da7731430343137b2aa",
+      "sha256": "0ebb2d66a663532acba309c0fa77ef80b4fedfc5b8a941786372dbea01952c44",
+      "extractions": [
+        {
+          "key": "ext_83f649b509c8c1924af00fba52b66ba42253daae291c8b5df560f74a24291d9b",
+          "extractionId": "ext_corpus_4cceaa279ffcf19c825f2fa2",
+          "fragmentIds": [
+            "fr_25f334a98d48d450f0a3c617b2a79cf199850554a6942910bd2ebbb26724a99e",
+            "fr_6f75e43d0461f2c92d86654e30230e612441997bb68211cdfc0028d75e3a7069"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_25f334a98d48d450f0a3c617b2a79cf199850554a6942910bd2ebbb26724a99e",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "45b8685175c750cd2c81fe809a3dabba03c636473faef1e60430fc23e1798352"
+        },
+        {
+          "id": "fr_6f75e43d0461f2c92d86654e30230e612441997bb68211cdfc0028d75e3a7069",
+          "lineStart": 60,
+          "lineEnd": 66,
+          "sha256": "c7f703f6abc56024a06146a791c498f11b1159c9ba778df6041c35b71b6af9b8"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/05/GHSA-x5g4-crxq-qxjx/GHSA-x5g4-crxq-qxjx.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_4f74a7242442e7a011872d45",
+      "documentId": "doc_corpus_6381dbb8aa5cfb83f496b454",
+      "sha256": "025c15255afdf9ddfbcdd127f7407e876bde36bc7c469fd7a3556b1f49184343",
+      "extractions": [
+        {
+          "key": "ext_7b593dd035acdbaf973ba3b41b51e9f15347aaf949e328a8f2f2047ae1158d27",
+          "extractionId": "ext_corpus_434964b3663e3d9ee1c6677f",
+          "fragmentIds": [
+            "fr_4a6e9a13ae9e19eb19c643131c710b7f98dd975db7da211cf8d91d87119895c2",
+            "fr_e97c2a963ad3914408d9dc4506855948b03690503f93cd9a534ab5a7edf2b18a"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_4a6e9a13ae9e19eb19c643131c710b7f98dd975db7da211cf8d91d87119895c2",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "be4f3b2d170a2e0887c10b505dd1ed2d249cff7c08e21b429bfb0cf0deb8fb10"
+        },
+        {
+          "id": "fr_e97c2a963ad3914408d9dc4506855948b03690503f93cd9a534ab5a7edf2b18a",
+          "lineStart": 102,
+          "lineEnd": 108,
+          "sha256": "32815aded49031660ffa4e33f7c9a8655df588ae826dc3ee94250736374c77e6"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2022/05/GHSA-x5hj-47vv-53p8/GHSA-x5hj-47vv-53p8.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_617301e44d8a3734c24c48d1",
+      "documentId": "doc_corpus_bec59c91fa2fe9892ff3348e",
+      "sha256": "e1c13b9e1e8c08bd6c47f32ef15fdfa8d03c3f05382422cd63641422445cfdea",
+      "extractions": [
+        {
+          "key": "ext_5818c925a38723459baf26874553c7f7f8f0278e152df7e380a0a86d508b2bbe",
+          "extractionId": "ext_corpus_1e2c62de70dab10e7887b05f",
+          "fragmentIds": [
+            "fr_91fa83fa9a86464dddea4d79a9e1f93f121784b686cb9290c5af7778cddf6f78",
+            "fr_f2df30c5b278e00570dbf82aa0908684bff2efdf127bf179a97a3099127c99b7"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_f2df30c5b278e00570dbf82aa0908684bff2efdf127bf179a97a3099127c99b7",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "830c74b06fa3923b63be4fc483ddde41a87d8bfd9f1fdbcfb3faf61cf9e8c56a"
+        },
+        {
+          "id": "fr_91fa83fa9a86464dddea4d79a9e1f93f121784b686cb9290c5af7778cddf6f78",
+          "lineStart": 157,
+          "lineEnd": 163,
+          "sha256": "00144afd209dcc1d510a373a0d1a78fa4c196cacf25cb97c4a7c6f398d02a2a1"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2019/09/GHSA-9mrq-cjgh-32g2/GHSA-9mrq-cjgh-32g2.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_ebdc693802b58c4bfa4dbef4",
+      "documentId": "doc_corpus_9235ac07aa84d0886083f47b",
+      "sha256": "21e5ce7379029f41212fcd6f1b00c438e7028ee7a6ac797054b4227f02c40d91",
+      "extractions": [
+        {
+          "key": "ext_30732102fd764075d960d4459e99aeeddff24271e8ec531d0f760fea329364d3",
+          "extractionId": "ext_corpus_39f68e9aecd0d58bb9a885d9",
+          "fragmentIds": [
+            "fr_0b39016aafc9be242a90672c06dc50d3bbbb3c48f70cc8068b3dd4f1f1ea3d64",
+            "fr_af9e4cc44e1a6271cf2abb06451e67a2a9a78ea96c52c7ba83df7ab9906df234",
+            "fr_dbf3288fe287e2b54038ab3032a7a0dea09e037ab86c65b2c1fb9e1d938110e9"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_0b39016aafc9be242a90672c06dc50d3bbbb3c48f70cc8068b3dd4f1f1ea3d64",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "0f237cac2d055aaa5227693c3e9f35d9e7b0a27894844e9e80410aaff5395b5b"
+        },
+        {
+          "id": "fr_dbf3288fe287e2b54038ab3032a7a0dea09e037ab86c65b2c1fb9e1d938110e9",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "df9f3ad8902348c7792005ad5bfe641960661e530434b98864f4f2911abc1e52"
+        },
+        {
+          "id": "fr_af9e4cc44e1a6271cf2abb06451e67a2a9a78ea96c52c7ba83df7ab9906df234",
+          "lineStart": 56,
+          "lineEnd": 63,
+          "sha256": "1c917236217491c98014bf6cfdba262629420ccab3d211e3d58caa32c21530c7"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2019/09/GHSA-cgjv-rghq-qhgp/GHSA-cgjv-rghq-qhgp.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_2938b851a71b3c5d43a43031",
+      "documentId": "doc_corpus_2f7d5a6e6ef7580fb6b0858e",
+      "sha256": "72f8ab724b5d0b09fe863d5fec82322bc8a5e0d0bfee2ac6289657afc206a6fc",
+      "extractions": [
+        {
+          "key": "ext_8b129c041678951c15281837cf5bdd40f0651a05ddd95558573d4ad587f58b64",
+          "extractionId": "ext_corpus_62229ee2964ab621a11bc5dd",
+          "fragmentIds": [
+            "fr_8d1ef25634d89dd362c5bcda598ec807d85725f1e35effc833a506ddb21b680a",
+            "fr_b1dc8a2effb39d094231dc3256aecb1bb8d7e6ddd4b6d370f1377bf059065898",
+            "fr_d83137203a4f5a8dea7c32b3b1bbe81727c34e9ef01462dbf753448560826225"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_b1dc8a2effb39d094231dc3256aecb1bb8d7e6ddd4b6d370f1377bf059065898",
+          "lineStart": 8,
+          "lineEnd": 8,
+          "sha256": "0b3b4dc7c594d33d1f4afe3aaa723176dffe30d765fe63d41b96fa2775d1530c"
+        },
+        {
+          "id": "fr_d83137203a4f5a8dea7c32b3b1bbe81727c34e9ef01462dbf753448560826225",
+          "lineStart": 15,
+          "lineEnd": 35,
+          "sha256": "4683263b6d73177822946a7900308a84c9c3f5f7fc596fa62ee2c0a899e6197a"
+        },
+        {
+          "id": "fr_8d1ef25634d89dd362c5bcda598ec807d85725f1e35effc833a506ddb21b680a",
+          "lineStart": 50,
+          "lineEnd": 56,
+          "sha256": "5be040a1517de9d8a1c740f9fef3a2febdb1910f826e75f2191829d2a011daee"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2019/09/GHSA-cxw4-9qv9-vx5h/GHSA-cxw4-9qv9-vx5h.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_7d3226a94a040f051dd10b9b",
+      "documentId": "doc_corpus_fca9be645b62e0696954b106",
+      "sha256": "15dea553336a8b917b7b418226ba9dabf14b7529c68eab701e8f3f08d5f4d9ce",
+      "extractions": [
+        {
+          "key": "ext_114d2794326f6c9bf835d2282557ad1d9bd790f4bcc85aee484273a5e23ab706",
+          "extractionId": "ext_corpus_2ce4458682554c48dce4d6a4",
+          "fragmentIds": [
+            "fr_443f1a7a1b188378b6d1337ee760c24a365214cf0e9d546148e656cea438161e",
+            "fr_afbed126ab04c4700499df4f4530ecf85d0f03669762fccceb1223c991f8246c"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_443f1a7a1b188378b6d1337ee760c24a365214cf0e9d546148e656cea438161e",
+          "lineStart": 8,
+          "lineEnd": 8,
+          "sha256": "148886ed3fee8a589c3e85b232822f4a6ff73d615cc2eb3acea4d356418482a2"
+        },
+        {
+          "id": "fr_afbed126ab04c4700499df4f4530ecf85d0f03669762fccceb1223c991f8246c",
+          "lineStart": 10,
+          "lineEnd": 30,
+          "sha256": "bb1cecaf9fdfc8d21f9d7e43880c86093861c8aba96a24710bb80df1cd063228"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2019/09/GHSA-fcjw-8rhj-gwwc/GHSA-fcjw-8rhj-gwwc.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_082c5be98d17124f58de9584",
+      "documentId": "doc_corpus_3f00ae5b0d45b108067b881c",
+      "sha256": "2a45a73c0742951bce9125ec2ddfa7926c768cbc473b59230ec7b099df211fba",
+      "extractions": [
+        {
+          "key": "ext_b58ff1b332a647f3260fc2b4e4f1fd42e4d1ac45ce4d973c379627258702b879",
+          "extractionId": "ext_corpus_1f291cf2a67e6bc179dcb9ed",
+          "fragmentIds": [
+            "fr_31e5206516d243cf3a14e7d6cae0ba480ce92d3e214eaeffafafab7c5648ad36",
+            "fr_be2651d2020a3d622b51751bfb97b7c824152a8e882a13887eeb248b8d2c0666",
+            "fr_e0d3e86d521958109be8a0babc69887dbf66c39f951c0f87471e6d54d96ad0d8"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_be2651d2020a3d622b51751bfb97b7c824152a8e882a13887eeb248b8d2c0666",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "fa698677e0660762f83bec860b90b26d428029a01c2d2741c6e014298bd67878"
+        },
+        {
+          "id": "fr_e0d3e86d521958109be8a0babc69887dbf66c39f951c0f87471e6d54d96ad0d8",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "a0a2f8f430f9dc113944b9449e482441beb96eb94bcf99a41b5ac6d90e0c74d4"
+        },
+        {
+          "id": "fr_31e5206516d243cf3a14e7d6cae0ba480ce92d3e214eaeffafafab7c5648ad36",
+          "lineStart": 64,
+          "lineEnd": 70,
+          "sha256": "ecda7d3f14e1388ee5818a315cf73c34d82ab75750bd7439d0abb66b8939f841"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2019/09/GHSA-fgmr-vx7c-5wj6/GHSA-fgmr-vx7c-5wj6.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_c4fe4d7347ba15a787b62b4c",
+      "documentId": "doc_corpus_05cea44fb644f319b430750b",
+      "sha256": "501d6c1fac7fdc1c00e988de41134e1cc1b1b3d01e195ad7e9deace8652b3fea",
+      "extractions": [
+        {
+          "key": "ext_f25ee7f589950cb0a2d8e3d402cb982034c090d41d310b89be79d814c7b6015e",
+          "extractionId": "ext_corpus_4374734aeaff5f8d3488cecd",
+          "fragmentIds": [
+            "fr_0a3ec967b754d25c58d3ff14e06a7a9bb3be0f29aede405070e3727ef6361911",
+            "fr_b08d5cd04f34ecd26411d22d0fcbcb218bed5c8ff55abda32b678b9969503f9c",
+            "fr_beb774b6e8b390a717f3bda5d430bb8c58775d0511d170ba541714daa34428ab"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_0a3ec967b754d25c58d3ff14e06a7a9bb3be0f29aede405070e3727ef6361911",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "625d1968163dd09f5666259af4dbdcdfda76e2f6ed10c890bccc2e336b27de40"
+        },
+        {
+          "id": "fr_b08d5cd04f34ecd26411d22d0fcbcb218bed5c8ff55abda32b678b9969503f9c",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "e0072956d73e14ae6bbdba737e2e18de33faf6a07751aa16bb3ae40997391bd9"
+        },
+        {
+          "id": "fr_beb774b6e8b390a717f3bda5d430bb8c58775d0511d170ba541714daa34428ab",
+          "lineStart": 64,
+          "lineEnd": 71,
+          "sha256": "8a81a0426b29fceccbde281e9723ecccb9aec29e10bb7259e8de15b9124b85ad"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2019/09/GHSA-g5m7-57ph-j6p8/GHSA-g5m7-57ph-j6p8.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_0f480bb0cdfcee5f43cbf09b",
+      "documentId": "doc_corpus_78b960b66e45475c872d6c24",
+      "sha256": "3b57fdcf837d3265ce82cd6abb716091de001b2785c30c4b8d6478fbca6afff5",
+      "extractions": [
+        {
+          "key": "ext_a0ba00be354acb77f21299d739b709515c6f5621ea75528b6c6e8fb4b19236ab",
+          "extractionId": "ext_corpus_31a83f075caf8904b53c5520",
+          "fragmentIds": [
+            "fr_34d07e1ce5d290ee063b5d9d72c85f389ff4e2f67de3de6e18591e26f8349926",
+            "fr_e8bf160deeb4d3576a3dd9495cb3bd076139bf52a6c2bc8da5159b7ae8a3f8d3",
+            "fr_f040aef0c811d26a1a75b534be0027f43c0eb4388567444a858f7069cf55632c"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_34d07e1ce5d290ee063b5d9d72c85f389ff4e2f67de3de6e18591e26f8349926",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "054d8ed1dd813a554cd7c23f5772805e17e9cd7121c84eb29a558514eb7726f4"
+        },
+        {
+          "id": "fr_f040aef0c811d26a1a75b534be0027f43c0eb4388567444a858f7069cf55632c",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "245a5cdfcbaf7230919134fbe2a406beef6de0ab155eca76c208b4775f04e29d"
+        },
+        {
+          "id": "fr_e8bf160deeb4d3576a3dd9495cb3bd076139bf52a6c2bc8da5159b7ae8a3f8d3",
+          "lineStart": 48,
+          "lineEnd": 54,
+          "sha256": "3fcd91d42da3cdc45c6969e78ae5a9315ec24267734839272a49f4c1f01ce30c"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2019/09/GHSA-gjh4-fcv3-whpq/GHSA-gjh4-fcv3-whpq.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_6938244cbb3bcc7ccdc4b556",
+      "documentId": "doc_corpus_8c7390a42557983829606cf4",
+      "sha256": "fa7cc0a5d75d6946a1b3090c2dda25cb908237795f45d7004676c1058b1c1488",
+      "extractions": [
+        {
+          "key": "ext_4bea48a0f75a7be1f83ef83db85303733a5fd865f37eb7390637f3703b82a860",
+          "extractionId": "ext_corpus_5b79f69b5ab029a92aa1b343",
+          "fragmentIds": [
+            "fr_1570d7054055571e71637afa9a3187ad8eb5f33ddd51ba124e8ebc23262f784a",
+            "fr_52d69b23c9c28216a4fe5cc8d0ca1e277eb64bd4c9898a7b6c525ef2683dfce9",
+            "fr_54498bd8198af90c44e6f60d0f22d8b638f07a32cb5e3cd62e8ba3ecaba72443"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_54498bd8198af90c44e6f60d0f22d8b638f07a32cb5e3cd62e8ba3ecaba72443",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "6c649b6be0b4a332e0eaf27d02ee040857c2fb18473b1d534bd6164939883330"
+        },
+        {
+          "id": "fr_52d69b23c9c28216a4fe5cc8d0ca1e277eb64bd4c9898a7b6c525ef2683dfce9",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "303307afdb8d877daf119ca16d7563715b2912fbb49bd8431ff72e5dc7697b57"
+        },
+        {
+          "id": "fr_1570d7054055571e71637afa9a3187ad8eb5f33ddd51ba124e8ebc23262f784a",
+          "lineStart": 68,
+          "lineEnd": 74,
+          "sha256": "5b3560beadd8f693ad4a8a6eda366a34d8c9b3dfe6d50dcf96f6d376b9b3b8b8"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2018/12/GHSA-vwr2-wj63-86gr/GHSA-vwr2-wj63-86gr.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_4dabac2629e3471e2f06dbe5",
+      "documentId": "doc_corpus_d2c752fb99ddcfc48ae83690",
+      "sha256": "8534417e1be65e9a5fa69d511e9986e0909d63eee6053e20b188ad607c385fe0",
+      "extractions": [
+        {
+          "key": "ext_1ce57a851206501ba2b9464a33c2699e80005f54b58ef0b7f545a30132a08e2c",
+          "extractionId": "ext_corpus_05009d9d4ac613aaa875be20",
+          "fragmentIds": [
+            "fr_2c69a6d722e5193f2ba78ece0a22d92bac37f698aefa2eee439f7af89efea2a1",
+            "fr_8381533b87369a76112a637710d7e98e8ff38dafa6312da1d5bc2658408472d8",
+            "fr_b5a40199a8ffb997e3768690a68ce262a3bed3bdc512ca40195d073133b74b4d"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_8381533b87369a76112a637710d7e98e8ff38dafa6312da1d5bc2658408472d8",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "0df9f811ffda4c7d369a435f0878c1907ff0d9296f2103d478da1cfac16d012e"
+        },
+        {
+          "id": "fr_b5a40199a8ffb997e3768690a68ce262a3bed3bdc512ca40195d073133b74b4d",
+          "lineStart": 17,
+          "lineEnd": 37,
+          "sha256": "78c9f682a8b609718b960114567b5130f97d2cf35395bfde18d6cf05d93c6fdb"
+        },
+        {
+          "id": "fr_2c69a6d722e5193f2ba78ece0a22d92bac37f698aefa2eee439f7af89efea2a1",
+          "lineStart": 64,
+          "lineEnd": 70,
+          "sha256": "d992cef2439c0898b601de663acbd93df37a974fe127e4849852363889cc0f51"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2018/12/GHSA-www2-v7xj-xrc6/GHSA-www2-v7xj-xrc6.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_1848f484a8cb3c771aa3e8ea",
+      "documentId": "doc_corpus_5059de6d7908ba1f5728d214",
+      "sha256": "ef05f6adfc80ff2318854106a2e9f2191ab7162c6d8fffb4f5d63af8dcf7d441",
+      "extractions": [
+        {
+          "key": "ext_011bfd70046f7d61e3ec93abfccbc9c915e7a54a8d60b34ced6112deacf113c5",
+          "extractionId": "ext_corpus_b409a350776fc3d10c0311b4",
+          "fragmentIds": [
+            "fr_0b7078d465110263291b278eceb8dfa21f3d95e4e3fdb5ee5850986aa556e4dc",
+            "fr_3696d4b4428f71fa23619fcf38519896d448fdec21bea00ae959ec156650702d"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_0b7078d465110263291b278eceb8dfa21f3d95e4e3fdb5ee5850986aa556e4dc",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "239af6bad446fa7b4c331b9f5877f025ad6e4ccc03a53e6550ea388c5e1908af"
+        },
+        {
+          "id": "fr_3696d4b4428f71fa23619fcf38519896d448fdec21bea00ae959ec156650702d",
+          "lineStart": 120,
+          "lineEnd": 126,
+          "sha256": "89c53a7b69a09f89866ad6019308ab192838419d967628b2bff363a94ae84718"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2018/12/GHSA-xx68-jfcg-xmmf/GHSA-xx68-jfcg-xmmf.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_b24d84db4ffc70ac97845c57",
+      "documentId": "doc_corpus_73bf95eb51829b42b9024520",
+      "sha256": "68b9086d7db2855187df6abe5e998bf2b0eaf88173dcb62eee40b355725dcb6e",
+      "extractions": [
+        {
+          "key": "ext_022b46be3ced3dd64a507cd2a61fe0e0f4b12f405c1357d9b0496821d471d95e",
+          "extractionId": "ext_corpus_32c1bede37c959238ea9a83f",
+          "fragmentIds": [
+            "fr_2857fdd6f54336af0263f6d058cd796dfc95c0a665460b4ab15450c4d579b678",
+            "fr_6a6291a252780e164748f63f27d8aacd0d3e60f77a7d0d134e40e33efc4f695f"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_2857fdd6f54336af0263f6d058cd796dfc95c0a665460b4ab15450c4d579b678",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "9118cd02df0da951d0d37ada53e57ce2cb8b41b74de1f7808ee9b7e7dbafc0ac"
+        },
+        {
+          "id": "fr_6a6291a252780e164748f63f27d8aacd0d3e60f77a7d0d134e40e33efc4f695f",
+          "lineStart": 391,
+          "lineEnd": 397,
+          "sha256": "a92dd35d732f3332ed98e7c5c8dbcfcd77005b7f7f0d663449388f8061ab6349"
+        }
+      ]
+    },
+    {
+      "canonicalUrl": "https://github.com/github/advisory-database/blob/e0e6d035a097ede8ea648b41e0d74347b836481b/advisories/github-reviewed/2019/01/GHSA-2f9x-5v75-3qv4/GHSA-2f9x-5v75-3qv4.json",
+      "sourceId": "SRC-0020",
+      "itemId": "itm_corpus_4dd60b2b205fb66f5a85dd16",
+      "documentId": "doc_corpus_58609d9946e803be4564622b",
+      "sha256": "4b57e67867e3e19655aad0ff8fb11ddc78cb260c43522625c095b5e1a836656b",
+      "extractions": [
+        {
+          "key": "ext_a93c755ec1fed72d713eb80b90b742351391bb698532525f2426063fdaae4102",
+          "extractionId": "ext_corpus_c65e996fa13ac953ae4a7689",
+          "fragmentIds": [
+            "fr_250a29045c5fabf4d6c97c077d8129146545839cfc25b06e972795dfa0ec3cf6",
+            "fr_3e0608702be72c5c958fa1c8b69e1be8764ed35133078ca57b34e57aa14906f1"
+          ]
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fr_3e0608702be72c5c958fa1c8b69e1be8764ed35133078ca57b34e57aa14906f1",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "sha256": "0db78e1af6125a6977134e41cd812562c2e3cdb2bdae1bac51785cdf2e783ed5"
+        },
+        {
+          "id": "fr_250a29045c5fabf4d6c97c077d8129146545839cfc25b06e972795dfa0ec3cf6",
+          "lineStart": 134,
+          "lineEnd": 140,
+          "sha256": "bd054f7f85ec8ce1100c286080cdb4b0cde97d02d547504f483893990bbd4310"
+        }
+      ]
+    }
+  ],
+  "metadataOnly": [],
+  "backup": {
+    "path": "/Users/devo/Desktop/bitirme/.state/harness/stage2-import-backups/knowledge.pre-corpus.847d302272fb.1793137946572.58497949.db",
+    "sha256": "8333867cfd0f2bc574c27923dea032b0189ca2437e16bfc972de14dd96621cbc",
+    "bytes": 65691648
+  },
+  "auditPath": "/Users/devo/Desktop/bitirme/harness/knowledge-stage2/audit-ghsa/corpus-import.847d302272fb.1793137946572.58497949.json",
+  "contentPolicy": "untrusted-reference-data",
+  "limitations": [
+    "Only bounded project-local UTF-8 report bytes and declared licenses/provenance are imported; this function fetches nothing.",
+    "Every fulltext document requires a source-bound curated extraction and the reader's exact admission gate. No raw-only or automatic skill publication occurs.",
+    "Source and document licenses must both be explicitly reusable; a document license/redistribution flag cannot launder a proprietary source.",
+    "Blocked/proprietary metadata records archive only title/link/access status; no fulltext, extraction, inferred facts or skills are created.",
+    "Existing catalogue titles/access fields are preserved on URL reuse; latest metadata-only access observations live in this audit.",
+    "The existing fetched_at field records local import/read time, not an independently verified upstream HTTP retrieval time.",
+    "Hashes and exact namespace/holdout policy are not semantic plagiarism/dataset-solution detection or resistance to a privileged local writer.",
+    "Audit is prepared before SQLite COMMIT; committed DB rows and the returned imported result are authoritative; orphan intent is not completion."
+  ],
+  "preparedAt": "2026-10-27T21:52:41.689Z",
+  "manifestPath": "/Users/devo/Desktop/bitirme/harness/knowledge-stage2/packed-ghsa-manifests/ghsa-packed-0243.json",
+  "extractionMethod": "AI-assisted-manual-curation",
+  "verifiedByHuman": false,
+  "rawTextServedToModel": false
+}
