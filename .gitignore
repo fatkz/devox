@@ -1,0 +1,79 @@
+# ======================================================================
+# bitirme-harness — publish ONLY the project's own code + documentation.
+# NEVER published: databases, raw/derived corpora (incl. H1 semantic
+# staging), private reference bundles, caches, dependencies, machine-local
+# run/verification state, big scrape artifacts.
+# ======================================================================
+
+# ---- Environments / dependencies / caches ----
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# OMP native binaries, per-run home and tool caches
+**/.omp/
+**/natives/
+*.node
+**/bun-cache/
+**/uv-cache/
+**/xdg-cache/
+
+# Local web-fetch cache (2k+ files)
+/cache/
+
+# Machine-local run / verification state
+.state/
+/harness/runs/
+/harness/experiments/
+/harness/workspaces/
+
+# ---- Databases (all) ----
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ---- Private / non-redistributable reference bundles ----
+/harness/reference-bundles/
+
+# ---- Raw AND derived corpora (not code/docs) ----
+/research/corpus/hackerone/semantic-staging/
+/research/corpus/hackerone/compatibility-exports/
+/research/corpus/hackerone/api-acquisition/
+/research/corpus/hackerone/reports/
+/research/corpus/hackerone/semantic-snapshots/
+/research/corpus/hackerone/mirror/
+/research/corpus/hackerone/mirror-imports/
+/research/corpus/hackerone/markdown-references/
+/research/corpus/hackerone/*-mirror/
+/research/corpus/hackerone/*-mirror-extra/
+/research/corpus/hackerone/data.csv
+/research/corpus/expansion-20261026/
+/research/corpus/hackerone-ingest/
+/research/corpus/hackerone-bulk/
+/research/corpus/wstg/
+
+# ---- Cloned third-party reference repositories (our *.md is force-added) ----
+/research/strix/
+/research/harnesses/cai/
+/research/harnesses/cyber-autoagent/
+/research/harnesses/oh-my-pi/
+/research/harnesses/pentagi/
+/research/harnesses/pentestgpt/
+/research/harnesses/shannon/
+
+# ---- Big local recon scrape artifacts ----
+/port_2222_*.csv
+/port_2222_*.txt
+/harness/.ws-smoke/
+!harness/knowledge-stage2/vuln_knowledge_base_stage2.db
+/candidates/
+/out/
+/subagent_work/
+/work_g5/
+/work_g6/
+/AGENT_KOORDINASYON.txt
+/work_*/
