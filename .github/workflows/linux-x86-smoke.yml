@@ -1,0 +1,49 @@
+name: linux-x86-smoke
+
+# Verifies the easy install + worker backend on NATIVE x86_64 Linux (GitHub-hosted
+# runners are x86_64), which cannot be checked from an arm64 dev host (Bun crashes
+# under qemu x86 emulation). Runs install.sh, devox doctor, typecheck and the
+# bwrap worker smoke on both Ubuntu 22.04 and 24.04.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'harness/**'
+      - 'install.sh'
+      - '.github/workflows/linux-x86-smoke.yml'
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Ubuntu 23.10+ restricts unprivileged user namespaces via AppArmor, which blocks
+      # bwrap. Relax it so the worker sandbox can start (a no-op on 22.04).
+      - name: Allow unprivileged user namespaces (for bwrap)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+      - name: Easy install (./install.sh)
+        run: ./install.sh
+
+      - name: Verify arch, Linux x64 natives, bwrap
+        run: |
+          set -eux
+          test "$(uname -m)" = "x86_64"
+          ls -d harness/node_modules/@oh-my-pi/pi-natives-linux-x64
+          bwrap --version
+
+      - name: devox doctor
+        run: "$HOME/.local/bin/devox doctor"
+
+      - name: Typecheck
+        working-directory: harness
+        run: "$HOME/.bun/bin/bun run check"
+
+      - name: bwrap worker smoke
+        working-directory: harness
+        run: "$HOME/.bun/bin/bun scripts/worker-smoke.ts"
